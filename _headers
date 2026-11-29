@@ -1,0 +1,17 @@
+/site/arigatouwasaigomade/site/test
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-n+kuBfNBQkZQEsIe78Gzz2DGdIO+m8+5Ps+StxPn8ME='; style-src 'sha256-tlWe6rEOUIx+oHzmJAqwmaODEazeLSLOpCeJJX7jp4I='; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex
+
+/site/arigatouwasaigomade/site/test/*
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-n+kuBfNBQkZQEsIe78Gzz2DGdIO+m8+5Ps+StxPn8ME='; style-src 'sha256-tlWe6rEOUIx+oHzmJAqwmaODEazeLSLOpCeJJX7jp4I='; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex
