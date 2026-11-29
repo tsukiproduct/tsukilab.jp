@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ja" data-ranking="browser">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101617"><meta name="description" content="チームN3Coによるアニメーション作品『ありがとうは最後まで』の特設サイト。映画と、登場人物を主人公にした3つのブラウザーゲーム。">
+  <title>ありがとうは最後まで | N3Co</title><style>
+:root{color-scheme:dark;--bg:#101617;--panel:#192224;--line:#334143;--light:#f4eee2;--muted:#b9c6c2;--gold:#f3c677;--ink:#171b18;font-family:Inter,"Noto Sans JP","Yu Gothic",sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--light)}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}img,video{display:block;max-width:100%}p{line-height:1.75}h1,h2,h3,p,figure{margin:0}h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.18;letter-spacing:-.06em}h3{line-height:1.25}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}section{scroll-margin-top:74px}.skip{position:absolute;top:-60px;left:16px;z-index:9}.skip:focus{top:12px}.topbar{height:66px;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(4vw,20px);background:#101617eb;border-bottom:1px solid #ffffff14;backdrop-filter:blur(10px)}.brand{font-weight:800;font-size:15px;white-space:nowrap}.topbar nav{display:flex;gap:clamp(14px,3vw,44px);font-size:13px;color:var(--muted)}.topbar nav a,.brand{display:inline-flex;align-items:center;min-height:48px}.topbar a:hover,footer a:hover,.timeline a:hover{color:var(--gold)}
+.hero{isolation:isolate;position:relative;min-height:650px;min-height:clamp(580px,81svh,870px);display:grid;align-items:center;padding:44px max(7vw,24px);background:#171e20 url(assets/hero.webp) center 51%/cover no-repeat}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c1113ee 0%,#0c11139e 39%,#0c111304 80%),linear-gradient(0deg,#101617 0%,transparent 21%)}.hero-copy{padding-bottom:18px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.21em}.hero h1{font-size:clamp(3.35rem,8.2vw,8rem);letter-spacing:-.103em;line-height:1.03;font-weight:900;margin:22px 0 24px;text-shadow:0 3px 30px #0d1116a0}.hero h1 span{color:var(--gold)}.hero-line{font-weight:600;font-size:clamp(15px,1.6vw,22px);color:#f5e8d7}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button,.card button,.controls button,.game-button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:12px;padding:0 18px;border:1px solid transparent;border-radius:5px;font-weight:750;transition:background .2s,border-color .2s,transform .2s}.button:hover,.card button:hover,.controls button:hover,.game-button:hover{transform:translateY(-2px)}.primary{background:var(--gold);color:var(--ink)}.secondary{background:#142022ad;border-color:#dacdb788}.scroll-note{position:absolute;right:4vw;bottom:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;width:48px;height:48px}
+.section{max-width:1350px;margin:auto;padding:90px 6vw;border-bottom:1px solid var(--line)}.section-title,.section-side{display:grid;align-content:start;gap:10px}.section-title p:not(.eyebrow),.section-side p:not(.eyebrow){color:var(--muted)}.film{display:grid;grid-template-columns:1fr 2.2fr;align-items:center;gap:5vw}.screen{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#0b1011}.screen img,.screen iframe{height:100%;width:100%;object-fit:cover;border:0}.screen img{opacity:.68}.screen-overlay{position:absolute;inset:auto 0 0;display:grid;gap:4px;padding:24px;background:linear-gradient(transparent,#0b1011ef)}.screen-overlay strong{font-size:clamp(18px,2.7vw,30px)}.screen-overlay span{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}.card{--accent:#a9d6ba;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}.card.akane{--accent:#ffc299}.card.shion{--accent:#afd1ff}.card img{width:100%;aspect-ratio:1.6;object-fit:cover}.card-body{display:flex;flex-direction:column;align-items:start;gap:12px;padding:22px;flex:1}.card h3{font-size:clamp(20px,2.4vw,31px)}.card p{color:var(--muted);font-size:14px}.card .genre{font-size:12px;font-weight:750;color:var(--accent)}.card button{margin-top:auto;width:100%;justify-content:space-between;background:var(--accent);color:#142020}
+.making-layout{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:32px}.making figure{align-self:start}.making figure img{border-radius:8px;border:1px solid var(--line);width:100%}.making figcaption{font-size:13px;color:var(--muted);margin-top:9px}.timeline{margin:0;padding-left:25px;border-left:1px solid #615840;list-style:none}.timeline li{position:relative;padding-bottom:26px}.timeline li:last-child{padding-bottom:0}.timeline li:before{content:"";position:absolute;top:.3em;left:-30px;width:9px;height:9px;border-radius:50%;background:var(--gold)}.timeline p{color:var(--muted);margin:5px 0;font-size:14px}.timeline a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:4px;color:var(--gold);font-size:14px}.team{display:grid;gap:28px;grid-template-columns:1fr 1fr}.team-logo{border-radius:8px;background:#fbfbfb;display:grid;place-items:center;overflow:hidden}.team-logo img{width:100%}.members{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;padding:0;margin:0}.members li{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:16px}.members span{font-size:14px;color:var(--muted)}.members a{color:var(--gold);display:inline-flex;align-items:center;min-height:48px}.vote{text-align:center;padding:68px 20px;background:#241f19}.vote h2{font-size:clamp(30px,5vw,48px)}.vote p{margin-top:12px;color:#e0d3bd}.vote a{display:inline-flex;min-height:48px;align-items:center;text-decoration:underline}footer{padding:20px 6vw;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}footer a{min-height:48px;display:flex;align-items:center}
+dialog{width:min(880px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;color:var(--light);background:var(--panel);border:1px solid #566466;border-radius:12px;overflow:auto}dialog::backdrop{background:#080d10dd}body:has(dialog[open]){overflow:hidden}.dialog-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 8px 22px;background:#172123;z-index:2;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:24px;letter-spacing:-.04em}.dialog-head button{background:transparent;color:inherit;border:0;font-size:30px;min-width:48px;min-height:48px}#game-content{padding:clamp(12px,4vw,25px)}.game-flow{display:grid;gap:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.controls button,.game-button{background:#2c3a3c;border-color:#526466;color:var(--light)}.controls button:disabled,.game-button:disabled{cursor:default;opacity:.48;transform:none}.controls .strong,.game-button.strong{background:var(--gold);border-color:var(--gold);color:var(--ink)}.game-screen{position:relative;overflow:hidden;border:1px solid #4d5a55;border-radius:8px;background:#101718}.room-image{width:100%;aspect-ratio:2.35;object-fit:cover}.game-log{color:#e9e0cc;min-height:3em}.end-list{font-size:14px;color:var(--muted)}.end-list summary{cursor:pointer;padding:10px 0}.end-list ol{columns:2;padding-left:24px}.ride-stage{width:100%;aspect-ratio:1.75;position:relative;background:#0d151d url(assets/akane.webp) center/cover;overflow:hidden;isolation:isolate}.ride-stage:before{content:"";position:absolute;inset:12% 4% 0;background:repeating-linear-gradient(90deg,#30383e91 0 19.7%,#fff6 19.7% 20%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}.ride-stage[data-running="false"] .road-object{display:none}.road-object{position:absolute;z-index:1;transform:translate(-50%,-50%) scale(var(--scale,1));font-size:clamp(23px,5vw,39px);line-height:1;text-shadow:0 3px 4px #000}.bike{z-index:2}.stats{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;font-size:14px}.stats label{display:inline-flex;gap:9px;align-items:center}.stats progress{width:min(120px,25vw);accent-color:#ffb269}.game-result[hidden],.ride-clip[hidden]{display:none}.ride-clip{width:min(100%,550px);aspect-ratio:16/9;background:#080d10}.game-result{display:grid;gap:9px}.game-result input{min-height:48px;background:#101718;color:var(--light);border:1px solid #627375;border-radius:4px;padding:8px;width:min(220px,100%)}.rank-list{padding-left:25px;margin:0;overflow-wrap:anywhere}.rank-list li{padding:4px 0}
+.cabinet{--blue:#a8d6ff;display:grid;grid-template-columns:minmax(0,1fr) clamp(92px,25%,180px);gap:10px;border:2px solid #617789;padding:clamp(7px,2vw,16px);border-radius:14px;background:linear-gradient(160deg,#3c5363,#15212c 55%,#263546);box-shadow:inset 0 0 0 4px #101923}.machine{display:grid;align-content:center;gap:10px;min-width:0}.machine-label{font-weight:900;font-size:clamp(12px,2vw,21px);letter-spacing:.14em;color:#e4edf4}.lamp{min-height:46px;display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid #647788;background:#0e1720;border-radius:5px;color:#b5c2c9;font-size:12px}.lamp img{width:38px;height:34px;object-fit:contain;border-radius:4px}.lamp[data-lit="true"]{background:#b1deff;color:#10243a;box-shadow:0 0 15px #8ed8ff;font-weight:800}.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border:3px solid #687786;background:#10151c;border-radius:7px}.reel{display:grid;place-items:center;gap:3px;background:#e7e7e1;color:#17202b;border-radius:3px;padding:3px 0;overflow:hidden;min-width:0}.reel span{font-size:clamp(14px,3vw,24px);opacity:.52}.reel strong{font-size:clamp(20px,5vw,42px);line-height:1.15}.monitor{position:relative;aspect-ratio:9/16;overflow:hidden;align-self:center;border:3px solid #667789;border-radius:8px;background:#040709}.monitor video{width:100%;height:100%;object-fit:cover;opacity:.84}.monitor p{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,6vw,50px);font-weight:900;text-align:center;text-shadow:0 0 10px #051221;pointer-events:none}.monitor[data-dark="true"] video{visibility:hidden}.slot-controls button{flex:1;padding-inline:8px}.slot-controls button:first-child{flex:1.2}
+@media(max-width:720px){.topbar{padding-inline:12px;gap:8px}.topbar nav{gap:10px;font-size:12px}.brand{font-size:12px}.hero{background-position:61% center;align-items:end;padding-bottom:74px}.hero:before{background:linear-gradient(0deg,#101617 2%,#0c1113e1 32%,#0c11133f 65%,transparent),linear-gradient(90deg,#0c11136e,transparent)}.hero h1{letter-spacing:-.095em;margin:16px 0}.section{padding:55px 20px}.film,.making-layout,.team{grid-template-columns:1fr;gap:20px}.cards{grid-template-columns:1fr;gap:16px}.card img{aspect-ratio:2}.members{grid-template-columns:1fr}.scroll-note{display:none}}
+@media(max-width:510px){.slot-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.slot-controls button:first-child{grid-column:1/-1}.slot-controls button{white-space:nowrap}.lamp{font-size:11px}.lamp img{flex-shrink:0}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style><script defer type="module">
+const assets = 'assets/';
+const allEndings = ['朝の光', '約束の配達', '消えた足音', '明日への手紙', '受信成功', '灯りを継ぐ', '鳥の道しるべ', '見送る翼', '一人きりの出口', 'もう一度、朝まで'];
+
+function kikyo(root) {
+  const clues = [
+    ['棚の工具', '非常用の工具が見つかった。内側から扉を動かせそうだ。', ['工具で戸を開ける', '工具を持って外へ出る']],
+    ['鞄の手紙', '渡せなかった手紙が残っている。', ['手紙を持って出る', '返事を書いて部屋に残す']],
+    ['古い受像機', '雑音の向こうから、外の誰かの声がする。', ['外へ応答する', '予備電源を受像機につなぐ']],
+    ['鳥型ロボ・エナ', 'エナは扉のそばで、何かを待っている。', ['エナについていく', '先にエナを送り出す']],
+    ['丸い扉', '外からかすかに風が入っている。', ['すぐに扉を押す', 'ランタンを灯して朝を待つ']]
+  ];
+  const endings = [
+    '工具で固いハンドルが回った。差し込む朝の光を頼りに、桔響は外へ踏み出した。',
+    '扉は開いた。桔響は工具を袋に入れ、外から戻るときの目印をつけた。',
+    '手紙を鞄にしまい、足音を立てないように出た。部屋には秒針の音だけが残る。',
+    '手紙に返事を添えた。次にこの部屋を見つける人に向けて。',
+    '受像機から返事が来た。外から回された扉の向こうに、明かりが見えた。',
+    '画面に外の様子が映る。桔響は鍵のある場所を覚え、灯りを残して出た。',
+    '扉が開くと、エナが小さな明かりをともした。桔響はその明かりを追いかけた。',
+    'すき間からエナが飛び立つ。外からの鳴き声を聞き、桔響も扉を押し開けた。',
+    '扉は思ったより軽く動いた。振り返っても、足音は桔響の分だけだった。',
+    '扉から手を離し、ランタンを灯した。今日はここで、もう一度朝を迎える。'
+  ];
+  let found = [];
+  try { found = JSON.parse(localStorage.getItem('n3co-kikyo-endings') ?? '[]'); } catch {}
+  if (!Array.isArray(found)) found = [];
+  found = [...new Set(found.filter(index => Number.isInteger(index) && index >= 0 && index < allEndings.length))];
+  root.innerHTML = '<div class="game-flow"><div class="game-screen"><img class="room-image" src="assets/shelter.webp" alt="退避室の中"></div><p class="game-log" aria-live="polite"></p><div class="controls room-actions"></div><details class="end-list"><summary></summary><ol></ol></details></div>';
+  const log = root.querySelector('.game-log');
+  const actions = root.querySelector('.room-actions');
+  function button(label, action) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.textContent = label;
+    item.addEventListener('click', action);
+    actions.append(item);
+  }
+  function updateCollection() {
+    root.querySelector('summary').textContent = '到達エンド ' + found.length + ' / 10';
+    root.querySelector('ol').replaceChildren(...allEndings.map((ending, index) => {
+      const item = document.createElement('li');
+      item.textContent = found.includes(index) ? ending : '？？？';
+      return item;
+    }));
+  }
+  function restart(moveFocus = false) {
+    log.textContent = '隔離部屋から脱出せよ。何を調べますか？';
+    actions.replaceChildren();
+    clues.forEach(([name, description, choices], index) => {
+      button(name, () => {
+        log.textContent = description;
+        actions.replaceChildren();
+        choices.forEach((choice, choiceIndex) => button(choice, () => end(index * 2 + choiceIndex)));
+        button('別の場所を調べる', () => restart(true));
+        actions.firstElementChild.focus();
+      });
+    });
+    if (moveFocus) actions.firstElementChild.focus();
+  }
+  function end(index) {
+    if (!found.includes(index)) {
+      found.push(index);
+      try { localStorage.setItem('n3co-kikyo-endings', JSON.stringify(found)); } catch {}
+    }
+    log.textContent = 'エンド「' + allEndings[index] + '」 ' + endings[index];
+    actions.replaceChildren();
+    button('もう一度プレイ', () => restart(true));
+    actions.firstElementChild.focus();
+    updateCollection();
+  }
+  updateCollection();
+  restart();
+}
+
+const roadItems = [
+  ['車', '🚗'], ['トラック', '🚚'], ['バイク', '🛵'], ['馬', '🐎'],
+  ['スパナ', '🔧'], ['ガソリン', '⛽']
+];
+const course = [
+  [2,0],[1,4],[3,1],[0,5],[4,2],[1,3],[2,4],[0,0],[3,5],[4,1],
+  [2,2],[1,5],[0,3],[3,4],[4,0],[2,1],[0,5],[1,2],[3,3],[2,4],
+  [4,0],[1,5],[3,1],[0,2],[2,3],[4,4],[1,0],[3,5],[2,2],[0,4]
+];
+const rideDuration = 31;
+const travel = 1.9;
+const localRankingKey = 'n3co-akane-preview-rankings';
+const useBrowserRanking = document.documentElement.dataset.ranking === 'browser' || location.protocol === 'file:';
+
+async function getRanking(signal, entry) {
+  if (useBrowserRanking) {
+    const stored = JSON.parse(localStorage.getItem(localRankingKey) ?? '[]');
+    if (!entry) return stored;
+    const rows = [...stored, entry].sort((a, b) => b.score - a.score).slice(0, 20);
+    localStorage.setItem(localRankingKey, JSON.stringify(rows));
+    return rows;
+  }
+  const options = entry ? {
+    method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry)
+  } : { signal };
+  const response = await fetch('/api/rankings', options);
+  if (!response.ok) throw new Error('rankings');
+  return response.json();
+}
+
+function akane(root) {
+  root.innerHTML = `<div class="game-flow"><div class="game-screen ride-stage" data-running="false" role="img" aria-label="バイクの5レーン道路"><span class="road-object bike" aria-hidden="true">🏍️</span></div><div class="stats"><label>距離 <progress class="distance" max="100" value="0"></progress><span class="percent">0%</span></label><label>エネルギー <progress class="energy" max="100" value="65"></progress><span class="energy-value">65</span></label><span class="score">スコア 0</span></div><div class="controls"><button class="strong start" type="button">スタート</button><button class="left" type="button" aria-label="左のレーンへ" disabled>← 左</button><button class="right" type="button" aria-label="右のレーンへ" disabled>右 →</button></div><p class="game-log" aria-live="polite">左右のボタンか矢印キーで移動。スパナとガソリンを拾い、エネルギーが尽きる前にゴールへ。</p><video class="ride-clip" controls playsinline muted preload="metadata" aria-label="本編の切り抜き" hidden></video><button type="button" class="game-button clip-skip" hidden>リザルトへ</button><div class="game-result" hidden><strong class="rank"></strong><form class="controls"><input name="nickname" maxlength="20" required aria-label="ニックネーム" placeholder="ニックネーム"><button type="submit">ランキング登録</button></form><p class="rank-status" aria-live="polite"></p><h3>ランキング</h3><ol class="rank-list"></ol></div></div>`;
+  const stage = root.querySelector('.ride-stage');
+  const bike = root.querySelector('.bike');
+  const start = root.querySelector('.start');
+  const left = root.querySelector('.left');
+  const right = root.querySelector('.right');
+  const log = root.querySelector('.game-log');
+  const video = root.querySelector('video');
+  const skip = root.querySelector('.clip-skip');
+  const results = root.querySelector('.game-result');
+  const form = root.querySelector('form');
+  if (useBrowserRanking) root.querySelector('.game-result h3').textContent = 'このブラウザーのランキング';
+  const submit = form.querySelector('button');
+  const status = root.querySelector('.rank-status');
+  const ranking = root.querySelector('.rank-list');
+  const distanceMeter = root.querySelector('.distance');
+  const percentLabel = root.querySelector('.percent');
+  const energyMeter = root.querySelector('.energy');
+  const energyLabel = root.querySelector('.energy-value');
+  const scoreLabel = root.querySelector('.score');
+  const controller = new AbortController();
+  let runController;
+  let lane, energy, pickups, crashes, duration, frame, began, running = false;
+  let active = [];
+  let next = 0;
+  let rank = '';
+  let score = 0;
+  function move(step) {
+    if (!running) return;
+    lane = Math.max(0, Math.min(4, lane + step));
+    locate(bike, lane, 1);
+  }
+  function key(event) {
+    if (!running || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+  function locate(element, row, depth) {
+    element.style.left = (50 + (row - 2) * (4 + depth * 13)) + '%';
+    element.style.top = (13 + depth * 71) + '%';
+    element.style.setProperty('--scale', .42 + depth * .58);
+  }
+  function update() {
+    const progress = Math.min(100, Math.floor(duration * 100 / rideDuration));
+    const remaining = Math.max(0, Math.ceil(energy - duration * .68));
+    distanceMeter.value = progress;
+    percentLabel.textContent = progress + '%';
+    energyMeter.value = remaining;
+    energyLabel.textContent = remaining;
+    score = Math.max(0, progress * 10 + pickups * 120 - crashes * 135);
+    scoreLabel.textContent = 'スコア ' + score;
+    return remaining;
+  }
+  function spawn(row, type, at) {
+    const element = document.createElement('span');
+    element.className = 'road-object';
+    element.setAttribute('aria-hidden', 'true');
+    element.textContent = roadItems[type][1];
+    locate(element, row, 0);
+    stage.append(element);
+    active.push({ row, type, at, element });
+  }
+  function tick(time) {
+    duration = Math.min(rideDuration, (time - began) / 1000);
+    while (next < course.length && duration >= .5 + next * .94) {
+      spawn(...course[next], .5 + next * .94);
+      next++;
+    }
+    for (const item of active) {
+      const depth = Math.min(1, (duration - item.at) / travel);
+      locate(item.element, item.row, depth);
+      if (depth < 1) continue;
+      item.element.remove();
+      if (item.row !== lane) continue;
+      if (item.type >= 4) {
+        pickups++;
+        energy = Math.min(100 + duration * .68, energy + (item.type === 4 ? 14 : 24));
+        log.textContent = roadItems[item.type][0] + 'を拾った。';
+      } else {
+        crashes++;
+        energy -= 24;
+        log.textContent = roadItems[item.type][0] + 'に接触。エネルギー減少。';
+      }
+    }
+    active = active.filter(item => item.element.isConnected);
+    const remaining = update();
+    if (remaining === 0 || duration >= rideDuration) {
+      finish(remaining > 0);
+      return;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function finish(cleared) {
+    running = false;
+    stage.dataset.running = 'false';
+    left.disabled = right.disabled = true;
+    if (!cleared) {
+      start.disabled = false;
+      start.textContent = 'リトライ';
+      log.textContent = 'エネルギー切れ。工具と燃料を拾って、もう一度。';
+      return;
+    }
+    rank = score >= 1550 ? 'S' : score >= 1150 ? 'A' : 'B';
+    log.textContent = 'ゴール！ 成績に応じた本編の切り抜きです。';
+    skip.hidden = video.hidden = false;
+    video.src = assets + 'ride-' + rank.toLowerCase() + '.mp4';
+    video.play().catch(() => {});
+  }
+  function renderRanks(rows) {
+    ranking.replaceChildren(...rows.map(row => {
+      const li = document.createElement('li');
+      li.textContent = row.nickname + ' · ' + row.rank + ' · ' + row.score + ' 点';
+      return li;
+    }));
+  }
+  function showResult() {
+    video.pause();
+    skip.hidden = true;
+    results.hidden = false;
+    start.disabled = false;
+    start.textContent = 'もう一度走る';
+    root.querySelector('.rank').textContent = 'ランク ' + rank + ' · ' + score + ' 点';
+    const { signal } = runController;
+    getRanking(signal).then(renderRanks).catch(() => {
+      if (!signal.aborted) status.textContent = 'ランキングを読み込めませんでした。';
+    });
+  }
+  function begin() {
+    runController?.abort();
+    runController = new AbortController();
+    lane = 2;
+    energy = 65;
+    pickups = crashes = duration = next = 0;
+    active.forEach(item => item.element.remove());
+    active = [];
+    video.hidden = results.hidden = skip.hidden = true;
+    submit.disabled = false;
+    status.textContent = '';
+    locate(bike, lane, 1);
+    update();
+    stage.dataset.running = 'true';
+    left.disabled = right.disabled = false;
+    start.disabled = true;
+    running = true;
+    began = performance.now();
+    log.textContent = 'スタート。';
+    frame = requestAnimationFrame(tick);
+  }
+  start.onclick = begin;
+  left.onclick = () => move(-1);
+  right.onclick = () => move(1);
+  skip.onclick = showResult;
+  video.onended = showResult;
+  video.onerror = () => { if (!video.hidden) log.textContent = '切り抜きを読み込めませんでした。リザルトへ進めます。'; };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    const { signal } = runController;
+    try {
+      const nickname = form.elements.nickname.value.trim();
+      if (!nickname || /[\p{Cc}\p{Cf}]/u.test(nickname)) throw new Error('nickname');
+      renderRanks(await getRanking(signal, { nickname, rank, score }));
+      status.textContent = 'ランキングに登録しました。';
+    } catch {
+      if (signal.aborted) return;
+      status.textContent = '登録できませんでした。ニックネームを確認して再試行してください。';
+      submit.disabled = false;
+    }
+  };
+  window.addEventListener('keydown', key, { signal: controller.signal });
+  return () => {
+    controller.abort();
+    runController?.abort();
+    cancelAnimationFrame(frame);
+    video.pause();
+  };
+}
+
+const symbols = ['7', '◆', '🔔', '🍒', '★', '🌙'];
+
+function shion(root) {
+  root.innerHTML = `<div class="game-flow"><div class="cabinet"><div class="machine"><div class="machine-label">ENA ARCADE</div><div class="lamp" data-lit="false"><img src="assets/ena.webp" alt=""><span>エナランプ 消灯</span></div><div class="reels" aria-label="3リール"></div><div class="stats"><span class="credit">クレジット 30</span><span>3枚ベット</span><span class="bonus-count">BIG 0 / REG 0</span></div><div class="controls slot-controls"><button class="strong lever" type="button">レバー</button><button type="button" data-stop="0" disabled>左</button><button type="button" data-stop="1" disabled>中</button><button type="button" data-stop="2" disabled>右</button></div></div><div class="monitor" data-dark="false"><video muted loop playsinline autoplay preload="metadata" src="assets/slot-idle.mp4" aria-label="本編映像モニター"></video><p aria-hidden="true"></p></div></div><p class="game-log" aria-live="polite">レバーで回転。左・中・右のボタンを押してリールを止めてください。</p><div class="controls"><button class="reset-slot" type="button" hidden>最初から遊ぶ</button></div></div>`;
+  const credits = root.querySelector('.credit');
+  const bonusCount = root.querySelector('.bonus-count');
+  const lamp = root.querySelector('.lamp');
+  const lampLabel = lamp.querySelector('span');
+  const reels = root.querySelector('.reels');
+  const lever = root.querySelector('.lever');
+  const stopButtons = [...root.querySelectorAll('[data-stop]')];
+  const reset = root.querySelector('.reset-slot');
+  const log = root.querySelector('.game-log');
+  const monitor = root.querySelector('.monitor');
+  const video = root.querySelector('video');
+  const cue = monitor.querySelector('p');
+  let credit = 30;
+  let turns = 0;
+  let big = 0;
+  let reg = 0;
+  let rolling = [false, false, false];
+  let positions = [0, 2, 4];
+  let outcome = '';
+  let interval;
+  const timers = new Set();
+  function after(callback, milliseconds) {
+    const id = setTimeout(() => {
+      timers.delete(id);
+      callback();
+    }, milliseconds);
+    timers.add(id);
+  }
+  const windows = positions.map(() => {
+    const reel = document.createElement('div');
+    reel.className = 'reel';
+    reel.innerHTML = '<span></span><strong></strong><span></span>';
+    reels.append(reel);
+    return [...reel.children];
+  });
+  function paintReel(index) {
+    windows[index].forEach((element, row) => {
+      element.textContent = symbols[(positions[index] + row + symbols.length - 1) % symbols.length];
+    });
+  }
+  function stats() {
+    credits.textContent = 'クレジット ' + credit;
+    bonusCount.textContent = 'BIG ' + big + ' / REG ' + reg;
+  }
+  function play(name, loop) {
+    const source = assets + name + '.mp4';
+    video.loop = loop;
+    if (video.getAttribute('src') !== source) video.src = source;
+    else video.currentTime = 0;
+    video.play().catch(() => {});
+  }
+  function light(on) {
+    lamp.dataset.lit = String(on);
+    lampLabel.textContent = on ? 'エナランプ 点灯・BIG確定' : 'エナランプ 消灯';
+  }
+  function ready() {
+    lever.disabled = credit < 3;
+    reset.hidden = credit >= 3;
+    if (lever.disabled) log.textContent += ' クレジット切れ。最初から遊べます。';
+  }
+  function nextRound(result) {
+    cue.textContent = result;
+    ready();
+  }
+  function reach() {
+    play('slot-reach', false);
+    cue.textContent = '3';
+    log.textContent = 'リーチ。3秒以内に画面が消えればボーナス。';
+    after(() => { cue.textContent = '2'; }, 1000);
+    after(() => { cue.textContent = '1'; }, 2000);
+    if (outcome === 'BIG' || outcome === 'REG') {
+      after(() => {
+        monitor.dataset.dark = 'true';
+        video.pause();
+        cue.textContent = '';
+      }, 2420);
+      after(() => {
+        const isBig = outcome === 'BIG';
+        if (isBig) big++; else reg++;
+        credit += isBig ? 30 : 12;
+        stats();
+        light(isBig);
+        monitor.dataset.dark = 'false';
+        play(isBig ? 'slot-big' : 'slot-idle', true);
+        log.textContent = isBig ? 'プチュン！ エナランプ点灯。BIGボーナス！' : 'プチュン！ REGボーナス。';
+        nextRound(outcome);
+      }, 2880);
+    } else {
+      after(() => {
+        play('slot-idle', true);
+        log.textContent = '今回はボーナスなし。次のレバーで再挑戦。';
+        nextRound('0');
+      }, 3000);
+    }
+  }
+  function stop(index) {
+    if (!rolling[index]) return;
+    rolling[index] = false;
+    stopButtons[index].disabled = true;
+    if (outcome === 'BIG') positions[index] = 0;
+    if (outcome === 'REG') positions[index] = 1;
+    if (outcome === 'chance') positions[index] = [0, 0, 3][index];
+    if (outcome === 'small') positions[index] = 2;
+    if (!outcome) positions[index] = (positions[0] + index + 2) % symbols.length;
+    paintReel(index);
+    if (rolling.some(Boolean)) return;
+    clearInterval(interval);
+    if (outcome === 'small') {
+      credit += 6;
+      stats();
+      log.textContent = 'ベルがそろった。6枚払い出し。';
+      nextRound('');
+    } else if (outcome) {
+      reach();
+    } else {
+      log.textContent = 'もう一度レバーで回せます。';
+      nextRound('');
+    }
+  }
+  lever.onclick = () => {
+    credit -= 3;
+    turns++;
+    stats();
+    light(false);
+    cue.textContent = '';
+    play('slot-idle', true);
+    const draw = Math.random();
+    // The preview guarantees one BIG by the fifth game so visitors can see the full effect.
+    outcome = draw < .14 || (turns === 5 && big === 0) ? 'BIG' : draw < .24 ? 'REG' : draw < .4 ? 'chance' : draw < .7 ? 'small' : '';
+    log.textContent = 'リール回転中。停止ボタンを押してください。';
+    lever.disabled = true;
+    rolling.fill(true);
+    stopButtons.forEach(button => { button.disabled = false; });
+    interval = setInterval(() => {
+      positions.forEach((position, index) => {
+        if (!rolling[index]) return;
+        positions[index] = (position + 1) % symbols.length;
+        paintReel(index);
+      });
+    }, 90);
+  };
+  stopButtons.forEach((button, index) => { button.onclick = () => stop(index); });
+  reset.onclick = () => {
+    credit = 30;
+    turns = big = reg = 0;
+    light(false);
+    cue.textContent = '';
+    log.textContent = 'レバーで回転。停止ボタンでリールを止めてください。';
+    stats();
+    ready();
+    lever.focus();
+  };
+  positions.forEach((_, index) => paintReel(index));
+  return () => {
+    clearInterval(interval);
+    timers.forEach(clearTimeout);
+    video.pause();
+  };
+}
+
+
+// URLs can be added once the team confirms the public links.
+const links = { youtubeId: '', vote: '', team: ['', '', ''] };
+if (/^[\w-]{11}$/.test(links.youtubeId)) {
+  const frame = document.createElement('iframe');
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + links.youtubeId;
+  frame.title = '映画「ありがとうは最後まで」本編';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.loading = 'lazy';
+  document.querySelector('#film-player').replaceChildren(frame);
+}
+function addLink(parent, url, label) {
+  if (!url) return;
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = label + ' ↗';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  parent.append(link);
+}
+if (links.vote) {
+  const vote = document.querySelector('#vote-link');
+  vote.textContent = '';
+  addLink(vote, links.vote, '投票ページを開く');
+}
+document.querySelectorAll('.members li').forEach((member, index) => {
+  addLink(member, links.team[index], member.querySelector('strong').textContent + 'のX');
+});
+
+const games = { kikyo: ['桔響ゲーム', kikyo], akane: ['アカネゲーム', akane], shion: ['シオンゲーム', shion] };
+const dialog = document.querySelector('#game-dialog');
+const content = document.querySelector('#game-content');
+let cleanup;
+let opener;
+for (const button of document.querySelectorAll('[data-game]')) {
+  button.addEventListener('click', () => {
+    const [name, mount] = games[button.dataset.game];
+    opener = button;
+    document.querySelector('#game-title').textContent = name;
+    dialog.showModal();
+    cleanup = mount(content);
+  });
+}
+document.querySelector('#close-game').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+  cleanup?.();
+  content.replaceChildren();
+  opener?.focus();
+});
+
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="topbar"><a class="brand" href="#main" aria-label="ありがとうは最後まで トップ">ありがとうは最後まで</a><nav aria-label="メインメニュー"><a href="#film">本編</a><a href="#play">プレイランド</a><a href="#making">足跡</a><a href="#team">N3Co</a></nav></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">チーム N3Co 作品</p><h1 id="title">ありがとうは<br>最後まで<span>。</span></h1><p class="hero-line">最後の夜、退避室で。<br>三人は、伝えたいことがあった。</p><div class="actions"><a class="button primary" href="#film">▶ 本編を観る</a><a class="button secondary" href="#play">プレイランドへ <span aria-hidden="true">↗</span></a></div></div><a class="scroll-note" href="#film" aria-label="本編へスクロール">↓</a></section>
+    <section class="section film" id="film"><div class="section-side"><p class="eyebrow">THE FILM</p><h2>本編</h2><p>退避室で暮らす桔響、アカネ、シオン。外の世界と隔てられた一室で、三人は最後の夜を迎える。</p></div><div class="screen" id="film-player"><img src="assets/hero.webp" alt="退避室のランタンを囲む三人" loading="lazy"><div class="screen-overlay"><strong>ありがとうは最後まで</strong><span>本編の公開をお待ちください</span></div></div></section>
+    <section class="section playground" id="play"><div class="section-title"><p class="eyebrow">PLAYLAND</p><h2>プレイランド</h2></div><div class="cards">
+      <article class="card kikyo"><img src="assets/kikyo.webp" alt="円い扉を見つめる桔響" loading="lazy"><div class="card-body"><p class="genre">脱出シミュレーション · 月真猫</p><h3>桔響ゲーム</h3><p>隔離部屋から脱出せよ。調べたものと最後の選択で、10種類のエンドに分かれる。</p><button type="button" data-game="kikyo">遊ぶ <span aria-hidden="true">↗</span></button></div></article>
+      <article class="card akane"><img src="assets/akane.webp" alt="夕暮れの道をバイクで走るアカネ" loading="lazy"><div class="card-body"><p class="genre">バイクアクション · Nokosu</p><h3>アカネゲーム</h3><p>5レーンを駆け抜けろ。工具と燃料を拾って、ゴールで本編の切り抜きを解放。</p><button type="button" data-game="akane">遊ぶ <span aria-hidden="true">↗</span></button></div></article>
+      <article class="card shion"><img src="assets/shion.webp" alt="レトロなスロット筐体のそばに立つシオン" loading="lazy"><div class="card-body"><p class="genre">Aタイプ風パチスロ · ねね</p><h3>シオンゲーム</h3><p>レバーオン。縦長モニターに映る3秒のリーチ。エナランプが光ればBIG確定。</p><button type="button" data-game="shion">遊ぶ <span aria-hidden="true">↗</span></button></div></article>
+    </div></section>
+    <section class="section making" id="making"><div class="section-title"><p class="eyebrow">BEHIND THE FILM</p><h2>足跡</h2><p>退避室の見取り図から、最後の編集まで。</p></div><div class="making-layout"><figure><img src="assets/planning.webp" alt="退避室の配置を決めた制作資料" loading="lazy"><figcaption>退避室の配置資料</figcaption></figure><ol class="timeline"><li><h3>アースアフター</h3><p>作品につながる世界観は、アースアフターのサイトへ。</p><a href="https://tsukilab.jp/tsukimao/robo/earthafter/" target="_blank" rel="noopener noreferrer">アースアフターを見る ↗</a></li><li><h3>退避室を組み立てる</h3><p>扉、二段ベッド、受像機の位置を固定。3Dのプレビズで、カメラを反対側に回したときの左右や人物の寸法を確かめた。</p></li><li><h3>カットをつなぐ</h3><p>Claudeで場面ごとの構図と動きを整理し、GPTの画像生成で基準画に起こした。桔響の髪と鞄が、前後のカットで自然につながるかを確認した。</p></li><li><h3>映像と音を重ねる</h3><p>モールの冒頭、退避室の場面、「ありがとうゲーム」をつなぎ、時計の音やエナの声まで本編の流れに合わせて調整した。</p></li></ol></div></section>
+    <section class="section team" id="team"><div class="section-title"><p class="eyebrow">THE TEAM</p><h2>チーム N3Co</h2><p>ねこさん</p></div><div class="team-logo"><img src="assets/n3co.jpg" alt="N3Coのチームロゴ" loading="lazy"></div><ul class="members"><li><strong>月真猫</strong><span>退避室を中心とした本編パート・桔響ゲーム</span></li><li><strong>Nokosu</strong><span>冒頭のモールパート・アカネゲーム</span></li><li><strong>ねね</strong><span>本編「ありがとうゲーム」パート・シオンゲーム</span></li></ul></section>
+    <section class="vote" id="vote"><h2>ロボカニ投票</h2><p id="vote-link">投票リンクは応募後に掲載予定です。</p></section>
+  </main>
+  <footer><span>© N3Co</span><a href="#main">ページの先頭へ ↑</a></footer>
+  <dialog id="game-dialog" aria-labelledby="game-title"><header class="dialog-head"><h2 id="game-title"></h2><button type="button" id="close-game" aria-label="ゲームを閉じる">×</button></header><div id="game-content"></div></dialog>
+</body>
+</html>
