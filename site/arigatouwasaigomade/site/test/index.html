@@ -2,11 +2,14 @@
 <html lang="ja" data-ranking="browser">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-n+kuBfNBQkZQEsIe78Gzz2DGdIO+m8+5Ps+StxPn8ME='; style-src 'sha256-tlWe6rEOUIx+oHzmJAqwmaODEazeLSLOpCeJJX7jp4I='; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com">
-  <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101617"><meta name="description" content="チームN3Coによるアニメーション作品『ありがとうは最後まで』の特設サイト。映画と、登場人物を主人公にした3つのブラウザーゲーム。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-M82b5IDds07wXf40Y07/6hzNVGdw8+q8tm4Me3giEeo='; style-src 'sha256-73pf8ZT7K2wJIB6PDQLTb5QkIXGYjWDRBnZ5DLc7f3k='; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1518">
+  <meta name="description" content="チームN3Coによるアニメーション作品『ありがとうは最後まで』。退避室から、本編と3つのゲームへ。">
   <link rel="icon" href="assets/ena.webp" type="image/webp">
-  <title>ありがとうは最後まで | N3Co</title><style>
+  <title>ありがとうは最後まで | N3Co</title>
+  <style>
 :root{color-scheme:dark;--bg:#101617;--panel:#192224;--line:#334143;--light:#f4eee2;--muted:#b9c6c2;--gold:#f3c677;--ink:#171b18;font-family:Inter,"Noto Sans JP","Yu Gothic",sans-serif;scroll-behavior:smooth}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--light)}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}img,video{display:block;max-width:100%}p{line-height:1.75}h1,h2,h3,p,figure{margin:0}h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.18;letter-spacing:-.06em}h3{line-height:1.25}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}section{scroll-margin-top:74px}.skip{position:absolute;top:-60px;left:16px;z-index:9}.skip:focus{top:12px}.topbar{height:66px;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(4vw,20px);background:#101617eb;border-bottom:1px solid #ffffff14;backdrop-filter:blur(10px)}.brand{font-weight:800;font-size:15px;white-space:nowrap}.topbar nav{display:flex;gap:clamp(14px,3vw,44px);font-size:13px;color:var(--muted)}.topbar nav a,.brand{display:inline-flex;align-items:center;min-height:48px}.topbar a:hover,footer a:hover,.timeline a:hover{color:var(--gold)}
 .hero{isolation:isolate;position:relative;min-height:650px;min-height:clamp(580px,81svh,870px);display:grid;align-items:center;padding:44px max(7vw,24px);background:#171e20 url(assets/hero.webp) center 51%/cover no-repeat}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c1113ee 0%,#0c11139e 39%,#0c111304 80%),linear-gradient(0deg,#101617 0%,transparent 21%)}.hero-copy{padding-bottom:18px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.21em}.hero h1{font-size:clamp(3.35rem,8.2vw,8rem);letter-spacing:-.103em;line-height:1.03;font-weight:900;margin:22px 0 24px;text-shadow:0 3px 30px #0d1116a0}.hero h1 span{color:var(--gold)}.hero-line{font-weight:600;font-size:clamp(15px,1.6vw,22px);color:#f5e8d7}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button,.card button,.controls button,.game-button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:12px;padding:0 18px;border:1px solid transparent;border-radius:5px;font-weight:750;transition:background .2s,border-color .2s,transform .2s}.button:hover,.card button:hover,.controls button:hover,.game-button:hover{transform:translateY(-2px)}.primary{background:var(--gold);color:var(--ink)}.secondary{background:#142022ad;border-color:#dacdb788}.scroll-note{position:absolute;right:4vw;bottom:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;width:48px;height:48px}
@@ -110,6 +113,126 @@ img.road-object[data-kind="collectible"]{width:clamp(43px,9%,74px);filter:drop-s
 @media(prefers-reduced-motion:reduce){[data-reveal].in-view{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
+.cinema-nav{height:60px;background:#0a1114eb;border-color:#dde9df2e}
+.cinema-nav .brand{letter-spacing:.035em}
+.arrival{--approach:0;min-height:128svh;background:#0a1114}
+.arrival-frame{position:sticky;top:0;isolation:isolate;display:grid;align-items:end;min-height:calc(100svh - 60px);overflow:hidden;padding:clamp(28px,6vw,104px)}
+.arrival-frame::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/kikyo-room.webp) center/cover;opacity:max(0,calc((var(--approach) - .32)*1.08));transform:scale(calc(1 + var(--approach)*.26));transform-origin:88% 44%;pointer-events:none}
+.arrival-frame::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060b0ce8,transparent 72%),linear-gradient(0deg,#0a1114,transparent 40%);pointer-events:none}
+.arrival-art{position:absolute;z-index:-2;inset:0;transform-origin:69% 43%;transform:scale(calc(1 + var(--approach)*.22))}
+.arrival-art img{width:100%;height:100%;object-fit:cover;object-position:center}
+.arrival-copy{max-width:840px;opacity:calc(1 - var(--approach)*.52);translate:0 calc(var(--approach)*-26px)}
+.arrival-copy>p:not(.eyebrow){color:#ece3d2;font-weight:660;font-size:clamp(14px,1.8vw,21px)}
+.arrival h1{font-family:"Yu Mincho","Noto Serif JP",serif;color:#f7e7c9;font-size:clamp(3rem,9.5vw,9.2rem);font-weight:800;letter-spacing:-.09em;line-height:.96;margin:.24em 0 .2em;text-shadow:0 2px 24px #000a}
+.arrival h1 span{color:#ffce85}
+.arrival-choices{margin-top:clamp(14px,3vw,30px);display:flex;flex-wrap:wrap;gap:9px 25px}
+.arrival-choices a,.hatch-link{min-height:48px;display:inline-flex;align-items:center;gap:15px;border-bottom:1px solid #efbb73;color:#fff4e3;font-weight:750}
+.arrival-choices a:hover,.hatch-link:hover{color:#ffcf7d}
+.scene-heading{max-width:1050px;margin-inline:auto}
+.scene-heading h2{margin:7px 0 11px;font-family:"Yu Mincho","Noto Serif JP",serif;font-size:clamp(2.4rem,6.5vw,5.4rem);font-weight:800;color:#f5e5cc}
+.scene-heading>p:last-child{color:#c8d1ca}
+.film-scene{position:relative;padding:clamp(35px,6vw,84px) max(20px,6vw) clamp(44px,7vw,95px);overflow:hidden;background:radial-gradient(ellipse at 50% 72%,#172d30,#0a1114 66%);text-align:center}
+.film-scene .scene-heading{position:relative;z-index:1}
+.receiver{position:relative;max-width:960px;aspect-ratio:16/9;margin:12px auto 0;isolation:isolate}
+.receiver-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.receiver-screen{position:absolute;inset:20.6% 29.55% 28% 21.55%;overflow:hidden;background:#030705}
+.receiver-screen video,.receiver-screen iframe{width:100%;height:100%;object-fit:contain;border:0}
+.film-caption{display:flex;justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:#b9c7bd}
+.film-caption strong{color:#ebd7b6}
+.film-fullscreen{min-height:48px;padding:0 10px;border:0;border-bottom:1px solid #d2ab77;background:transparent;color:#ffe6c4;font-size:13px;font-weight:750}
+.hatch-scene{position:relative;display:grid;justify-items:center;align-content:end;gap:22px;min-height:clamp(390px,57vw,670px);padding:26px 20px clamp(42px,7vw,85px);text-align:center;isolation:isolate;background:#17201e url(assets/scene-hatch.webp) center 52%/cover}
+.hatch-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c1518 4%,#0c1518b9 27%,transparent 70%)}
+.hatch-link{margin:auto}
+.arcade{max-width:1280px;margin:auto;padding:0 4vw clamp(55px,8vw,106px);scroll-margin-top:77px}
+.arcade-switch{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #466266;border-bottom:0;background:#101b1e}
+.arcade-switch a{position:relative;display:grid;gap:2px;padding:clamp(8px,2vw,17px);text-align:center;justify-items:center;min-height:56px;border-right:1px solid #36484e}
+.arcade-switch a:last-child{border:0}
+.arcade-switch span{color:#c4d1cb;font-size:12px}
+.arcade-switch strong{font-size:clamp(18px,3vw,30px);line-height:1.13}
+.arcade-switch a[aria-selected="true"]{background:#234047;color:#e3fff8;box-shadow:inset 0 -3px #8bd6c7}
+.arcade-switch a:nth-child(2)[aria-selected="true"]{background:#432b22;box-shadow:inset 0 -3px #f5a568}
+.arcade-switch a:nth-child(3)[aria-selected="true"]{background:#262949;box-shadow:inset 0 -3px #a9baff}
+.arcade-stage{--accent:#bcf2d4;position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(410px,52vw,650px);overflow:hidden;border:1px solid #466266;background:#152323;animation:scene-cut .34s ease-out}
+.arcade-stage.akane{--accent:#ffc399}.arcade-stage.shion{--accent:#c8cfff}
+.arcade-stage img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 43%}
+.arcade-stage.akane img{object-position:45% 50%}
+.arcade-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070c10f6,#070c10ad 22%,transparent 62%),linear-gradient(90deg,#070c10a8,transparent 68%)}
+.stage-copy{max-width:590px;padding:clamp(22px,5vw,62px)}
+.stage-copy .eyebrow{color:var(--accent)}
+.stage-copy h3{font-size:clamp(2.1rem,6vw,5rem);letter-spacing:-.06em;line-height:1.07;margin:6px 0}
+.stage-copy>p:not(.eyebrow){color:#f3eadc;font-size:clamp(14px,2vw,18px)}
+.stage-copy button{display:inline-flex;align-items:center;gap:24px;min-height:48px;margin-top:20px;padding-inline:16px;border:0;border-radius:4px;color:#172222;font-weight:800;background:var(--accent)}
+.stage-copy button:hover{filter:brightness(1.12)}
+@keyframes scene-cut{from{opacity:.48}to{opacity:1}}
+.making-scene{position:relative;isolation:isolate;padding:clamp(48px,8vw,116px) max(20px,8vw);background:#1d2824 url(assets/scene-desk.webp) center/cover}
+.making-scene::before{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(90deg,#0c1518e8,#0c15185e 80%),linear-gradient(0deg,#0c1518a6,transparent)}
+.production-notebook{max-width:1050px;margin:28px auto 0;border-radius:5px;background:#eae1cb;color:#251e18;box-shadow:0 15px 60px #0008}
+.production-notebook details+details{border-top:1px solid #806b5959}
+.production-notebook summary{cursor:pointer;padding:13px clamp(14px,4vw,35px);font-weight:790;min-height:48px}
+.production-notebook summary:focus-visible{outline-color:#875321;outline-offset:-4px}
+.notebook-entry{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:20px;padding:0 clamp(14px,4vw,35px) 20px}
+.notebook-entry img{border-radius:4px;max-height:270px;object-fit:contain;width:100%}
+.notebook-entry figcaption{color:#514539;font-size:12px;margin-top:6px}
+.notebook-entry a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){
+  .arrival{min-height:118svh}
+  .arrival-frame{padding:22px 22px clamp(38px,8vh,72px)}
+  .arrival-frame::after{background:linear-gradient(0deg,#0a1114 8%,#0a1114e8 28%,transparent 67%)}
+  .arrival-art img{object-position:center 25%}
+  .arrival h1{font-size:clamp(2.8rem,11vw,5.9rem)}
+  .receiver{width:calc(100% + 24px);margin-left:-12px}
+  .hatch-scene{background-position:55% 50%}
+  .arcade-stage{min-height:460px}
+  .arcade-stage.kikyo img{object-position:64% center}
+  .arcade-stage.akane img{object-position:35% center}
+  .arcade-stage.shion img{object-position:53% center}
+  .notebook-entry{grid-template-columns:1fr;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.arrival{min-height:auto}.arrival-copy{opacity:1;translate:none}.arcade-stage{animation:none}}
+
+.slot-v3.cabinet{display:block;--marquee:clamp(49px,10vw,91px);--lower-panel:clamp(62px,13vw,112px);padding:calc(var(--marquee) + 6px) 8% calc(var(--lower-panel) + 6px)}
+.slot-face{display:grid;gap:7px;max-width:580px;margin:auto;container-type:inline-size}
+.slot-glass{display:grid;grid-template-columns:minmax(0,1fr) clamp(65px,24%,140px);align-items:center;gap:7px}
+.slot-glass .reels{--reel-cell:clamp(28px,8.7cqw,51px);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border:2px solid #8d8180;background:#2b282c}
+.slot-glass .reels::after{content:"";position:absolute;inset:33.333% 4px;border-block:1px solid #8c2c3655;pointer-events:none}
+.slot-window{position:relative;overflow:hidden;height:calc(var(--reel-cell)*3);border-radius:3px;background:#fff2df}
+.slot-window::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#23162168,transparent 24%,transparent 73%,#23162176);pointer-events:none}
+.slot-tape img{display:block;width:100%;height:var(--reel-cell);object-fit:contain;padding:4px 6px;background:linear-gradient(90deg,#d3c6b2,#fff7e5 23%,#f4e6d3 80%,#d1bdab)}
+.slot-glass .monitor{width:min(100%,85px);aspect-ratio:9/16;justify-self:center}
+.slot-display{display:flex;justify-content:space-between;align-items:stretch;gap:5px}
+.slot-display .lamp{min-height:44px;max-width:41%;padding:2px 5px;font-size:10px;line-height:1.17}
+.slot-display .lamp img{width:30px;height:30px}
+.slot-numbers{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;text-align:center}
+.slot-numbers div{border:1px solid #665253;border-radius:3px;background:#160d13;padding:2px 1px}
+.slot-numbers dt{font-size:clamp(9px,3.4cqw,12px);color:#f4ded0;white-space:nowrap}
+.slot-numbers dd{margin:0;color:#ff796d;font:800 clamp(14px,5.8cqw,25px)/1.2 ui-monospace,monospace}
+.slot-deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;align-items:center;background:linear-gradient(#75646a,#30282d 44%,#161316);border:1px solid #a38984;border-radius:6px;padding:4px 5px}
+.slot-left,.slot-stops{display:flex;gap:5px;align-items:center}
+.slot-deck button{min-height:48px;min-width:48px;border:1px solid #8f7475;color:#fbebe0;font-weight:850;font-size:11px}
+.slot-left .max-bet{padding:0 4px;background:linear-gradient(#632b3a,#30131e);border-radius:5px}
+.slot-left .lever{padding:0 3px;background:#271b22;border-radius:5px}
+.slot-left .lever span{display:block;margin:auto auto 2px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 27%,#d9b5ad,#52283b 44%,#120b10 78%)}
+.slot-left button:disabled{opacity:.53}
+.slot-stops button{flex:1;min-width:0;border-radius:50%;max-width:72px;border-color:#ffaba6;background:radial-gradient(circle at 43% 33%,#ffd7b6,#f67970 48%,#70182b 89%);color:#320f16;box-shadow:0 2px 4px #0d0104}
+.slot-stops button:disabled{background:radial-gradient(circle at 43% 33%,#96575d,#401e28 75%);color:#ffcfb9;border-color:#785054}
+.slot-deck button:enabled:active{transform:translateY(2px)}
+.slot-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.slot-meta .bonus-count{font:800 16px ui-monospace,monospace;color:#ffb49e}
+.slot-meta .slot-audio{margin-left:auto}
+@container(max-width:260px){.slot-deck{grid-template-columns:1fr}.slot-left button{flex:1}.slot-stops button{min-width:48px;max-width:none}}
+
+.kikyo-game .room-reading{display:grid;gap:5px}
+.room-progress{font-size:12px;color:#9bd1c4}
+.room-hotspots button[data-inspected="true"]::before{background:#e9d79f}
+.kikyo-game .clue-art{grid-template-columns:minmax(0,1fr) minmax(85px,.48fr);justify-items:stretch}
+.kikyo-game .clue-art img{height:clamp(112px,24vw,190px);object-fit:cover;object-position:center}
+.clue-art figcaption{align-self:center;padding:10px;font-weight:800;color:#d5e9d8}
+.ending-title{display:block;color:#ffcf89}
+.ride-stage::before{background:repeating-linear-gradient(90deg,transparent 0 19.7%,#eed3a059 19.7% 20%)}
+.ride-cue{position:absolute;inset:9px auto auto 50%;translate:-50%;z-index:3;background:#111c21ec;border:1px solid #a9cfc8;color:#ddfff0;padding:5px 12px;border-radius:4px;font:800 clamp(12px,3vw,17px) system-ui,sans-serif;white-space:nowrap;letter-spacing:.05em;pointer-events:none}
+.ride-cue[data-state="hit"]{color:#ffb4a7;border-color:#e59182}
+.bike{transition:left 90ms ease-out}
+
 </style><script type="module">
 const assets = 'assets/';
 const allEndings = ['朝の光', '約束の配達', '消えた足音', '明日への手紙', '受信成功', '灯りを継ぐ', '鳥の道しるべ', '見送る翼', '一人きりの出口', 'もう一度、朝まで'];
@@ -139,12 +262,13 @@ function kikyo(root) {
   try { found = JSON.parse(localStorage.getItem('n3co-kikyo-endings') ?? '[]'); } catch {}
   if (!Array.isArray(found)) found = [];
   found = [...new Set(found.filter(index => Number.isInteger(index) && index >= 0 && index < allEndings.length))];
-  root.innerHTML = '<div class="game-flow"><div class="game-screen room-stage"><img class="room-image" src="assets/kikyo-room.webp" alt="二段ベッド、缶の棚、受像機、丸い扉がある退避室"><div class="room-hotspots" role="group" aria-label="部屋の探索箇所"></div></div><figure class="clue-art" hidden><img alt=""></figure><p class="game-log" aria-live="polite"></p><div class="controls room-actions"></div><details class="end-list"><summary></summary><ol></ol></details></div>';
+  root.innerHTML = '<div class="game-flow kikyo-game"><div class="game-screen room-stage"><img class="room-image" src="assets/kikyo-room.webp" alt="二段ベッド、缶の棚、受像機、丸い扉がある退避室"><div class="room-hotspots" role="group" aria-label="部屋の探索箇所"></div></div><figure class="clue-art" hidden><img alt=""><figcaption></figcaption></figure><div class="room-reading"><p class="game-log" aria-live="polite"></p><p class="room-progress">調べた場所 0 / 5</p></div><div class="controls room-actions"></div><details class="end-list"><summary></summary><ol></ol></details></div>';
   const log = root.querySelector('.game-log');
   const actions = root.querySelector('.room-actions');
   const hotspots = root.querySelector('.room-hotspots');
   const clueFigure = root.querySelector('.clue-art');
   const clueImage = clueFigure.querySelector('img');
+  const inspected = new Set();
   clues.forEach(([name], index) => {
     const hotspot = document.createElement('button');
     hotspot.type = 'button';
@@ -180,8 +304,11 @@ function kikyo(root) {
   }
   function inspect(index) {
     const [name, description, choices] = clues[index];
+    inspected.add(index);
+    hotspots.children[index].dataset.inspected = 'true';
+    root.querySelector('.room-progress').textContent = '調べた場所 ' + inspected.size + ' / ' + clues.length;
     clueImage.src = assets + clueArt[index];
-    clueImage.alt = name;
+    clueFigure.querySelector('figcaption').textContent = name;
     clueFigure.hidden = false;
     hotspots.hidden = true;
     log.textContent = description;
@@ -195,7 +322,10 @@ function kikyo(root) {
       found.push(index);
       try { localStorage.setItem('n3co-kikyo-endings', JSON.stringify(found)); } catch {}
     }
-    log.textContent = 'エンド「' + allEndings[index] + '」 ' + endings[index];
+    const heading = document.createElement('strong');
+    heading.className = 'ending-title';
+    heading.textContent = 'エンド「' + allEndings[index] + '」';
+    log.replaceChildren(heading, endings[index]);
     actions.replaceChildren();
     button('もう一度プレイ', () => restart(true));
     actions.firstElementChild.focus();
@@ -251,6 +381,11 @@ async function getRanking(signal, entry) {
 function akane(root) {
   root.innerHTML = `<div class="game-flow"><div class="game-screen ride-stage" data-running="false" role="img" aria-label="バイクの5レーン道路"><img class="road-object bike" src="assets/ride-player.webp" alt=""></div><div class="stats"><label>距離 <progress class="distance" max="100" value="0"></progress><span class="percent">0%</span></label><label>エネルギー <progress class="energy" max="100" value="65"></progress><span class="energy-value">65</span></label><span class="score">スコア 0</span></div><div class="controls ride-controls"><button class="strong start" type="button">スタート</button><button class="left" type="button" aria-label="左のレーンへ" disabled>← 左</button><button class="right" type="button" aria-label="右のレーンへ" disabled>右 →</button></div><p class="game-log" aria-live="polite">左右のボタンか矢印キーで移動。スパナとガソリンを拾い、エネルギーが尽きる前にゴールへ。</p><video class="ride-clip" controls playsinline muted preload="metadata" aria-label="本編の切り抜き" hidden></video><button type="button" class="game-button clip-skip" hidden>リザルトへ</button><div class="game-result" hidden><strong class="rank"></strong><form class="controls"><input name="nickname" maxlength="20" required aria-label="ニックネーム" placeholder="ニックネーム"><button type="submit">ランキング登録</button></form><p class="rank-status" aria-live="polite"></p><h3>ランキング</h3><ol class="rank-list"></ol></div></div>`;
   const stage = root.querySelector('.ride-stage');
+  const cue = document.createElement('span');
+  cue.className = 'ride-cue';
+  cue.setAttribute('aria-hidden', 'true');
+  cue.hidden = true;
+  stage.append(cue);
   const bike = root.querySelector('.bike');
   const start = root.querySelector('.start');
   const left = root.querySelector('.left');
@@ -274,6 +409,8 @@ function akane(root) {
   let lane, energy, pickups, crashes, duration, frame, began, running = false;
   let active = [];
   let next = 0;
+  let cueUntil = 0;
+  let hiddenSince;
   let rank = '';
   let score = 0;
   locate(bike, 2, 1);
@@ -329,19 +466,27 @@ function akane(root) {
         pickups++;
         energy = Math.min(100 + duration * .68, energy + (item.type === 4 ? 14 : 24));
         log.textContent = roadItems[item.type][0] + 'を拾った。';
+        showCue('エネルギー +' + (item.type === 4 ? 14 : 24), 'pickup');
       } else {
         crashes++;
         energy -= 24;
         log.textContent = roadItems[item.type][0] + 'に接触。エネルギー減少。';
+        showCue('エネルギー −24', 'hit');
       }
     }
     active = active.filter(item => item.element.isConnected);
     const remaining = update();
+    cue.hidden = duration > cueUntil;
     if (remaining === 0 || duration >= rideDuration) {
       finish(remaining > 0);
       return;
     }
     frame = requestAnimationFrame(tick);
+  }
+  function showCue(text, state) {
+    cue.textContent = text;
+    cue.dataset.state = state;
+    cueUntil = duration + 1;
   }
   function finish(cleared) {
     running = false;
@@ -351,10 +496,16 @@ function akane(root) {
       start.disabled = false;
       start.textContent = 'リトライ';
       log.textContent = 'エネルギー切れ。工具と燃料を拾って、もう一度。';
+      cue.textContent = 'エネルギー切れ';
+      cue.dataset.state = 'hit';
+      cue.hidden = false;
       return;
     }
     rank = score >= 1550 ? 'S' : score >= 1150 ? 'A' : 'B';
     log.textContent = 'ゴール！ 成績に応じた本編の切り抜きです。';
+    cue.textContent = 'GOAL';
+    cue.dataset.state = 'pickup';
+    cue.hidden = false;
     skip.hidden = video.hidden = false;
     video.src = assets + 'ride-' + rank.toLowerCase() + '.mp4';
     video.play().catch(() => {});
@@ -384,6 +535,7 @@ function akane(root) {
     lane = 2;
     energy = 65;
     pickups = crashes = duration = next = 0;
+    hiddenSince = undefined;
     active.forEach(item => item.element.remove());
     active = [];
     video.hidden = results.hidden = skip.hidden = true;
@@ -397,6 +549,8 @@ function akane(root) {
     running = true;
     began = performance.now();
     log.textContent = 'スタート。';
+    showCue('START', 'pickup');
+    cue.hidden = false;
     frame = requestAnimationFrame(tick);
   }
   start.onclick = begin;
@@ -425,6 +579,14 @@ function akane(root) {
     }
   };
   window.addEventListener('keydown', key, { signal: controller.signal });
+  document.addEventListener('visibilitychange', () => {
+    if (!running) return;
+    if (document.hidden) hiddenSince = performance.now();
+    else if (hiddenSince !== undefined) {
+      began += performance.now() - hiddenSince;
+      hiddenSince = undefined;
+    }
+  }, { signal: controller.signal });
   return () => {
     controller.abort();
     runController?.abort();
@@ -433,34 +595,71 @@ function akane(root) {
   };
 }
 
-const symbols = [
-  ['赤7', 'seven'], ['ダイヤ', 'diamond'], ['ベル', 'bell'],
-  ['チェリー', 'cherries'], ['星', 'star'], ['月', 'moon']
+const slotAssets = 'assets/';
+const reelArt = {
+  seven: '赤７', diamond: 'ダイヤ', bell: 'ベル', cherries: 'チェリー',
+  star: '星', moon: '月'
+};
+const reelStrips = [
+  ['seven','bell','diamond','cherries','bell','moon','seven','bell','star','diamond','moon','bell'],
+  ['bell','seven','moon','diamond','bell','star','cherries','seven','bell','diamond','moon','star'],
+  ['diamond','bell','seven','star','moon','bell','cherries','diamond','seven','bell','star','moon']
 ];
+const reachFlags = ['big', 'reg', 'near'];
+const wrapReel = (value, size) => (value % size + size) % size;
 
 function shion(root) {
-  root.innerHTML = `<div class="game-flow"><div class="cabinet"><div class="machine"><div class="machine-label">ENA ARCADE</div><div class="lamp" data-lit="false"><img src="assets/slot-lamp.webp" alt=""><span>エナランプ 消灯</span></div><div class="reels" aria-label="3リール"></div><div class="stats"><span class="credit">クレジット 30</span><span>3枚ベット</span><span class="bonus-count">BIG 0 / REG 0</span></div><div class="controls slot-controls"><button class="strong lever" type="button">レバー</button><button type="button" data-stop="0" aria-label="左リールを止める" disabled>左</button><button type="button" data-stop="1" aria-label="中リールを止める" disabled>中</button><button type="button" data-stop="2" aria-label="右リールを止める" disabled>右</button></div></div><div class="monitor" data-dark="false"><video muted loop playsinline autoplay preload="metadata" src="assets/slot-idle.mp4" aria-label="本編映像モニター"></video><p aria-hidden="true"></p></div></div><p class="game-log" aria-live="polite">レバーで回転。左・中・右のボタンを押してリールを止めてください。</p><div class="controls"><button class="reset-slot" type="button" hidden>最初から遊ぶ</button></div></div>`;
-  const credits = root.querySelector('.credit');
-  const bonusCount = root.querySelector('.bonus-count');
-  const lamp = root.querySelector('.lamp');
-  const lampLabel = lamp.querySelector('span');
-  const reels = root.querySelector('.reels');
-  const lever = root.querySelector('.lever');
+  root.innerHTML = `<div class="game-flow shion-game">
+    <div class="cabinet slot-v3">
+      <div class="slot-face">
+        <div class="slot-glass">
+          <div class="reels" aria-label="３連リール"></div>
+          <div class="monitor" data-dark="false"><video muted loop playsinline autoplay preload="metadata" src="assets/slot-idle.mp4" aria-label="本編映像モニター"></video><p></p></div>
+        </div>
+        <div class="slot-display">
+          <div class="lamp" data-lit="false"><img src="assets/slot-lamp.webp" alt=""><span>エナランプ</span></div>
+          <dl class="slot-numbers"><div><dt>クレジット</dt><dd class="credit">040</dd></div><div><dt>BET</dt><dd class="bet-value">0</dd></div><div><dt>払い出し</dt><dd class="payout">00</dd></div></dl>
+        </div>
+        <div class="slot-deck">
+          <div class="slot-left"><button class="max-bet" type="button">MAX BET</button><button class="lever" type="button"><span aria-hidden="true"></span>レバー</button></div>
+          <div class="slot-stops"><button type="button" data-stop="0" aria-label="左リールを止める" disabled>左</button><button type="button" data-stop="1" aria-label="中リールを止める" disabled>中</button><button type="button" data-stop="2" aria-label="右リールを止める" disabled>右</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="slot-meta"><span class="bonus-count">BIG 0 / REG 0</span><button type="button" class="game-button slot-audio" aria-pressed="false">効果音 OFF</button><button class="game-button reset-slot" type="button" hidden>クレジットを補充</button></div>
+    <p class="game-log" aria-live="polite"></p>
+    <details class="end-list"><summary>打ち方と配当</summary><p>通常は３枚BET。ＢでBET、スペースでレバー、１・２・３で停止できます。赤７はBIG、ダイヤはREG。ベルは６枚、チェリーは２枚、月はリプレイです。</p></details>
+  </div>`;
+
+  const query = selector => root.querySelector(selector);
+  const reels = query('.reels');
+  const bet = query('.max-bet');
+  const lever = query('.lever');
   const stopButtons = [...root.querySelectorAll('[data-stop]')];
-  const reset = root.querySelector('.reset-slot');
-  const log = root.querySelector('.game-log');
-  const monitor = root.querySelector('.monitor');
-  const video = root.querySelector('video');
+  const audioToggle = query('.slot-audio');
+  const lamp = query('.lamp');
+  const reset = query('.reset-slot');
+  const log = query('.game-log');
+  const monitor = query('.monitor');
+  const video = query('video');
   const cue = monitor.querySelector('p');
-  let credit = 30;
-  let turns = 0;
+  const abort = new AbortController();
+  const timers = new Set();
+  let sound;
+  let audioOn = false;
+  let credit = 40;
+  let staked = 0;
+  let payout = 0;
   let big = 0;
   let reg = 0;
-  let rolling = [false, false, false];
-  let positions = [0, 2, 4];
-  let outcome = '';
-  let interval;
-  const timers = new Set();
+  let flag = '';
+  let pending = '';
+  let bonus = null;
+  let mode = 'ready';
+  let frame;
+  let tickTime;
+  let spinStart;
+
   function after(callback, milliseconds) {
     const id = setTimeout(() => {
       timers.delete(id);
@@ -468,137 +667,273 @@ function shion(root) {
     }, milliseconds);
     timers.add(id);
   }
-  const windows = positions.map(() => {
-    const reel = document.createElement('div');
-    reel.className = 'reel';
-    reel.innerHTML = '<img alt=""><img alt=""><img alt="">';
-    reels.append(reel);
-    return [...reel.children];
-  });
-  function paintReel(index) {
-    windows[index].forEach((element, row) => {
-      const [name, art] = symbols[(positions[index] + row + symbols.length - 1) % symbols.length];
-      element.src = assets + 'slot-' + art + '.webp';
-      element.alt = row === 1 ? name : '';
+  function chime(frequencies, duration = .055, wave = 'triangle') {
+    if (!audioOn || !sound || sound.state !== 'running') return;
+    frequencies.forEach((frequency, index) => {
+      const start = sound.currentTime + index * .07;
+      const oscillator = sound.createOscillator();
+      const volume = sound.createGain();
+      oscillator.type = wave;
+      oscillator.frequency.value = frequency;
+      volume.gain.setValueAtTime(.075, start);
+      volume.gain.exponentialRampToValueAtTime(.001, start + duration);
+      oscillator.connect(volume).connect(sound.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+      oscillator.onended = () => { oscillator.disconnect(); volume.disconnect(); };
     });
   }
-  function stats() {
-    credits.textContent = 'クレジット ' + credit;
-    bonusCount.textContent = 'BIG ' + big + ' / REG ' + reg;
+  const wheels = reelStrips.map((strip, index) => {
+    const window = document.createElement('div');
+    window.className = 'slot-window';
+    const tape = document.createElement('div');
+    tape.className = 'slot-tape';
+    for (const art of [...strip, ...strip.slice(0, 3)]) {
+      const image = document.createElement('img');
+      image.src = slotAssets + 'slot-' + art + '.webp';
+      image.alt = '';
+      image.draggable = false;
+      tape.append(image);
+    }
+    window.setAttribute('role', 'img');
+    window.append(tape);
+    reels.append(window);
+    return { window, tape, strip, position: index * 2 + 1, moving: false, braking: null };
+  });
+  function paint(wheel) {
+    const top = wrapReel(wheel.position - 1, wheel.strip.length);
+    wheel.tape.style.transform = 'translateY(' + (-top / wheel.tape.childElementCount * 100) + '%)';
+  }
+  function center(wheel) {
+    return wheel.strip[wrapReel(Math.round(wheel.position), wheel.strip.length)];
+  }
+  function label(wheel) {
+    wheel.window.setAttribute('aria-label', '中段 ' + reelArt[center(wheel)]);
+  }
+  function display() {
+    query('.credit').textContent = String(credit).padStart(3, '0');
+    query('.bet-value').textContent = staked;
+    query('.payout').textContent = String(payout).padStart(2, '0');
+    query('.bonus-count').textContent = 'BIG ' + big + ' / REG ' + reg;
+    lamp.dataset.lit = String(pending === 'big' || bonus?.type === 'big');
+    lamp.querySelector('span').textContent = lamp.dataset.lit === 'true' ? 'BIG 確定' : 'エナランプ';
+    bet.disabled = mode !== 'ready' || staked > 0 || credit < stake();
+    lever.disabled = mode !== 'ready' || staked === 0;
+    reset.hidden = mode !== 'ready' || staked > 0 || credit >= stake();
+  }
+  function stake() { return bonus ? 1 : 3; }
+  function assignBet(value) {
+    staked = value;
+    credit -= value;
+    payout = 0;
+    display();
+  }
+  function ready(message) {
+    mode = 'ready';
+    log.textContent = message + (staked === 0 && credit < stake() ? ' クレジットを補充できます。' : '');
+    display();
   }
   function play(name, loop) {
-    const source = assets + name + '.mp4';
+    const source = slotAssets + name + '.mp4';
     video.loop = loop;
     if (video.getAttribute('src') !== source) video.src = source;
-    else video.currentTime = 0;
+    else if (video.readyState) video.currentTime = 0;
     video.play().catch(() => {});
   }
-  function light(on) {
-    lamp.dataset.lit = String(on);
-    lampLabel.textContent = on ? 'エナランプ 点灯・BIG確定' : 'エナランプ 消灯';
-  }
-  function ready() {
-    lever.disabled = credit < 3;
-    reset.hidden = credit >= 3;
-    if (lever.disabled) log.textContent += ' クレジット切れ。最初から遊べます。';
-  }
-  function nextRound(result) {
-    cue.textContent = result;
-    ready();
-  }
   function reach() {
+    mode = 'reach';
+    let count = 3;
+    cue.textContent = String(count);
     play('slot-reach', false);
-    cue.textContent = '3';
-    log.textContent = 'リーチ。3秒以内に画面が消えればボーナス。';
-    after(() => { cue.textContent = '2'; }, 1000);
-    after(() => { cue.textContent = '1'; }, 2000);
-    if (outcome === 'BIG' || outcome === 'REG') {
+    log.textContent = 'リーチ。カウントが０になる前にプチュンが来ればボーナス。';
+    chime([466]);
+    for (const second of [1, 2]) {
       after(() => {
-        monitor.dataset.dark = 'true';
-        video.pause();
-        cue.textContent = '';
-      }, 2420);
-      after(() => {
-        const isBig = outcome === 'BIG';
-        if (isBig) big++; else reg++;
-        credit += isBig ? 30 : 12;
-        stats();
-        light(isBig);
-        monitor.dataset.dark = 'false';
-        play(isBig ? 'slot-big' : 'slot-idle', true);
-        log.textContent = isBig ? 'プチュン！ エナランプ点灯。BIGボーナス！' : 'プチュン！ REGボーナス。';
-        nextRound(outcome);
-      }, 2880);
-    } else {
-      after(() => {
-        play('slot-idle', true);
-        log.textContent = '今回はボーナスなし。次のレバーで再挑戦。';
-        nextRound('0');
-      }, 3000);
+        cue.textContent = String(--count);
+        chime([466]);
+      }, second * 1000);
     }
+    if (flag === 'near') {
+      after(() => {
+        cue.textContent = '0';
+        play('slot-idle', true);
+        ready('今回は見送り。MAX BETで次のゲームへ。');
+      }, 3000);
+      return;
+    }
+    after(() => {
+      monitor.dataset.dark = 'true';
+      cue.textContent = '';
+      video.pause();
+      chime([96], .16, 'sine');
+    }, 2420);
+    after(() => {
+      pending = flag;
+      monitor.dataset.dark = 'false';
+      cue.textContent = pending === 'big' ? 'BIG' : 'REG';
+      play(pending === 'big' ? 'slot-big' : 'slot-idle', true);
+      chime([523, 659, 784, 1047], .12);
+      ready(pending === 'big' ? 'エナランプ点灯、BIG確定。次のゲームで赤７をそろえよう。'
+        : 'REG確定。次のゲームでダイヤをそろえよう。');
+    }, 2850);
+  }
+  function settle() {
+    staked = 0;
+    const centers = wheels.map(center);
+    const match = art => centers.every(symbol => symbol === art);
+    if (bonus) {
+      payout = 15;
+      credit += payout;
+      bonus.left--;
+      chime([784, 988]);
+      if (bonus.left === 0) {
+        cue.textContent = '';
+        bonus = null;
+        play('slot-idle', true);
+        ready('ボーナス終了。MAX BETで通常ゲームへ。');
+      } else {
+        ready('15枚払い出し。ボーナス残り ' + bonus.left + ' ゲーム。');
+      }
+      return;
+    }
+    if (pending) {
+      const art = pending === 'big' ? 'seven' : 'diamond';
+      if (!match(art)) {
+        ready('告知は継続。絵柄が中段へ近づいたところで止めてみよう。');
+        return;
+      }
+      bonus = { type: pending, left: pending === 'big' ? 4 : 2 };
+      if (pending === 'big') big++; else reg++;
+      pending = '';
+      chime([659, 784, 988, 1318], .16);
+      ready('ボーナス開始。１枚BETで、残り ' + bonus.left + ' ゲーム。');
+      return;
+    }
+    if (reachFlags.includes(flag)) {
+      display();
+      reach();
+    } else if (flag === 'replay' && match('moon')) {
+      staked = 3;
+      chime([440, 660]);
+      ready('リプレイ。レバーで次のゲームへ。');
+    } else {
+      payout = flag === 'bell' && match('bell') ? 6 : flag === 'cherry' && centers[0] === 'cherries' ? 2 : 0;
+      credit += payout;
+      if (payout) chime([587, 784]);
+      ready(payout ? payout + '枚払い出し。' : 'はずれ。MAX BETで次のゲームへ。');
+    }
+  }
+  function tick(timestamp) {
+    const elapsed = Math.max(0, Math.min(50, timestamp - tickTime));
+    tickTime = timestamp;
+    for (const wheel of wheels) {
+      if (wheel.braking) {
+        const { from, target, started } = wheel.braking;
+        const progress = Math.min(1, (timestamp - started) / 145);
+        wheel.position = from + (target - from) * (1 - (1 - progress) ** 3);
+        if (progress === 1) {
+          wheel.braking = null;
+          label(wheel);
+        }
+      } else if (wheel.moving) {
+        wheel.position += elapsed * .014;
+      }
+      paint(wheel);
+    }
+    if (timestamp - spinStart >= 160) {
+      stopButtons.forEach((button, index) => { button.disabled = !wheels[index].moving; });
+    }
+    if (wheels.some(wheel => wheel.moving || wheel.braking)) frame = requestAnimationFrame(tick);
+    else settle();
   }
   function stop(index) {
-    if (!rolling[index]) return;
-    rolling[index] = false;
-    stopButtons[index].disabled = true;
-    if (outcome === 'BIG') positions[index] = 0;
-    if (outcome === 'REG') positions[index] = 1;
-    if (outcome === 'chance') positions[index] = [0, 0, 3][index];
-    if (outcome === 'small') positions[index] = 2;
-    if (!outcome) positions[index] = (positions[0] + index + 2) % symbols.length;
-    paintReel(index);
-    if (rolling.some(Boolean)) return;
-    clearInterval(interval);
-    if (outcome === 'small') {
-      credit += 6;
-      stats();
-      log.textContent = 'ベルがそろった。6枚払い出し。';
-      nextRound('');
-    } else if (outcome) {
-      reach();
-    } else {
-      log.textContent = 'もう一度レバーで回せます。';
-      nextRound('');
+    const wheel = wheels[index];
+    if (mode !== 'spinning' || !wheel.moving || stopButtons[index].disabled) return;
+    const wanted = pending ? pending === 'big' ? 'seven' : 'diamond'
+      : bonus || flag === 'bell' ? 'bell'
+      : flag === 'replay' ? 'moon'
+      : flag === 'cherry' && index === 0 ? 'cherries'
+      : reachFlags.includes(flag) && index !== 2 ? 'seven' : '';
+    const at = Math.ceil(wheel.position);
+    let target = at;
+    if (wanted) {
+      const maxSlip = pending ? 5 : 4;
+      for (let offset = 0; offset <= maxSlip; offset++) {
+        if (wheel.strip[wrapReel(at + offset,wheel.strip.length)] === wanted) {
+          target = at + offset;
+          break;
+        }
+      }
     }
+    // Avoid drawing an unannounced three-symbol combination on a losing spin.
+    const other = wheels.filter(candidate => candidate !== wheel);
+    const result = wheel.strip[wrapReel(target, wheel.strip.length)];
+    if ((!wanted || result !== wanted) && other.every(candidate => !candidate.moving &&
+        candidate.strip[wrapReel(candidate.braking?.target ?? Math.round(candidate.position), candidate.strip.length)] === result)) {
+      target++;
+    }
+    wheel.moving = false;
+    wheel.braking = { from: wheel.position, target, started: performance.now() };
+    stopButtons[index].disabled = true;
+    chime([220 - index * 26], .06, 'triangle');
   }
+  bet.onclick = () => {
+    assignBet(stake());
+    log.textContent = bonus ? 'ボーナス１枚BET。レバーオン。' : '３枚BET。レバーオン。';
+    chime([523], .036);
+  };
   lever.onclick = () => {
-    credit -= 3;
-    turns++;
-    stats();
-    light(false);
-    cue.textContent = '';
-    play('slot-idle', true);
-    const draw = Math.random();
-    // The preview guarantees one BIG by the fifth game so visitors can see the full effect.
-    outcome = draw < .14 || (turns === 5 && big === 0) ? 'BIG' : draw < .24 ? 'REG' : draw < .4 ? 'chance' : draw < .7 ? 'small' : '';
-    log.textContent = 'リール回転中。停止ボタンを押してください。';
-    lever.disabled = true;
-    rolling.fill(true);
-    stopButtons.forEach(button => { button.disabled = false; });
-    interval = setInterval(() => {
-      positions.forEach((position, index) => {
-        if (!rolling[index]) return;
-        positions[index] = (position + 1) % symbols.length;
-        paintReel(index);
-      });
-    }, 90);
+    mode = 'spinning';
+    const chance = Math.random();
+    flag = chance < .09 ? 'big' : chance < .145 ? 'reg' : chance < .255 ? 'near'
+      : chance < .45 ? 'bell' : chance < .57 ? 'replay' : chance < .69 ? 'cherry' : '';
+    if (!bonus && !pending) {
+      cue.textContent = '';
+      play('slot-idle', true);
+    }
+    wheels.forEach(wheel => { wheel.moving = true; wheel.braking = null; });
+    log.textContent = 'リール回転中。左・中・右を押して止める。';
+    display();
+    chime([130, 196], .08);
+    tickTime = spinStart = performance.now();
+    frame = requestAnimationFrame(tick);
   };
   stopButtons.forEach((button, index) => { button.onclick = () => stop(index); });
   reset.onclick = () => {
-    credit = 30;
-    turns = big = reg = 0;
-    light(false);
-    cue.textContent = '';
-    log.textContent = 'レバーで回転。停止ボタンでリールを止めてください。';
-    stats();
-    ready();
-    lever.focus();
+    credit = 40;
+    ready('クレジットを40枚補充しました。');
+    bet.focus();
   };
-  positions.forEach((_, index) => paintReel(index));
+  audioToggle.onclick = async () => {
+    audioOn = !audioOn;
+    if (audioOn) {
+      try {
+        sound ??= new AudioContext();
+        await sound.resume();
+      } catch { audioOn = false; }
+    }
+    if (abort.signal.aborted) return;
+    audioToggle.setAttribute('aria-pressed', String(audioOn));
+    audioToggle.textContent = '効果音 ' + (audioOn ? 'ON' : 'OFF');
+    chime([660]);
+  };
+  const shortcuts = new Map([['b',bet],[' ',lever], ...stopButtons.map((button,index) => [String(index + 1),button])]);
+  window.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === ' ' && event.target.matches('button, a, summary, input')) return;
+    const action = shortcuts.get(event.key.toLowerCase());
+    if (!action || action.disabled) return;
+    event.preventDefault();
+    action.click();
+  }, { signal: abort.signal });
+  wheels.forEach(wheel => { paint(wheel); label(wheel); });
+  ready('MAX BET → レバー → ３つの停止ボタン。');
   return () => {
-    clearInterval(interval);
+    abort.abort();
+    cancelAnimationFrame(frame);
     timers.forEach(clearTimeout);
     video.pause();
+    if (sound) sound.close().catch(() => {});
   };
 }
 
@@ -614,6 +949,20 @@ if (/^[\w-]{11}$/.test(links.youtubeId)) {
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.loading = 'lazy';
   document.querySelector('#film-player').replaceChildren(frame);
+  document.querySelector('#film-status').replaceChildren(Object.assign(document.createElement('strong'), {textContent:'本編'}));
+} else {
+  const trailer = document.querySelector('#film-player video');
+  const enlarge = document.querySelector('.film-fullscreen');
+  if (trailer.webkitEnterFullscreen || (document.fullscreenEnabled && trailer.requestFullscreen)) {
+    enlarge.hidden = false;
+    enlarge.onclick = async () => {
+      try {
+        if (document.fullscreenEnabled && trailer.requestFullscreen) await trailer.requestFullscreen();
+        else trailer.webkitEnterFullscreen();
+      } catch {}
+      trailer.play().catch(() => {});
+    };
+  }
 }
 function addLink(parent, url, label, hosts) {
   let target;
@@ -638,16 +987,61 @@ document.querySelectorAll('.members li').forEach((member, index) => {
   addLink(member, links.team[index], member.querySelector('strong').textContent + 'のX', profileHosts);
 });
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('in-view');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: .16 });
-  document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+const arrival = document.querySelector('.arrival');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let waitingForFrame = false;
+function updateArrival() {
+  waitingForFrame = false;
+  if (motion.matches) {
+    arrival.style.removeProperty('--approach');
+    return;
+  }
+  const distance = arrival.offsetHeight - arrival.firstElementChild.offsetHeight;
+  if (distance <= 0) return;
+  const progress = Math.max(0, Math.min(1, -arrival.getBoundingClientRect().top / distance));
+  arrival.style.setProperty('--approach', progress.toFixed(3));
 }
+function queueArrival() {
+  if (waitingForFrame) return;
+  waitingForFrame = true;
+  requestAnimationFrame(updateArrival);
+}
+window.addEventListener('scroll', queueArrival, { passive: true });
+window.addEventListener('resize', queueArrival);
+motion.addEventListener('change', queueArrival);
+queueArrival();
+
+const switcher = document.querySelector('[data-arcade-switch]');
+const tabs = [...switcher.querySelectorAll('a')];
+const stages = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+switcher.setAttribute('role', 'tablist');
+function selectScene(index, focus = false) {
+  tabs.forEach((tab, position) => {
+    tab.setAttribute('aria-selected', String(position === index));
+    tab.tabIndex = position === index ? 0 : -1;
+    stages[position].hidden = position !== index;
+  });
+  if (focus) tabs[index].focus();
+}
+for (const [index, tab] of tabs.entries()) {
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', stages[index].id);
+  stages[index].setAttribute('role', 'tabpanel');
+  stages[index].setAttribute('aria-labelledby', tab.id);
+  tab.addEventListener('click', event => {
+    event.preventDefault();
+    selectScene(index);
+  });
+  tab.addEventListener('keydown', event => {
+    const key = event.key;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return;
+    event.preventDefault();
+    const next = key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 :
+      (index + (key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    selectScene(next, true);
+  });
+}
+selectScene(Math.max(0, tabs.findIndex(tab => tab.hash === location.hash)));
 
 const games = { kikyo: ['桔響ゲーム', kikyo], akane: ['アカネゲーム', akane], shion: ['シオンゲーム', shion] };
 const dialog = document.querySelector('#game-dialog');
@@ -675,18 +1069,58 @@ dialog.addEventListener('close', () => {
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header class="topbar"><a class="brand" href="#main" aria-label="ありがとうは最後まで トップ">ありがとうは最後まで</a><nav aria-label="メインメニュー"><a href="#film">本編</a><a href="#play">プレイランド</a><a href="#making">足跡</a><a href="#team">N3Co</a></nav></header>
+  <header class="topbar cinema-nav">
+    <a class="brand" href="#main">ありがとうは最後まで</a>
+    <nav aria-label="メインメニュー"><a href="#film">本編</a><a href="#play">プレイランド</a><a href="#making">足跡</a><a href="#team">N3Co</a></nav>
+  </header>
   <main id="main">
-    <section class="hero" aria-labelledby="title"><picture class="hero-art"><source media="(max-width: 680px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="" fetchpriority="high"></picture><div class="hero-copy"><p class="eyebrow">チーム N3Co 作品</p><h1 id="title" aria-label="ありがとうは最後まで">ありがとうは<br>最後まで<span aria-hidden="true">。</span></h1><p class="hero-line">最後の夜、退避室で。<br>三人は、伝えたいことがあった。</p><div class="actions"><a class="button primary" href="#film">▶ 本編を観る</a><a class="button secondary" href="#play">プレイランドへ <span aria-hidden="true">↗</span></a></div></div><a class="scroll-note" href="#film" aria-label="本編へスクロール">↓</a></section>
-    <section class="section film" id="film" data-reveal><div class="section-side"><p class="eyebrow">THE FILM</p><h2>本編</h2><p>退避室で暮らす桔響、アカネ、シオン。外の世界と隔てられた一室で、三人は最後の夜を迎える。</p></div><div class="screen" id="film-player"><img src="assets/kikyo-room.webp" alt="ランタンが灯る退避室" loading="lazy"><div class="screen-overlay"><strong>ありがとうは最後まで</strong><span>本編の公開をお待ちください</span></div></div></section>
-    <section class="section playground" id="play"><div class="section-title"><p class="eyebrow">PLAYLAND</p><h2>プレイランド</h2></div><div class="cards">
-      <article class="card kikyo" data-reveal><img src="assets/kikyo.webp" alt="円い扉を見つめる桔響" loading="lazy"><div class="card-body"><p class="genre">脱出シミュレーション · 月真猫</p><h3>桔響ゲーム</h3><p>隔離部屋から脱出せよ。調べたものと最後の選択で、10種類のエンドに分かれる。</p><button type="button" data-game="kikyo">部屋を探索する <span aria-hidden="true">↗</span></button></div></article>
-      <article class="card akane" data-reveal><img src="assets/akane.webp" alt="夕暮れの道をバイクで走るアカネ" loading="lazy"><div class="card-body"><p class="genre">バイクアクション · Nokosu</p><h3>アカネゲーム</h3><p>5レーンを駆け抜けろ。工具と燃料を拾って、ゴールで本編の切り抜きを解放。</p><button type="button" data-game="akane">バイクで走る <span aria-hidden="true">↗</span></button></div></article>
-      <article class="card shion" data-reveal><img src="assets/shion.webp" alt="レトロなスロット筐体のそばに立つシオン" loading="lazy"><div class="card-body"><p class="genre">Aタイプ風パチスロ · ねね</p><h3>シオンゲーム</h3><p>レバーオン。縦長モニターに映る3秒のリーチ。エナランプが光ればBIG確定。</p><button type="button" data-game="shion">リールを回す <span aria-hidden="true">↗</span></button></div></article>
-    </div></section>
-    <section class="section making" id="making"><div class="section-title"><p class="eyebrow">BEHIND THE FILM</p><h2>足跡</h2><p>退避室の見取り図から、最後の編集まで。</p></div><div class="making-layout"><figure><img src="assets/planning.webp" alt="退避室の配置を決めた制作資料" loading="lazy"><figcaption>退避室の配置資料</figcaption></figure><ol class="timeline"><li><h3>アースアフター</h3><p>作品につながる世界観は、アースアフターのサイトへ。</p><a href="https://tsukilab.jp/tsukimao/robo/earthafter/" target="_blank" rel="noopener noreferrer">アースアフターを見る ↗</a></li><li><h3>退避室を組み立てる</h3><p>扉、二段ベッド、受像機の位置を固定。3Dのプレビズで、カメラを反対側に回したときの左右や人物の寸法を確かめた。</p></li><li><h3>カットをつなぐ</h3><p>Claudeで場面ごとの構図と動きを整理し、GPTの画像生成で基準画に起こした。桔響の髪と鞄が、前後のカットで自然につながるかを確認した。</p></li><li><h3>映像と音を重ねる</h3><p>モールの冒頭、退避室の場面、「ありがとうゲーム」をつなぎ、時計の音やエナの声まで本編の流れに合わせて調整した。</p></li></ol></div></section>
+    <section class="arrival" aria-labelledby="title">
+      <div class="arrival-frame">
+        <picture class="arrival-art"><source media="(max-width: 680px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="" fetchpriority="high"></picture>
+        <div class="arrival-copy">
+          <p class="eyebrow">N3Co 作品</p>
+          <h1 id="title">ありがとうは<br><span>最後まで</span></h1>
+          <p>退避室で迎える、三人の最後の夜。</p>
+          <div class="arrival-choices"><a href="#film">受像機へ <span aria-hidden="true">↓</span></a><a href="#play">プレイランドへ <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="film-scene" id="film" aria-labelledby="film-title">
+      <div class="scene-heading"><p class="eyebrow">THE FILM</p><h2 id="film-title">受像機の向こう</h2><p>退避室で暮らす桔響、アカネ、シオン。<br>外の世界と隔てられた一室で、三人は最後の夜を迎える。</p></div>
+      <div class="receiver">
+        <img class="receiver-art" src="assets/scene-crt.webp" alt="" loading="lazy">
+        <div class="receiver-screen" id="film-player">
+          <video controls playsinline preload="none" poster="assets/trailer-poster.webp" aria-label="ありがとうは最後まで 公式予告編"><source src="assets/trailer.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+      <div class="film-caption" id="film-status"><strong>公式予告編</strong><span>本編は公開準備中</span><button class="film-fullscreen" type="button" hidden>予告編を拡大</button></div>
+    </section>
+
+    <section class="play-scene" id="play" aria-labelledby="play-title">
+      <header class="hatch-scene"><div class="scene-heading"><p class="eyebrow">PLAYLAND</p><h2 id="play-title">扉のその先へ</h2><p>誰の世界で遊ぶ？</p></div><a class="hatch-link" href="#arcade">プレイランドに入る <span aria-hidden="true">↓</span></a></header>
+      <div class="arcade" id="arcade">
+        <nav class="arcade-switch" aria-label="ゲームを選ぶ" data-arcade-switch>
+          <a id="arcade-kikyo" href="#stage-kikyo"><span>脱出</span><strong>桔響</strong></a>
+          <a id="arcade-akane" href="#stage-akane"><span>バイク</span><strong>アカネ</strong></a>
+          <a id="arcade-shion" href="#stage-shion"><span>パチスロ</span><strong>シオン</strong></a>
+        </nav>
+        <article class="arcade-stage kikyo" id="stage-kikyo"><img src="assets/kikyo.webp" alt="円い扉を見つめる桔響" loading="lazy"><div class="stage-copy"><p class="eyebrow">脱出シミュレーション · 月真猫</p><h3>桔響ゲーム</h3><p>隔離部屋から脱出せよ。手がかりを調べ、10種類の結末を見つけよう。</p><button type="button" data-game="kikyo">部屋を探索する <span aria-hidden="true">↗</span></button></div></article>
+        <article class="arcade-stage akane" id="stage-akane"><img src="assets/akane.webp" alt="夕暮れの道をバイクで走るアカネ" loading="lazy"><div class="stage-copy"><p class="eyebrow">バイクアクション · Nokosu</p><h3>アカネゲーム</h3><p>５レーンの夕暮れを駆け抜けろ。ゴールで成績に応じた本編の場面が解放される。</p><button type="button" data-game="akane">バイクで走る <span aria-hidden="true">↗</span></button></div></article>
+        <article class="arcade-stage shion" id="stage-shion"><img src="assets/shion.webp" alt="スロット筐体のそばに立つシオン" loading="lazy"><div class="stage-copy"><p class="eyebrow">Aタイプ風パチスロ · ねね</p><h3>シオンゲーム</h3><p>BET、レバーオン、３停止。３秒のリーチで画面が消えたら、ボーナスの合図。</p><button type="button" data-game="shion">台に座る <span aria-hidden="true">↗</span></button></div></article>
+      </div>
+    </section>
+
+    <section class="making-scene" id="making" aria-labelledby="making-title">
+      <header class="scene-heading"><p class="eyebrow">BEHIND THE FILM</p><h2 id="making-title">足跡</h2><p>補給箱の上に、制作ノートを広げる。</p></header>
+      <div class="production-notebook">
+        <details open><summary>アースアフターと、退避室の見取り図</summary><div class="notebook-entry"><figure><img src="assets/planning.webp" alt="退避室の平面図" loading="lazy"><figcaption>退避室の配置資料</figcaption></figure><div><p>扉、二段ベッド、受像機の位置を固定する。3Dのプレビズで、カメラを回したときの左右と人物の寸法を確かめた。</p><a href="https://tsukilab.jp/tsukimao/robo/earthafter/" target="_blank" rel="noopener noreferrer">アースアフターを見る ↗</a></div></div></details>
+        <details><summary>絵コンテから、つながるカットへ</summary><div class="notebook-entry"><figure><img src="assets/scene-keyframe.webp" alt="映画制作で使った基準画" loading="lazy"><figcaption>制作時の基準画</figcaption></figure><div><p>Claudeで場面ごとの構図と動きを整理し、GPTで基準画を作成。桔響が髪を結ぶ位置や鞄の掛け方まで、前後のカットで確認した。</p></div></div></details>
+        <details><summary>三人の映像を一本に</summary><div class="notebook-entry"><figure><img src="assets/trailer-poster.webp" alt="完成した映像の一場面" loading="lazy"><figcaption>公式予告編より</figcaption></figure><div><p>モールの冒頭、退避室、「ありがとうゲーム」をつなぐ。時計の音やエナの声を、台詞の間と部屋の静けさに合わせて調整した。</p></div></div></details>
+      </div>
+    </section>
     <section class="section team" id="team"><div class="section-title"><p class="eyebrow">THE TEAM</p><h2>チーム N3Co</h2><p>ねこさん</p></div><div class="team-logo"><img src="assets/n3co.jpg" alt="N3Coのチームロゴ" loading="lazy"></div><ul class="members"><li><strong>月真猫</strong><span>退避室を中心とした本編パート・桔響ゲーム</span></li><li><strong>Nokosu</strong><span>冒頭のモールパート・アカネゲーム</span></li><li><strong>ねね</strong><span>本編「ありがとうゲーム」パート・シオンゲーム</span></li></ul></section>
-    <section class="vote" id="vote"><h2>ロボカニ投票</h2><p id="vote-link">投票リンクは応募後に掲載予定です。</p></section>
+    <section class="vote" id="vote"><h2>ロボカニ投票</h2><p id="vote-link">投票リンクは準備中です。</p></section>
   </main>
   <footer><span>© N3Co</span><a href="#main">ページの先頭へ ↑</a></footer>
   <dialog id="game-dialog" aria-labelledby="game-title"><header class="dialog-head"><h2 id="game-title"></h2><button type="button" id="close-game" aria-label="ゲームを閉じる">×</button></header><div id="game-content"></div></dialog>
