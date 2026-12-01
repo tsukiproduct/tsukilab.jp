@@ -56,6 +56,7 @@ nav b{font-weight:400;letter-spacing:.5em;font-size:18px}nav .m a{margin-left:22
 .screen .pl i{width:86px;height:86px;border-radius:50%;border:1px solid #ffffff66;display:flex;align-items:center;justify-content:center;transition:.5s;backdrop-filter:blur(4px)}
 .screen .pl i:before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:6px}
 .screen .pl:hover i{border-color:var(--warm);box-shadow:0 0 40px #ff9d4d66}.screen .pl small{letter-spacing:.4em;color:#cfd3d8;font-size:12px}
+.screen.film{aspect-ratio:16/9;margin-top:22px}.screen.film img{filter:brightness(.6) saturate(.85)}.fh{margin-top:96px;display:flex;align-items:baseline;gap:18px;font:13px var(--en);letter-spacing:.4em;color:#cfd3d8}.fh span{font-family:var(--min);color:var(--warm2);letter-spacing:.3em}.watch.sm{margin-top:22px}.watch.sm a{border:0;padding:6px 0;font-size:11px;color:#8a929c}
 .screen.soon .pl{cursor:default}.screen.soon .pl i{opacity:.4}
 /* あらすじ（スクロールで絵が切り替わる） */
 #story{position:relative}
@@ -170,7 +171,7 @@ footer .r{margin-top:26px;font-size:11px;opacity:.7}
 
 <section id="trailer" class="sec rv"><div class="hd"><h2>TRAILER</h2><span>予告編</span></div>
 <div class="screen" data-v="assets/trailer.mp4"><img src="assets/t_poster.jpg" alt="">
-<button class="pl" type="button"><i></i><small>PLAY</small></button></div><div class="watch"><a href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener">本編を観る ─ YouTube</a></div></section>
+<button class="pl" type="button"><i></i><small>PLAY</small></button></div><div class="fh">FULL FILM<span>本編</span></div><div class="screen film" data-yt="vCZr0j0qWuc"><img src="https://img.youtube.com/vi/vCZr0j0qWuc/maxresdefault.jpg" alt="余熱 本編" loading="lazy"><button class="pl" type="button"><i></i><small>PLAY</small></button></div><div class="watch sm"><a href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener">YouTube で開く ↗</a></div></section>
 
 <section id="story"><div class="stage">
 <div class="ly"><img src="assets/s1.jpg" alt="" ></div>
@@ -273,7 +274,7 @@ function setT(t){var a=shown,b=t,s=performance.now();(function f(n){var k=Math.m
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.i;e.target.classList.add('on');if(i!==cur){cur=i;lys.forEach(function(l,j){l.classList.toggle('on',j===i)});setT(+e.target.dataset.t)}}else{e.target.classList.remove('on')}})},{threshold:.55});
 steps.forEach(function(s){so.observe(s)});lys[0].classList.add('on');
 // 予告編
-var sc=document.querySelector('.screen');if(sc&&sc.dataset.v){sc.querySelector('.pl').onclick=function(){var v=document.createElement('video');v.src=sc.dataset.v;v.controls=true;v.autoplay=true;v.playsInline=true;sc.appendChild(v);v.play().catch(function(){});this.style.display='none'}}else if(sc&&sc.dataset.yt){sc.querySelector('.pl').onclick=function(){sc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+sc.dataset.yt+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>')}}
+document.querySelectorAll('.screen').forEach(function(sc){var pl=sc.querySelector('.pl');if(sc.dataset.v){pl.onclick=function(){var v=document.createElement('video');v.src=sc.dataset.v;v.controls=true;v.autoplay=true;v.playsInline=true;sc.appendChild(v);v.play().catch(function(){});this.style.display='none'}}else if(sc.dataset.yt){pl.onclick=function(){sc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+sc.dataset.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>');this.style.display='none'}}});
 // 世界の比較
 var cmp=document.querySelector('.cmp');if(cmp){var a=cmp.querySelector('.a'),h=cmp.querySelector('.h');
  function mv(x){var r=cmp.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-r.left)/r.width));a.style.clipPath='inset(0 '+((1-p)*100)+'% 0 0)';h.style.left=(p*100)+'%'}
