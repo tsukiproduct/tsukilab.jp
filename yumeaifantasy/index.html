@@ -1052,8 +1052,8 @@ footer .foot-brand { color: var(--ink-dim); }
   display: flex; flex-direction: column;
 }
 .achievements-list li {
-  display: flex; justify-content: space-between; align-items: baseline;
-  flex-wrap: wrap; gap: 4px 16px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 3px;
   padding: 12px 0;
   border-bottom: 1px solid var(--line-soft);
 }
@@ -1068,8 +1068,15 @@ footer .foot-brand { color: var(--ink-dim); }
   font-size: 11px;
   letter-spacing: 0.05em;
   color: var(--ink-mute);
-  text-align: right;
+  text-align: left;
 }
+.ach-title.jp { font-style: normal; letter-spacing: 0.04em; }
+.ach-sub { font-family: var(--font-display); font-style: italic; font-size: 14px; color: var(--accent); margin: -14px 0 2px; letter-spacing: 0.06em; }
+.achievements-list.soon { margin-top: 0; }
+.achievements-list.soon .ach-title { color: var(--ink-dim); }
+.ach-roles { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 36px; }
+.ach-roles span { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.08em; color: var(--ink-dim); border: 1px solid var(--line-soft); padding: 5px 12px; border-radius: 20px; }
+.media-card.inline .media-card-image iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ============== OTHER ============== */
 .other-grid {
@@ -1363,6 +1370,17 @@ footer .foot-brand { color: var(--ink-dim); }
     </div>
 
     <div class="work-grid">
+      <div class="media-card inline reveal" role="button" tabindex="0" data-yt="zL6y-VFAT0o" aria-label="MAD Kawaii / Lion City Night を再生">
+        <div class="media-card-image">
+          <img src="https://img.youtube.com/vi/zL6y-VFAT0o/maxresdefault.jpg" alt="MAD Kawaii / Lion City Night" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zL6y-VFAT0o/hqdefault.jpg'">
+          <span class="watch-mark" aria-hidden="true">▶</span>
+        </div>
+        <div class="media-card-body">
+          <div class="media-card-label" data-en="Music Video · HALLOTEI 2026 Night 2" data-ja="MV · ハロテイ2026 第二夜">Music Video · HALLOTEI 2026 Night 2</div>
+          <div class="media-card-title">MAD Kawaii / Lion City Night</div>
+          <span class="media-card-cta" data-en="Play here ▶" data-ja="ここで再生 ▶">Play here ▶</span>
+        </div>
+      </div>
       <a class="media-card reveal" href="https://youtu.be/a82a1J7S1AE" target="_blank" rel="noopener noreferrer">
         <div class="media-card-image">
           <img src="https://img.youtube.com/vi/a82a1J7S1AE/maxresdefault.jpg" alt="Yeah Me Raw Riot" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/a82a1J7S1AE/hqdefault.jpg'">
@@ -1452,17 +1470,23 @@ footer .foot-brand { color: var(--ink-dim); }
         </div>
 
         <ul class="achievements-list reveal">
-          <li><span class="ach-title">Stone Memory</span><span class="ach-meta" data-en="Featured on Fairground AI Creator TV" data-ja="Fairground AI Creator TVで配信中">Featured on Fairground AI Creator TV</span></li>
-          <li><span class="ach-title">Dreamina CPP, CapCut CPP &amp; Template creator</span></li>
-          <li><span class="ach-title" data-en="1世紀旅行記 — Nominated in the COLOTEK AI anime contest. A Project M team production." data-ja="『1世紀旅行記』―COLOTEK AIアニメコンテストノミネート。Project Mチーム制作作品。">1世紀旅行記 — Nominated in the COLOTEK AI anime contest. A Project M team production.</span></li>
-          <li><span class="ach-title">Undelivered</span><span class="ach-meta" data-en="Available on the Fairground Portal" data-ja="Fairground Portalで公開中">Available on the Fairground Portal</span></li>
-          <li><span class="ach-title">Liminal Hunt: Shadows Awaken</span><span class="ach-meta" data-en="Short film · 2025" data-ja="短編作品 · 2025">Short film · 2025</span></li>
-          <li><span class="ach-title">Yeah Me Raw Riot</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Pre-event" data-ja="サマテイ2026前夜祭 公開作品">Released at SUMMATEI 2026 Pre-event</span></li>
-          <li><span class="ach-title">Side Gig Glow</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 DAY2" data-ja="サマテイ2026 DAY2 公開作品">Released at SUMMATEI 2026 DAY2</span></li>
-          <li><span class="ach-title">We Both Loved This House</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 DAY2" data-ja="サマテイ2026 DAY2 公開作品">Released at SUMMATEI 2026 DAY2</span></li>
-          <li><span class="ach-title" data-en="The 2nd Hanzaki-san Sighting Contest — Grand Prix" data-ja="第2回 ハンザキさん目撃情報 グランプリ">The 2nd Hanzaki-san Sighting Contest — Grand Prix</span></li>
-          <li><span class="ach-title" data-en="AICU International Creator Award — Finalist" data-ja="AICU 国際クリエイターアワード ファイナリスト">AICU International Creator Award — Finalist</span></li>
+          <li><span class="ach-title jp">『いつもの道で見つけた、たからもの』</span><span class="ach-meta" data-en="The 2nd Hanzaki-san Sighting Contest — Grand Prix" data-ja="第2回 ハンザキさん目撃情報 グランプリ">The 2nd Hanzaki-san Sighting Contest — Grand Prix</span></li>
+          <li><span class="ach-title">『Stone Memory』</span><span class="ach-meta" data-en="AICU International Creator Award 2026 — Finalist" data-ja="AICU 国際クリエイターアワード2026 ファイナリスト">AICU International Creator Award 2026 — Finalist</span></li>
+          <li><span class="ach-title jp">『1世紀旅行記』</span><span class="ach-meta" data-en="Nominated, COLOTEK AI Anime Contest (Project M team production)" data-ja="COLOTEK AIアニメコンテスト ノミネート（Project Mチーム制作作品）">Nominated, COLOTEK AI Anime Contest (Project M team production)</span></li>
+          <li><span class="ach-title">『Stone Memory』</span><span class="ach-meta" data-en="Selected as a Fairground AI TV launch partner" data-ja="Fairground AI TV ローンチパートナー選出">Selected as a Fairground AI TV launch partner</span></li>
+          <li><span class="ach-title">『Undelivered』</span><span class="ach-meta" data-en="Available on the Fairground Portal" data-ja="Fairground ポータルにて公開中">Available on the Fairground Portal</span></li>
+          <li><span class="ach-title">『Liminal Hunt : Shadows Awaken』</span><span class="ach-meta" data-en="Released at Chroma Awards 2025" data-ja="Chroma Awards 2025 公開作品">Released at Chroma Awards 2025</span></li>
+          <li><span class="ach-title">『Yeah Me Raw Riot』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Pre-event" data-ja="サマテイ2026 前夜祭公開作品">Released at SUMMATEI 2026 Pre-event</span></li>
+          <li><span class="ach-title">『Side Gig Glow』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Day 2" data-ja="サマテイ2026 Day2公開作品">Released at SUMMATEI 2026 Day 2</span></li>
+          <li><span class="ach-title">『We Both Loved This House』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Day 2" data-ja="サマテイ2026 Day2公開作品">Released at SUMMATEI 2026 Day 2</span></li>
+          <li><span class="ach-title">『MAD Kawaii / Lion City Night』</span><span class="ach-meta" data-en="Released at HALLOTEI 2026 Night 2" data-ja="ハロテイ2026 第二夜公開作品">Released at HALLOTEI 2026 Night 2</span></li>
         </ul>
+        <div class="ach-sub reveal">Coming soon…</div>
+        <ul class="achievements-list soon reveal">
+          <li><span class="ach-title">『Meri Nara Merry-Go-Round Love』</span><span class="ach-meta" data-en="Coming to MERITEI 2026" data-ja="メリテイ2026 公開予定">Coming to MERITEI 2026</span></li>
+          <li><span class="ach-title">『Sugar Snow Eve』</span><span class="ach-meta" data-en="Coming to MERITEI 2026" data-ja="メリテイ2026 公開予定">Coming to MERITEI 2026</span></li>
+        </ul>
+        <div class="ach-roles reveal"><span>Dreamina CPP</span><span>CapCut CPP</span><span data-en="Template Creator" data-ja="テンプレートクリエイター">Template Creator</span></div>
 
         <div class="socials">
           <a class="social" data-brand="x" href="https://x.com/NeonTraum" target="_blank" rel="noopener noreferrer">
@@ -1717,6 +1741,17 @@ btnJa.addEventListener('click', () => setLanguage('ja'));
 let saved = 'en';
 try { saved = localStorage.getItem('yf_lang') || 'en'; } catch (e) {}
 setLanguage(saved);
+
+document.querySelectorAll('.media-card.inline[data-yt]').forEach(function (c) {
+  function play() {
+    var box = c.querySelector('.media-card-image');
+    if (box.querySelector('iframe')) return;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + c.dataset.yt + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + (c.querySelector('.media-card-title').textContent) + '"></iframe>';
+    c.style.transform = 'none';
+  }
+  c.addEventListener('click', play);
+  c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+});
 </script>
 </body>
 </html>
