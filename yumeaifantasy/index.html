@@ -336,6 +336,7 @@ body::after {
   max-width: 620px;
   margin-bottom: 0;
 }
+.hero-tagline a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .hero-tagline em {
   font-style: italic;
   font-family: var(--font-display);
@@ -805,6 +806,11 @@ footer .foot-brand { color: var(--ink-dim); }
   box-shadow: 0 0 16px rgba(255,184,220,0.3);
 }
 @keyframes featuredPulse { 0%,100%{opacity:1;} 50%{opacity:0.7;} }
+.featured-card.is-new::before { content: "New Release"; }
+.featured-card.inline .featured-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 5; }
+.yo-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: -36px 0 20px; }
+.yo-links a { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.08em; color: var(--ink-dim); text-decoration: none; border-bottom: 1px solid var(--line-soft); padding-bottom: 3px; }
+.yo-links a:hover { color: var(--accent); border-color: var(--accent); }
 .featured-card:hover {
   transform: translateY(-6px);
   border-color: var(--accent);
@@ -1261,7 +1267,7 @@ footer .foot-brand { color: var(--ink-dim); }
     <p class="hero-subtitle" data-en="Film &amp; Visual Works by Yumeai Fantasy" data-ja="夢逢真月里の映像作品 — Yumeai Fantasy">Film &amp; Visual Works by Yumeai Fantasy</p>
     <p class="hero-tagline">
       I direct psychological short films and music videos about memory, absence, and the traces people leave behind.<br>
-      My short film <em>Stone Memory</em> is featured on Fairground AI Creator TV.
+      My latest film, the short anime <em>余熱 STILL WARM</em>, is out now — along with <a href="./yonetsu/">its official site</a>.
     </p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#films" data-en="View Films" data-ja="映像作品を見る">View Films <span class="arrow">→</span></a>
@@ -1283,8 +1289,31 @@ footer .foot-brand { color: var(--ink-dim); }
       <div class="meta" data-en="Short Films" data-ja="Short Films">Short Films</div>
     </div>
 
+    <!-- 余熱 / STILL WARM -->
+    <div class="featured-card is-featured is-new inline reveal" role="button" tabindex="0" data-yt="vCZr0j0qWuc" aria-label="余熱 STILL WARM 本編を再生">
+      <div class="featured-media">
+        <img src="./images/yonetsu.jpg" alt="余熱 / STILL WARM" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span class="watch-mark" aria-hidden="true">▶</span>
+        <div class="featured-overlay"></div>
+      </div>
+      <div class="featured-body">
+        <div class="featured-eyebrow" data-en="Short Anime Film · 2026" data-ja="短編アニメ · 2026">Short Anime Film · 2026</div>
+        <h3 class="featured-title">余熱 / STILL WARM</h3>
+        <p class="featured-tagline-text" data-en="If it breaks, just replace it. Is that really all?" data-ja="壊れたら、買い換えればいい。本当に、それだけだろうか。">If it breaks, just replace it. Is that really all?</p>
+        <p class="featured-desc" data-en="In a city where robots are part of everyday life, a girl living alone in a sunless alley finds a faint warmth in the snow." data-ja="ロボットと共存するのが当たり前の街。光の届かぬ路地の片隅で一人で暮らす少女が、雪の中にほのかなぬくもりを見つける。">In a city where robots are part of everyday life, a girl living alone in a sunless alley finds a faint warmth in the snow.</p>
+        <div class="featured-tags">
+          <span class="tag" data-en="Robot Carnival AI Film Contest Entry" data-ja="ロボットカーニバル AI フィルムコンテスト応募作品">Robot Carnival AI Film Contest Entry</span>
+          <span class="tag tag-cta" data-en="Play the film (13 min) ▶" data-ja="本編を再生（約13分） ▶">Play the film (13 min) ▶</span>
+        </div>
+      </div>
+    </div>
+    <div class="yo-links reveal">
+      <a href="./yonetsu/"><span data-en="余熱 Official Site" data-ja="余熱 公式サイト">余熱 Official Site</span> →</a>
+      <a href="./yonetsu/motto/"><span data-en="もっと！余熱 — the deep-dive page" data-ja="もっと！余熱 ― 考察好きの裏・余熱">もっと！余熱 — the deep-dive page</span> →</a>
+    </div>
+
     <!-- Stone Memory -->
-    <a class="featured-card is-featured reveal" href="https://fairground.tv/watch/6394335259112" target="_blank" rel="noopener noreferrer">
+    <a class="featured-card reveal" style="margin-top:36px;" href="https://fairground.tv/watch/6394335259112" target="_blank" rel="noopener noreferrer">
       <div class="featured-media">
         <img src="./images/stone-memory.jpg" alt="Stone Memory" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
         <span class="watch-mark" aria-hidden="true">▶</span>
@@ -1316,25 +1345,6 @@ footer .foot-brand { color: var(--ink-dim); }
         <div class="featured-tags">
           <span class="tag" data-en="Available on the Fairground Portal" data-ja="Fairgroundポータルで公開中">Available on the Fairground Portal</span>
           <span class="tag tag-cta" data-en="Watch on Fairground →" data-ja="Fairgroundで見る →">Watch on Fairground →</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- 余熱 / STILL WARM -->
-    <a class="featured-card reveal" href="./yonetsu/" style="margin-top:36px;">
-      <div class="featured-media">
-        <img src="./images/yonetsu.jpg" alt="余熱 / STILL WARM" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
-        <span class="watch-mark" aria-hidden="true">▶</span>
-        <div class="featured-overlay"></div>
-      </div>
-      <div class="featured-body">
-        <div class="featured-eyebrow" data-en="Short Anime Film · 2026" data-ja="短編アニメ · 2026">Short Anime Film · 2026</div>
-        <h3 class="featured-title">余熱 / STILL WARM</h3>
-        <p class="featured-tagline-text" data-en="If it breaks, just replace it. Is that really all?" data-ja="壊れたら、買い換えればいい。本当に、それだけだろうか。">If it breaks, just replace it. Is that really all?</p>
-        <p class="featured-desc" data-en="In a city where robots are part of everyday life, a girl living alone in a sunless alley finds a faint warmth in the snow." data-ja="ロボットと共存するのが当たり前の街。光の届かぬ路地の片隅で一人で暮らす少女が、雪の中にほのかなぬくもりを見つける。">In a city where robots are part of everyday life, a girl living alone in a sunless alley finds a faint warmth in the snow.</p>
-        <div class="featured-tags">
-          <span class="tag" data-en="Robot Carnival AI Film Contest Entry" data-ja="ロボットカーニバル AI フィルムコンテスト応募作品">Robot Carnival AI Film Contest Entry</span>
-          <span class="tag tag-cta" data-en="Official Site →" data-ja="公式サイトへ →">Official Site →</span>
         </div>
       </div>
     </a>
@@ -1381,14 +1391,14 @@ footer .foot-brand { color: var(--ink-dim); }
           <span class="media-card-cta" data-en="Play here ▶" data-ja="ここで再生 ▶">Play here ▶</span>
         </div>
       </div>
-      <a class="media-card reveal" href="https://youtu.be/a82a1J7S1AE" target="_blank" rel="noopener noreferrer">
+      <a class="media-card reveal" href="https://youtu.be/UBdyQFq7K4A" target="_blank" rel="noopener noreferrer">
         <div class="media-card-image">
-          <img src="https://img.youtube.com/vi/a82a1J7S1AE/maxresdefault.jpg" alt="Yeah Me Raw Riot" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/a82a1J7S1AE/hqdefault.jpg'">
+          <img src="https://img.youtube.com/vi/UBdyQFq7K4A/maxresdefault.jpg" alt="We Both Loved This House" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/UBdyQFq7K4A/hqdefault.jpg'">
           <span class="watch-mark" aria-hidden="true">▶</span>
         </div>
         <div class="media-card-body">
-          <div class="media-card-label" data-en="Music Video · SUMMATEI 2026 Pre-event" data-ja="MV · サマテイ2026前夜祭">Music Video · SUMMATEI 2026 Pre-event</div>
-          <div class="media-card-title">Yeah Me Raw Riot — Director&#39;s Cut</div>
+          <div class="media-card-label" data-en="Music Video · SUMMATEI 2026 DAY2" data-ja="MV · サマテイ2026 DAY2">Music Video · SUMMATEI 2026 DAY2</div>
+          <div class="media-card-title">We Both Loved This House</div>
           <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで見る →">Watch on YouTube →</span>
         </div>
       </a>
@@ -1403,14 +1413,14 @@ footer .foot-brand { color: var(--ink-dim); }
           <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで見る →">Watch on YouTube →</span>
         </div>
       </a>
-      <a class="media-card reveal" href="https://youtu.be/UBdyQFq7K4A" target="_blank" rel="noopener noreferrer">
+      <a class="media-card reveal" href="https://youtu.be/a82a1J7S1AE" target="_blank" rel="noopener noreferrer">
         <div class="media-card-image">
-          <img src="https://img.youtube.com/vi/UBdyQFq7K4A/maxresdefault.jpg" alt="We Both Loved This House" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/UBdyQFq7K4A/hqdefault.jpg'">
+          <img src="https://img.youtube.com/vi/a82a1J7S1AE/maxresdefault.jpg" alt="Yeah Me Raw Riot" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/a82a1J7S1AE/hqdefault.jpg'">
           <span class="watch-mark" aria-hidden="true">▶</span>
         </div>
         <div class="media-card-body">
-          <div class="media-card-label" data-en="Music Video · SUMMATEI 2026 DAY2" data-ja="MV · サマテイ2026 DAY2">Music Video · SUMMATEI 2026 DAY2</div>
-          <div class="media-card-title">We Both Loved This House</div>
+          <div class="media-card-label" data-en="Music Video · SUMMATEI 2026 Pre-event" data-ja="MV · サマテイ2026前夜祭">Music Video · SUMMATEI 2026 Pre-event</div>
+          <div class="media-card-title">Yeah Me Raw Riot — Director&#39;s Cut</div>
           <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで見る →">Watch on YouTube →</span>
         </div>
       </a>
@@ -1701,8 +1711,8 @@ else window.addEventListener('load', initHeroMedia, { once: true });
    LANGUAGE — 動画には一切触れない
    ============================================================ */
 const TAGLINE = {
-  en: 'I direct psychological short films and music videos about memory, absence, and the traces people leave behind.<br>My short film <em>Stone Memory</em> is featured on Fairground AI Creator TV.',
-  ja: '記憶や不在、人が去ったあとに残る気配をテーマに、心理的な短編映像とミュージックビデオを制作しています。<br>短編映画<em>『Stone Memory』</em>はFairground AI Creator TVで配信中です。'
+  en: 'I direct psychological short films and music videos about memory, absence, and the traces people leave behind.<br>My latest film, the short anime <em>余熱 STILL WARM</em>, is out now — along with <a href="./yonetsu/">its official site</a>.',
+  ja: '記憶や不在、人が去ったあとに残る気配をテーマに、心理的な短編映像とミュージックビデオを制作しています。<br>最新作、短編アニメ<em>『余熱 STILL WARM』</em>を公開しました。<a href="./yonetsu/">公式サイト</a>も公開中です。'
 };
 const CONTACT_BTN = { en: 'Open Contact Form', ja: 'お問い合わせフォームを開く' };
 
@@ -1742,11 +1752,11 @@ let saved = 'en';
 try { saved = localStorage.getItem('yf_lang') || 'en'; } catch (e) {}
 setLanguage(saved);
 
-document.querySelectorAll('.media-card.inline[data-yt]').forEach(function (c) {
+document.querySelectorAll('.inline[data-yt]').forEach(function (c) {
   function play() {
-    var box = c.querySelector('.media-card-image');
+    var box = c.querySelector('.media-card-image, .featured-media');
     if (box.querySelector('iframe')) return;
-    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + c.dataset.yt + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + (c.querySelector('.media-card-title').textContent) + '"></iframe>';
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + c.dataset.yt + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + (c.querySelector('.media-card-title, .featured-title').textContent) + '"></iframe>';
     c.style.transform = 'none';
   }
   c.addEventListener('click', play);
