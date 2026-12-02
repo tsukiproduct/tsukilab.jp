@@ -1227,6 +1227,12 @@ footer .foot-brand { color: var(--ink-dim); }
   .hero-eyebrow { font-size: 12px; }
   .video-reveal { height: clamp(220px, 30svh, 300px); }
 }
+
+/* フッターは背景動画を透かさず、文字を明るく */
+footer { position: relative; z-index: 2; background: #07080f !important; color: #cfc8db !important; font-size: 12px; letter-spacing: 0.22em; }
+footer .foot-brand { color: #e6e0ee !important; }
+footer .foot-support { color: #ffb8dc; text-decoration: none; border: 1px solid rgba(255,184,220,.45); padding: 9px 18px; letter-spacing: 0.22em; font-size: 12px; transition: background .3s, color .3s; }
+footer .foot-support:hover { background: rgba(255,184,220,.12); color: #fff; }
 </style>
 <script>
   // JSが動く環境でのみ reveal を隠す（動かなければ全内容がそのまま見える）
@@ -1386,7 +1392,7 @@ footer .foot-brand { color: var(--ink-dim); }
           <div class="media-card-label" data-en="Liminal Horror Short Film · 2025 · Chroma Awards Submission" data-ja="リミナルホラー短編 · 2025 · Chroma Awards応募作品">Liminal Horror Short Film · 2025 · Chroma Awards Submission</div>
           <div class="media-card-title">Liminal Hunt: Shadows Awaken</div>
           <div class="media-card-desc" data-en="A liminal horror film exploring fractured memory and dissolving realities." data-ja="断片化した記憶と、溶けていく現実を描いたリミナルホラー短編。">A liminal horror film exploring fractured memory and dissolving realities.</div>
-          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで見る →">Watch on YouTube →</span>
+          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで再生 →">Watch on YouTube →</span>
         </div>
       </a>
     </div>
@@ -1424,7 +1430,7 @@ footer .foot-brand { color: var(--ink-dim); }
         <div class="media-card-body">
           <div class="media-card-label" data-en="Music Video · SUMMATEI 2026 DAY2" data-ja="MV · サマテイ2026 DAY2">Music Video · SUMMATEI 2026 DAY2</div>
           <div class="media-card-title">We Both Loved This House</div>
-          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで見る →">Watch on YouTube →</span>
+          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで再生 →">Watch on YouTube →</span>
         </div>
       </a>
       <a class="media-card reveal" href="https://youtu.be/WuuXRKsw2pQ" target="_blank" rel="noopener noreferrer">
@@ -1435,7 +1441,7 @@ footer .foot-brand { color: var(--ink-dim); }
         <div class="media-card-body">
           <div class="media-card-label" data-en="Music Video · SUMMATEI 2026 DAY2" data-ja="MV · サマテイ2026 DAY2">Music Video · SUMMATEI 2026 DAY2</div>
           <div class="media-card-title">Side Gig Glow</div>
-          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで見る →">Watch on YouTube →</span>
+          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで再生 →">Watch on YouTube →</span>
         </div>
       </a>
       <a class="media-card reveal" href="https://youtu.be/a82a1J7S1AE" target="_blank" rel="noopener noreferrer">
@@ -1446,7 +1452,7 @@ footer .foot-brand { color: var(--ink-dim); }
         <div class="media-card-body">
           <div class="media-card-label" data-en="Music Video · SUMMATEI 2026 Pre-event" data-ja="MV · サマテイ2026前夜祭">Music Video · SUMMATEI 2026 Pre-event</div>
           <div class="media-card-title">Yeah Me Raw Riot — Director&#39;s Cut</div>
-          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで見る →">Watch on YouTube →</span>
+          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで再生 →">Watch on YouTube →</span>
         </div>
       </a>
     </div>
@@ -1620,7 +1626,7 @@ footer .foot-brand { color: var(--ink-dim); }
 <!-- ========== FOOTER ========== -->
 <footer>
   <div class="foot-brand">© Yumeai Fantasy ／ Matsuri Yumeai</div>
-  <a href="https://buymeacoffee.com/yumeaifantasy" target="_blank" rel="noopener" style="color:var(--ink-mute);text-decoration:none;letter-spacing:0.3em;font-size:11px;font-weight:300;text-transform:uppercase;transition:color 0.3s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--ink-mute)'">☕ Support</a>
+  <a class="foot-support" href="https://buymeacoffee.com/yumeaifantasy" target="_blank" rel="noopener">☕ Support</a>
 </footer>
 
 <script>
