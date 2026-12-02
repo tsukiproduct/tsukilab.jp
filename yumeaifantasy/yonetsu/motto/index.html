@@ -1,0 +1,177 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>もっと！余熱｜考察好きの裏・余熱</title>
+<meta name="description" content="短編アニメ『余熱』の考察ページ。帯の色、ドミーが捨てられた理由、光るロボットたち。街の古い炊飯器ロボットが、ラストまで案内します。">
+<meta property="og:title" content="もっと！余熱｜考察好きの裏・余熱"><meta property="og:description" content="街の古い炊飯器ロボットが、『余熱』のすみずみまで案内します。"><meta property="og:type" content="article"><meta property="og:image" content="https://tsukilab.jp/yumeaifantasy/yonetsu/motto/img/robots_glow_hd.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfe8da">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mint:#cfe8da;--mint2:#a9d3bc;--mint3:#e8f4ed;--rust:#c2602e;--navy:#1f2a3a;--leaf:#4b6a5a;
+--min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--mint);color:var(--navy);font:15px/1.9 var(--maru);-webkit-text-size-adjust:100%}
+a{color:inherit}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px max(16px,env(safe-area-inset-left));font-size:12px;letter-spacing:.12em;background:linear-gradient(#0f1722aa,#0f172200);color:#fff;transition:background .4s}
+.top.s{background:#1f2a3aee}.top a{text-decoration:none}.top .bk{font-family:var(--min);letter-spacing:.3em}
+.mhead{position:relative;overflow:hidden;background:#1b2430;min-height:min(92vh,760px);padding:90px 20px 40px;display:flex;flex-direction:column;justify-content:flex-end}
+.mhead .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.mhead .veil{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0f172288 0%,#0f172222 35%,#cfe8dabb 74%,var(--mint) 100%)}
+.mhead .in{position:relative;z-index:1;max-width:880px;width:100%;margin:0 auto}
+.hud{position:absolute;inset:14px;z-index:1;pointer-events:none}
+.hud i{position:absolute;width:26px;height:26px;border:2px solid #ffffffcc}
+.hud .c1{left:0;top:0;border-right:0;border-bottom:0}.hud .c2{right:0;top:0;border-left:0;border-bottom:0}
+.hud .c3{left:0;bottom:0;border-right:0;border-top:0;border-color:var(--leaf)}.hud .c4{right:0;bottom:0;border-left:0;border-top:0;border-color:var(--leaf)}
+.hud .rec{position:absolute;left:36px;top:40px;font:500 11px var(--maru);letter-spacing:.18em;color:#fff;text-shadow:0 1px 4px #000a}
+.hud .rec b{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5a4a;margin-right:7px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stamp{position:absolute;top:74px;right:clamp(18px,6vw,80px);z-index:3;width:clamp(96px,14vw,128px);aspect-ratio:1;border-radius:50%;border:3px solid #b8432f;box-shadow:inset 0 0 0 3px #f6efe2,inset 0 0 0 5px #b8432f;background:#f6efe2dd;color:#b8432f;font:700 clamp(12px,1.6vw,15px)/1.4 var(--min);display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:.06em;transform:rotate(14deg);opacity:0}
+.stamp.pon{animation:pon .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pon{0%{transform:rotate(30deg) scale(2.4);opacity:0}55%{transform:rotate(10deg) scale(.88);opacity:1}100%{transform:rotate(14deg) scale(1);opacity:.95}}
+.mlogo{margin:0;line-height:1;display:flex;align-items:flex-end;flex-wrap:wrap}
+.motto-w{position:relative;display:inline-block;font:700 clamp(30px,5vw,46px)/1 var(--maru);color:#fff;padding:12px 22px 14px;border-radius:30px;background:linear-gradient(90deg,#ff6b6b,#ffb547,#ffe066,#6ad49b,#5bb6ff,#a98bff);box-shadow:0 4px 0 #0002;text-shadow:0 2px 0 #0003;transform:rotate(-10deg) translateY(-14px);animation:popin .6s cubic-bezier(.2,1.6,.4,1) .2s both}
+.motto-w:after{content:"";position:absolute;left:30px;bottom:-13px;border:13px solid transparent;border-top-color:#ffb547;border-bottom:0;transform:skewX(-20deg)}
+@keyframes popin{0%{transform:rotate(-10deg) scale(.2);opacity:0}100%{transform:rotate(-10deg) translateY(-14px) scale(1);opacity:1}}
+.yo{font:700 clamp(64px,11vw,120px)/1 var(--min);letter-spacing:.06em;color:#fff;text-shadow:0 2px 16px #0009;margin-left:8px}
+.sub{margin:10px 0 0;font-size:14px;letter-spacing:.3em;color:var(--navy)}
+.talk{display:grid;grid-template-columns:clamp(110px,16vw,150px) minmax(0,1fr);gap:12px;align-items:end;margin-top:26px;max-width:620px}
+.bot{border:0;padding:0;background:none;cursor:pointer;animation:bob 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.bot img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:contain;background:#fff;border:3px solid #fff;display:block;padding:6px;box-shadow:0 6px 20px #0003}
+.bot.hop{animation:hop .5s ease}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes hop{30%{transform:translateY(-24px) rotate(6deg)}60%{transform:translateY(0) rotate(-4deg)}}
+.bot:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:50%}
+.bb{background:#fff;border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.75;position:relative;margin-bottom:30px;min-height:76px;box-shadow:0 6px 20px #0002}
+.bb:after{content:"";position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.bb a{display:inline-block;margin-top:4px;color:var(--rust);font-weight:700;text-decoration:none}
+.dots{display:flex;gap:7px;margin:4px 0 0 calc(clamp(110px,16vw,150px) + 14px)}
+.dots i{width:8px;height:8px;border-radius:50%;background:#fff}.dots i.on{background:var(--rust)}
+.mtoc{max-width:880px;margin:0 auto;padding:26px 20px 6px}
+.mtoc .box{background:#fff;border-radius:18px;padding:18px 22px 22px;box-shadow:0 4px 0 var(--mint2)}
+.mtoc .h{font-weight:700;margin:0 0 4px;color:var(--rust);letter-spacing:.3em;font-size:12px}
+.mtoc .lead{font-size:13px;color:var(--leaf);margin:0 0 10px;line-height:1.8}
+.mtoc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.mtoc li a{display:block;padding:8px 2px;border-bottom:1px dashed var(--mint2);font-size:13.5px;text-decoration:none}.mtoc li a:hover{color:var(--rust)}
+.mtoc li b{color:var(--rust);font-weight:700;margin-right:6px}
+.btn{display:block;width:100%;text-align:center;margin-top:16px;background:var(--navy);color:#fff;border:0;border-radius:30px;padding:13px;font:500 15px var(--maru);letter-spacing:.12em;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2c3b52}
+.film{display:none;margin-top:14px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.film.on{display:block}.film iframe{width:100%;height:100%;border:0;display:block}
+.w{max-width:880px;margin:0 auto;padding:0 20px 80px}
+.ch{padding-top:44px;scroll-margin-top:40px}
+.ch-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ch-h .n{font:700 13px var(--maru);color:#fff;background:var(--navy);padding:3px 14px;border-radius:20px;letter-spacing:.1em}
+.ch-h h3{font:700 22px/1.4 var(--maru);margin:0}
+.ch-h .d{font-size:12.5px;color:var(--leaf);letter-spacing:.12em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fff;border-radius:16px;padding:10px 10px 14px;box-shadow:0 4px 0 var(--mint2);display:flex;flex-direction:column;gap:6px;min-width:0;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.card.on{opacity:1;transform:none}
+.card img,.card video{width:100%;border-radius:10px;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--mint3)}
+.card.tall img{aspect-ratio:4/5;object-position:center 25%}
+.card h4{font:700 16px/1.5 var(--maru);margin:4px 3px 0}
+.card p{font-size:13.5px;line-height:1.85;margin:0 3px}
+.say{display:flex;gap:8px;align-items:flex-start;margin-top:auto;padding-top:6px}
+.say .face{flex:0 0 38px;height:38px;border-radius:50%;background:#fff url(img/bot.png) center 40%/88% auto no-repeat;border:2px solid var(--mint2)}
+.say .bub{background:var(--mint);border-radius:12px;padding:6px 12px;font-size:13px;line-height:1.7;position:relative}
+.say .bub:before{content:"";position:absolute;left:-6px;top:12px;border:6px solid transparent;border-right-color:var(--mint);border-left:0}
+.new{display:inline-block;font-size:10px;letter-spacing:.1em;background:var(--rust);color:#fff;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.col{background:#fff;border:2px dashed var(--mint2);border-radius:16px;padding:14px;margin-top:14px}
+.col h4{font:700 15px var(--maru);margin:0 0 8px}
+.col .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.col img{width:100%;border-radius:8px;display:block;aspect-ratio:16/9;object-fit:cover}
+.col .cap{font-size:12px;margin-top:3px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.d-g{background:#6cc28f}.d-y{background:#e2b52f}.d-r{background:#e0533f}.d-rb{background:conic-gradient(#e0533f,#e2b52f,#6cc28f,#6aa3d8,#a77be0,#e0533f)}
+.end{text-align:center;padding:50px 20px 30px}
+.end p{font-size:14px;color:var(--leaf);margin:0 0 6px}
+.end .btn{max-width:360px;margin:14px auto 0}
+.end .back{display:inline-block;margin-top:20px;font-size:13px;color:var(--leaf);letter-spacing:.1em}
+footer{text-align:center;font-size:11px;color:var(--leaf);letter-spacing:.15em;padding:20px 0 40px}
+@media(max-width:700px){.cards,.cards.c3{grid-template-columns:1fr}.col .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.mtoc ol{grid-template-columns:1fr 1fr}.mhead{padding-top:120px}.hud .rec{top:36px;font-size:10px}.stamp{top:64px}.card.tall img{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stamp{opacity:.95}.card{opacity:1;transform:none}}
+</style></head><body><div class="top"><a class="bk" href="../">← 余熱 公式サイト</a><a href="#toc">目次</a></div>
+<header class="mhead">
+<video class="bgv" src="img/robots_glow_hd.mp4" poster="img/robots_glow_hd.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<div class="veil" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="rec"><b></b>ROBOT VIEW　ロボットの目で見た余熱</span></div>
+<span class="stamp" id="stamp" aria-hidden="true">考察好きの<br>裏・余熱</span>
+<div class="in">
+<h1 class="mlogo"><span class="motto-w">もっと！</span><span class="yo">余熱</span></h1>
+<p class="sub">考察好きの裏・余熱</p>
+<div class="talk">
+<button class="bot" id="bot" type="button" aria-label="炊飯器ロボットをタップすると、問いが変わります"><img src="img/bot.png" alt=""></button>
+<div class="bb" aria-live="polite"><span id="bbt">観る前に、ちょっとだけ教えてあげる。ぼくをタップしてみて！</span><br><a id="bbl" href="#" hidden></a></div>
+</div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+</div></header>
+<nav class="mtoc" id="toc"><div class="box"><p class="h">目次</p>
+<p class="lead">街のすみで光った、古い炊飯器ロボットが案内します。物語のラストまで書いてあるので、気になる章から読んでから観ても、観たあとに答え合わせしても大丈夫。</p>
+<ol><li><a href="#intro"><b>はじめに</b>登場人物と機械たち</a></li><li><a href="#ch1"><b>第1章</b>終業式の日</a></li><li><a href="#ch2"><b>第2章</b>帰り道</a></li><li><a href="#ch3"><b>第3章</b>ごみ捨て場</a></li><li><a href="#ch4"><b>第4章</b>ドミーが学ぶ</a></li><li><a href="#ch5"><b>第5章</b>キメラと記憶</a></li><li><a href="#ch6"><b>第6章</b>富裕層の街</a></li><li><a href="#ch7"><b>第7章</b>虹色の帯</a></li><li><a href="#ch8"><b>第8章</b>屋上の翼</a></li></ol>
+<button class="btn" type="button" data-film="film1">▶ 本編を観る（13分）</button><div class="film" id="film1"></div></div></nav>
+<main class="w">
+<section class="ch" id="intro"><div class="ch-h"><span class="n">はじめに</span><h3>登場人物と機械たち</h3></div>
+<div class="cards c3"><article class="card tall"><img src="img/c_fuyuka.jpg" alt="冬華" loading="lazy"><h4>冬華</h4><p>光の届かぬ路地に、一人で暮らす高校生。壊れた物を直す腕を持ち、工具を手放しません。</p><div class="say"><span class="face"></span><span class="bub">冬華の手は、あったかいんだよ</span></div></article>
+<article class="card tall"><img src="img/c_domi.jpg" alt="ドミー" loading="lazy"><h4>ドミー</h4><p>2044年製、旧型の家庭用ロボット。サポートはもう終わっています。気持ちは、顔パネルと帯の色に出ます。</p><div class="say"><span class="face"></span><span class="bub">帯の色、ちゃんと見ててね</span></div></article>
+<article class="card tall"><img src="img/c_haruki.jpg" alt="ハルキ" loading="lazy"><h4>ハルキ</h4><p>冬華の同級生。誰にでも優しい、教室の人気者。冬華は窓際の遠い席から、その横顔を見ています。</p><div class="say"><span class="face"></span><span class="bub">笑顔のハルキ、ほんとうはどうなんだろう</span></div></article>
+<article class="card"><img src="img/c3-2.jpg" alt="ネクシー" loading="lazy"><h4>ネクシー</h4><p>誰もが憧れる、新型の高級家庭用ロボット。教室のタブレットにも、街のビルの画面にも広告が出ています。</p><div class="say"><span class="face"></span><span class="bub">「去年のとか、もう無理」って、ぼくらのことだよ</span></div></article>
+<article class="card"><img src="img/c13-4.jpg" alt="前の持ち主の子ども" loading="lazy"><h4>前の持ち主の子ども</h4><p>ドミーを、去年のクリスマスにプレゼントしてもらった子ども。今年の隣には、新しいネクシーがいます。</p><div class="say"><span class="face"></span><span class="bub">ドミーのこと、もう忘れちゃったのかな</span></div></article>
+<article class="card"><img src="img/g05.jpg" alt="翼のロボット" loading="lazy"><h4>翼のロボット</h4><p>冬華の街の壁に描かれた、翼のロボットのタグ。屋上には、本物の翼のロボットがいます。</p><div class="say"><span class="face"></span><span class="bub">第8章で、また会えるよ</span></div></article>
+<article class="card"><img src="img/robots.jpg" alt="街のロボットたち" loading="lazy"><h4>街のロボットたち</h4><p>案内・配達・ペット、そしてぼく（古い炊飯器ロボット）。言われたことだけをする機械です。</p><div class="say"><span class="face"></span><span class="bub">右はしが、ぼく。よろしくね</span></div></article></div></section>
+<section class="ch" id="ch1"><div class="ch-h"><span class="n">第1章</span><h3>終業式の日</h3><span class="d">12/24</span></div>
+<div class="cards"><article class="card"><img src="img/date_screen.jpg" alt="2045年12月24日" loading="lazy"><h4>2045年12月24日</h4><p>教室の前の画面に、日付が出ています。物語は2045年のクリスマスイブ、終業式の日に始まります。</p><div class="say"><span class="face"></span><span class="bub">黒板じゃなくて画面なんだよ。気づいた？</span></div></article>
+<article class="card"><img src="img/c2-4.jpg" alt="名前を隠す親指" loading="lazy"><h4>名前を隠す親指</h4><p>名簿の自分の名前を、冬華は親指で隠します。「冬の華」という名前を笑われたばかりです。</p><div class="say"><span class="face"></span><span class="bub">名前だけきれい、なんて言われたら隠したくなるよね</span></div></article>
+<article class="card"><img src="img/haruki_cold.jpg" alt="笑顔が消える人気者" loading="lazy"><h4>笑顔が消える人気者</h4><p>スマートウォッチの通知を見るハルキ。でも、その視線はいつもの笑顔と違いました。</p><div class="say"><span class="face"></span><span class="bub">いまの顔、見た？</span></div></article></div></section>
+<section class="ch" id="ch2"><div class="ch-h"><span class="n">第2章</span><h3>帰り道</h3><span class="d">12/24</span></div>
+<div class="cards"><article class="card"><img src="img/c4-3.jpg" alt="ボロボロの服" loading="lazy"><h4>ボロボロの服</h4><p>薄暗く、落書きされた路地を通って冬華は自分の家に帰ります。冬華のコートは古くて擦り切れています。クラスメイトは綺麗な服装、新品に夢中で、冬華の古いタブレットや服装は浮いています。</p><div class="say"><span class="face"></span><span class="bub">冬華だけ、ずっと同じコートなんだね</span></div></article></div></section>
+<section class="ch" id="ch3"><div class="ch-h"><span class="n">第3章</span><h3>ごみ捨て場</h3><span class="d">12/25</span></div>
+<div class="cards"><article class="card"><img src="img/c6-8.jpg" alt="「解除禁止」の封印" loading="lazy"><h4>「解除禁止」の封印</h4><p>直している途中で見つけた、封印のラベル。冬華はさわらずに、ふたを閉めます。</p><div class="say"><span class="face"></span><span class="bub">このラベル、あとで大事になるんだ</span></div></article></div></section>
+<section class="ch" id="ch4"><div class="ch-h"><span class="n">第4章</span><h3>ドミーが学ぶ</h3><span class="d">12/29 夜</span></div>
+<div class="cards"><article class="card"><img src="img/tablet_haruki.jpg" alt="タブレットの壁紙" loading="lazy"><h4>タブレットの壁紙</h4><p>12/29 08:30。冬華のタブレットの待ち受けは、教室でこっそり撮ったハルキです。写真の木はまだ緑。ずっと前から見ていました。</p><div class="say"><span class="face"></span><span class="bub">冬華のタブレットの壁紙は、教室で隠し撮りしたハルキなんだね</span></div></article>
+<article class="card"><img src="img/band_yellow.jpg" alt="黄色い帯は、考えている印" loading="lazy"><h4>黄色い帯は、考えている印</h4><p>冬華が眠ったあと、ドミーはタブレットでハルキのことを調べます。</p><div class="say"><span class="face"></span><span class="bub">ドミーがタブレットで学習してるね</span></div></article>
+<article class="card"><img src="img/owner_auth.jpg" alt="ラベルを剥がすと" loading="lazy"><h4>ラベルを剥がすと</h4><p>「解除禁止」のラベルを剥がすと、ドミーは冬華を新しい契約者として認識します。顔パネルには「認証完了　契約者：冬華」。リミッターが外れ、本当の力が出せるようになります。</p><div class="say"><span class="face"></span><span class="bub">これで冬華が、ドミーの本当の持ち主になったんだ</span></div></article>
+<article class="card"><img src="img/c10-4.jpg" alt="赤い帯" loading="lazy"><h4>赤い帯</h4><p>帯が赤く燃え、ドームが開きます。ドミーは、冬華の望む姿に変わろうとします。</p><div class="say"><span class="face"></span><span class="bub">赤は、無理をしているときの色</span></div></article></div><div class="col"><h4>コラム　帯の色の4パターン</h4><div class="g4">
+<div><img src="img/band_green.jpg" alt="" loading="lazy"><div class="cap"><span class="dot d-g"></span>緑　いつもの顔パネル</div></div>
+<div><img src="img/band_yellow.jpg" alt="" loading="lazy"><div class="cap"><span class="dot d-y"></span>黄　考えている</div></div>
+<div><img src="img/c10-4.jpg" alt="" loading="lazy"><div class="cap"><span class="dot d-r"></span>赤　熱があふれる</div></div>
+<div><img src="img/band_rainbow.jpg" alt="" loading="lazy"><div class="cap"><span class="dot d-rb"></span>虹　自分の心を持った</div></div>
+</div><div class="say"><span class="face"></span><span class="bub">ドミーの帯の色が違うの、気づいた？</span></div></div></section>
+<section class="ch" id="ch5"><div class="ch-h"><span class="n">第5章</span><h3>キメラと記憶</h3><span class="d">12/29 夜</span></div>
+<div class="cards"><article class="card"><img src="img/c12-2.jpg" alt="第一形態：ドミーが今いる世界" loading="lazy"><h4>第一形態：ドミーが今いる世界</h4><p>ハルキの姿に、ネクシーの脚、路地の配管がまざります。ドミーが知っているものから、姿を組み立てようとしています。</p><div class="say"><span class="face"></span><span class="bub">うまく変身できなくて、苦しそう……</span></div></article>
+<article class="card"><img src="img/chimera2.jpg" alt="第二形態：前の家の記憶" loading="lazy"><h4>第二形態：前の家の記憶</h4><p>紫のポンポンと、クリスマスツリーの飾り。ドミーが前の持ち主の家で見た景色が、変身した姿にも現れています。</p><div class="say"><span class="face"></span><span class="bub">これは、ドミーの記憶なの？</span></div></article>
+<article class="card"><img src="img/c12-4.jpg" alt="第三形態：冬華に近づく" loading="lazy"><h4>第三形態：冬華に近づく</h4><p>レンガ色のコート、水色のインナー、歯車の髪留め。最後にドミーは、冬華の姿になっていきます。</p><div class="say"><span class="face"></span><span class="bub">ハルキじゃなくて、冬華になろうとしてる</span></div></article>
+<article class="card"><img src="img/c13-4.jpg" alt="去年のクリスマス" loading="lazy"><h4>去年のクリスマス</h4><p>去年のクリスマス、新品でピカピカのドミー。ドミーは前の持ち主の子どものクリスマスプレゼントでした。</p><div class="say"><span class="face"></span><span class="bub">ツリーの飾り、さっきのと同じだ</span></div></article>
+<article class="card"><img src="img/c13-5.jpg" alt="今年のイブ" loading="lazy"><h4>今年のイブ</h4><p>同じツリーの前。子どもの隣にいるのは、新しいネクシーです。ドミーは部屋の隅から見ています。</p><div class="say"><span class="face"></span><span class="bub">新しいのが来たら、古いのは……</span></div></article>
+<article class="card"><img src="img/c13-6.jpg" alt="翌朝、ゴミ捨て場へ" loading="lazy"><h4>翌朝、ゴミ捨て場へ</h4><p>新型の人型ロボットが来たら、旧型のドミーはもういらない。これが、ドミーが捨てられた12/25の朝。この後、冬華と出会います。</p><div class="say"><span class="face"></span><span class="bub">ぼくもね、同じように捨てられたんだ</span></div></article></div></section>
+<section class="ch" id="ch6"><div class="ch-h"><span class="n">第6章</span><h3>富裕層の街</h3><span class="d">12/30</span></div>
+<div class="cards"><article class="card"><img src="img/rich2.jpg" alt="洗練された街と人々" loading="lazy"><h4>洗練された街と人々</h4><p>金の窓枠、最新型のロボット、上品なコート。冬華の住む街とは、何もかもが違います。</p><div class="say"><span class="face"></span><span class="bub">富裕層の人々の服装は洗練されてて、冬華と違うね</span></div></article>
+<article class="card"><img src="img/c15-4.jpg" alt="ビルの画面にネクシー" loading="lazy"><h4>ビルの画面にネクシー</h4><p>初売りの大きな広告。街じゅうが、新しいものを買うように誘っています。</p><div class="say"><span class="face"></span><span class="bub">また、ネクシーだ</span></div></article>
+<article class="card"><img src="img/c15-5.jpg" alt="道の端の、ぼく" loading="lazy"><h4>道の端の、ぼく</h4><p>雪の中に捨てられた炊飯器ロボット。通り過ぎるドミーの帯が、一瞬だけ赤くなります。冬華は気づきません。</p><div class="say"><span class="face"></span><span class="bub">ドミー、ぼくを見て思い出したんだね</span></div></article>
+<article class="card"><img src="img/child_nexy.jpg" alt="前の持ち主の子どもとネクシー" loading="lazy"><h4>前の持ち主の子どもとネクシー</h4><p>前から歩いてくるのは、ドミーの前の持ち主の子ども。手をつないでいるのはネクシーです。</p><div class="say"><span class="face"></span><span class="bub">この子、ドミーの前の持ち主だよね？</span></div></article>
+<article class="card"><img src="img/c17-1.jpg" alt="重なる記憶" loading="lazy"><h4>重なる記憶</h4><p>ドミーの視界に、去年のツリーとごみ捨て場が重なります。</p><div class="say"><span class="face"></span><span class="bub">ドミー、つらかったよね</span></div></article></div></section>
+<section class="ch" id="ch7"><div class="ch-h"><span class="n">第7章</span><h3>虹色の帯</h3><span class="d">12/30</span></div>
+<div class="cards"><article class="card"><img src="img/band_rainbow.jpg" alt="虹色の帯" loading="lazy"><h4>虹色の帯</h4><p>顔が乳白色になり、目は橙に。帯は虹色に灯ります。ドミーが、自分の心を持った瞬間です。</p><div class="say"><span class="face"></span><span class="bub">決められた緑じゃない。ドミーの色だ</span></div></article>
+<article class="card"><img src="img/rainbow_ground.jpg" alt="地面をつたう光" loading="lazy"><h4>地面をつたう光</h4><p>虹色の光が地面をつたって、そばの配達ロボットに移っていきます。</p><div class="say"><span class="face"></span><span class="bub">光が、となりのロボットに届いた！</span></div></article>
+<article class="card"><video src="img/robots_glow.mp4" poster="img/robots_glow.jpg" autoplay muted loop playsinline preload="metadata"></video><h4>光るロボットたち<span class="new">未公開カット</span></h4><p>本編では使わなかったカットです。街のロボットたちが次々と虹色に光るけど、人間たちは買い物に夢中で、ロボットの光を誰も気にも留めません。</p><div class="say"><span class="face"></span><span class="bub">ぼくも、このとき光ったんだ</span></div></article>
+<article class="card"><img src="img/c19-2.jpg" alt="自分で選ぶ" loading="lazy"><h4>自分で選ぶ</h4><p>光ったロボットは、言われたことではなく、自分で選んで動きます。転んだ人に手を貸し、店先で何かを選びます。</p><div class="say"><span class="face"></span><span class="bub">誰にも言われてないのに、手を貸したんだよ</span></div></article>
+<article class="card"><img src="img/c19-5.jpg" alt="捨てられたぼくにも" loading="lazy"><h4>捨てられたぼくにも</h4><p>道の端で動かなかった炊飯器ロボットにも、光が灯ります。</p><div class="say"><span class="face"></span><span class="bub">これが、ぼく。あったかかった</span></div></article></div></section>
+<section class="ch" id="ch8"><div class="ch-h"><span class="n">第8章</span><h3>屋上の翼</h3><span class="d">12/31 夜</span></div>
+<div class="cards"><article class="card"><img src="img/c22-3.jpg" alt="鎖につながれた翼" loading="lazy"><h4>鎖につながれた翼</h4><p>花火の光の中、翼のロボットは鎖につながれています。虹色の光が一瞬またたき、すぐに消されます。</p><div class="say"><span class="face"></span><span class="bub">翼のロボットは、自分で選択できずに囚われてるんだね…</span></div></article>
+<article class="card"><img src="img/night_haruki.jpg" alt="屋上の人影" loading="lazy"><h4>屋上の人影</h4><p>フードとマスクの人物が、翼のロボットのそばに座っています。</p><div class="say"><span class="face"></span><span class="bub">この人、どこかで見たような……</span></div></article>
+<article class="card"><img src="img/watch_spray.jpg" alt="時計と、スプレー缶" loading="lazy"><h4>時計と、スプレー缶</h4><p>手首の時計に触れると、翼の光が止まります。足元には、スプレー缶。</p><div class="say"><span class="face"></span><span class="bub">もしかして、冬華の街の翼のタグも…？</span></div></article></div></section>
+<div class="end"><p>ここまで読んでくれて、ありがとう。</p><p>あとは、冬華とドミーの13分を観てね。</p>
+<button class="btn" type="button" data-film="film2">▶ 本編を観る（13分）</button><div class="film" id="film2"></div>
+<a class="back" href="../">← 余熱 公式サイトへ戻る</a></div>
+</main>
+<footer>© 2026 Yumeai Fantasy</footer><script>
+var qs=[["ドミーの帯の色、なんで変わるの？","ch4","第4章"],["ドミーはなぜ捨てられたの？","ch5","第5章"],["冬華の壁紙に写っているのは？","ch4","第4章"],["街のロボットが光ったの、見えた？","ch7","第7章"],["屋上の人影は誰？","ch8","第8章"]];
+var i=-1,bot=document.getElementById('bot'),t=document.getElementById('bbt'),l=document.getElementById('bbl'),d=document.getElementById('dots'),st=document.getElementById('stamp');
+qs.forEach(function(){d.appendChild(document.createElement('i'))});
+setTimeout(function(){st.classList.add('pon')},700);
+st.addEventListener('click',function(){st.classList.remove('pon');void st.offsetWidth;st.classList.add('pon')});
+bot.onclick=function(){i=(i+1)%qs.length;t.textContent=qs[i][0];l.hidden=false;l.href='#'+qs[i][1];l.textContent=qs[i][2]+'へ →';
+ [].forEach.call(d.children,function(e,k){e.className=k===i?'on':''});
+ bot.classList.remove('hop');void bot.offsetWidth;bot.classList.add('hop')};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.card').forEach(function(c){io.observe(c)});
+var tp=document.querySelector('.top');addEventListener('scroll',function(){tp.classList.toggle('s',scrollY>innerHeight*.6)},{passive:true});
+document.querySelectorAll('[data-film]').forEach(function(b){b.addEventListener('click',function(){var f=document.getElementById(b.dataset.film);if(!f.querySelector('iframe')){f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/vCZr0j0qWuc?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="余熱 本編"></iframe>'}f.classList.add('on');b.style.display='none'})});
+</script></body></html>
