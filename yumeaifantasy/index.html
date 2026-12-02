@@ -808,9 +808,15 @@ footer .foot-brand { color: var(--ink-dim); }
 @keyframes featuredPulse { 0%,100%{opacity:1;} 50%{opacity:0.7;} }
 .featured-card.is-new::before { content: "New Release"; }
 .featured-card.inline .featured-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 5; }
-.yo-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: -36px 0 20px; }
-.yo-links a { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.08em; color: var(--ink-dim); text-decoration: none; border-bottom: 1px solid var(--line-soft); padding-bottom: 3px; }
-.yo-links a:hover { color: var(--accent); border-color: var(--accent); }
+.yo-sites { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: -28px 0 56px; }
+.yo-site { display: grid; grid-template-columns: 42% 1fr; align-items: stretch; text-decoration: none; color: var(--ink); border: 1px solid rgba(255,184,220,0.32); background: rgba(9,10,20,0.96); transition: border-color .3s, transform .5s; }
+.yo-site:hover { border-color: var(--accent); transform: translateY(-4px); }
+.yo-site img { width: 100%; height: 100%; min-height: 130px; object-fit: cover; display: block; }
+.yo-site div { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.yo-site b { font-family: var(--font-jp); font-weight: 500; font-size: 19px; letter-spacing: 0.08em; }
+.yo-site span { font-family: var(--font-sans); font-size: 14px; line-height: 1.7; color: var(--ink-dim); }
+.yo-site em { font-style: normal; font-family: var(--font-sans); font-size: 14px; color: var(--accent); letter-spacing: 0.08em; margin-top: auto; }
+@media (max-width: 760px) { .yo-sites { grid-template-columns: 1fr; gap: 14px; } .yo-site { grid-template-columns: 38% 1fr; } .yo-site div { padding: 14px 16px; } .yo-site b { font-size: 17px; } }
 .featured-card:hover {
   transform: translateY(-6px);
   border-color: var(--accent);
@@ -1077,6 +1083,21 @@ footer .foot-brand { color: var(--ink-dim); }
   text-align: left;
 }
 .ach-title.jp { font-style: normal; letter-spacing: 0.04em; }
+.works-awards { margin-top: 90px; }
+.wa-h { font-family: var(--font-display); font-weight: 300; font-size: clamp(26px, 3vw, 34px); letter-spacing: 0.06em; margin: 0 0 18px; color: var(--ink); }
+.works-awards .achievements-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin-bottom: 40px; }
+.works-awards .achievements-list li { padding: 18px 0; gap: 6px; }
+.works-awards .ach-title { font-size: 21px; line-height: 1.45; }
+.works-awards .ach-meta { font-size: 15px; line-height: 1.7; letter-spacing: 0.04em; color: #d9d3e4; }
+.works-awards .ach-sub { font-size: 20px; margin: 0 0 4px; }
+.works-awards .ach-roles { margin: 0 0 20px; }
+.works-awards .ach-roles span { font-size: 14px; padding: 7px 16px; color: #d9d3e4; }
+@media (max-width: 760px) {
+  .works-awards { margin-top: 64px; }
+  .works-awards .achievements-list { grid-template-columns: 1fr; }
+  .works-awards .ach-title { font-size: 19px; }
+  .works-awards .ach-meta { font-size: 15px; }
+}
 .ach-sub { font-family: var(--font-display); font-style: italic; font-size: 14px; color: var(--accent); margin: -14px 0 2px; letter-spacing: 0.06em; }
 .achievements-list.soon { margin-top: 0; }
 .achievements-list.soon .ach-title { color: var(--ink-dim); }
@@ -1290,7 +1311,7 @@ footer .foot-brand { color: var(--ink-dim); }
     </div>
 
     <!-- 余熱 / STILL WARM -->
-    <div class="featured-card is-featured is-new inline reveal" role="button" tabindex="0" data-yt="vCZr0j0qWuc" aria-label="余熱 STILL WARM 本編を再生">
+    <a class="featured-card is-featured is-new reveal" href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener noreferrer">
       <div class="featured-media">
         <img src="./images/yonetsu.jpg" alt="余熱 / STILL WARM" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
         <span class="watch-mark" aria-hidden="true">▶</span>
@@ -1303,13 +1324,23 @@ footer .foot-brand { color: var(--ink-dim); }
         <p class="featured-desc" data-en="In a city where robots are part of everyday life, a girl living alone in a sunless alley finds a faint warmth in the snow." data-ja="ロボットと共存するのが当たり前の街。光の届かぬ路地の片隅で一人で暮らす少女が、雪の中にほのかなぬくもりを見つける。">In a city where robots are part of everyday life, a girl living alone in a sunless alley finds a faint warmth in the snow.</p>
         <div class="featured-tags">
           <span class="tag" data-en="Robot Carnival AI Film Contest Entry" data-ja="ロボットカーニバル AI フィルムコンテスト応募作品">Robot Carnival AI Film Contest Entry</span>
-          <span class="tag tag-cta" data-en="Play the film (13 min) ▶" data-ja="本編を再生（約13分） ▶">Play the film (13 min) ▶</span>
+          <span class="tag tag-cta" data-en="Watch on YouTube (13 min) →" data-ja="YouTubeで再生（約13分） →">Watch on YouTube (13 min) →</span>
         </div>
       </div>
-    </div>
-    <div class="yo-links reveal">
-      <a href="./yonetsu/"><span data-en="余熱 Official Site" data-ja="余熱 公式サイト">余熱 Official Site</span> →</a>
-      <a href="./yonetsu/motto/"><span data-en="もっと！余熱 — the deep-dive page" data-ja="もっと！余熱 ― 考察好きの裏・余熱">もっと！余熱 — the deep-dive page</span> →</a>
+    </a>
+    <div class="yo-sites">
+      <a class="yo-site reveal" href="./yonetsu/">
+        <img src="./yonetsu/assets/ogp.jpg" alt="" loading="lazy">
+        <div><b data-en="余熱 Official Site" data-ja="余熱 公式サイト">余熱 Official Site</b>
+        <span data-en="Story, world, characters and making-of." data-ja="あらすじ・世界観・登場人物・制作背景。">Story, world, characters and making-of.</span>
+        <em data-en="Visit the site →" data-ja="公式サイトへ →">Visit the site →</em></div>
+      </a>
+      <a class="yo-site reveal" href="./yonetsu/motto/">
+        <img src="./yonetsu/motto/img/robots_glow_hd.jpg" alt="" loading="lazy">
+        <div><b>もっと！余熱</b>
+        <span data-en="The deep-dive page, guided by an old rice-cooker robot." data-ja="考察好きの裏・余熱。古い炊飯器ロボットが案内します。">The deep-dive page, guided by an old rice-cooker robot.</span>
+        <em data-en="Read the guide →" data-ja="考察ページへ →">Read the guide →</em></div>
+      </a>
     </div>
 
     <!-- Stone Memory -->
@@ -1380,7 +1411,7 @@ footer .foot-brand { color: var(--ink-dim); }
     </div>
 
     <div class="work-grid">
-      <div class="media-card inline reveal" role="button" tabindex="0" data-yt="zL6y-VFAT0o" aria-label="MAD Kawaii / Lion City Night を再生">
+      <a class="media-card reveal" href="https://youtu.be/zL6y-VFAT0o" target="_blank" rel="noopener noreferrer">
         <div class="media-card-image">
           <img src="https://img.youtube.com/vi/zL6y-VFAT0o/maxresdefault.jpg" alt="MAD Kawaii / Lion City Night" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/zL6y-VFAT0o/hqdefault.jpg'">
           <span class="watch-mark" aria-hidden="true">▶</span>
@@ -1388,9 +1419,9 @@ footer .foot-brand { color: var(--ink-dim); }
         <div class="media-card-body">
           <div class="media-card-label" data-en="Music Video · HALLOTEI 2026 Night 2" data-ja="MV · ハロテイ2026 第二夜">Music Video · HALLOTEI 2026 Night 2</div>
           <div class="media-card-title">MAD Kawaii / Lion City Night</div>
-          <span class="media-card-cta" data-en="Play here ▶" data-ja="ここで再生 ▶">Play here ▶</span>
+          <span class="media-card-cta" data-en="Watch on YouTube →" data-ja="YouTubeで再生 →">Watch on YouTube →</span>
         </div>
-      </div>
+      </a>
       <a class="media-card reveal" href="https://youtu.be/UBdyQFq7K4A" target="_blank" rel="noopener noreferrer">
         <div class="media-card-image">
           <img src="https://img.youtube.com/vi/UBdyQFq7K4A/maxresdefault.jpg" alt="We Both Loved This House" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/UBdyQFq7K4A/hqdefault.jpg'">
@@ -1479,24 +1510,7 @@ footer .foot-brand { color: var(--ink-dim); }
           <p data-en="Follow on X for creative process and updates, and YouTube for films." data-ja="Xでは創作過程や最新情報を、YouTubeでは映像作品をお届けしています。">Follow on X for creative process and updates, and YouTube for films.</p>
         </div>
 
-        <ul class="achievements-list reveal">
-          <li><span class="ach-title jp">『いつもの道で見つけた、たからもの』</span><span class="ach-meta" data-en="The 2nd Hanzaki-san Sighting Contest — Grand Prix" data-ja="第2回 ハンザキさん目撃情報 グランプリ">The 2nd Hanzaki-san Sighting Contest — Grand Prix</span></li>
-          <li><span class="ach-title">『Stone Memory』</span><span class="ach-meta" data-en="AICU International Creator Award 2026 — Finalist" data-ja="AICU 国際クリエイターアワード2026 ファイナリスト">AICU International Creator Award 2026 — Finalist</span></li>
-          <li><span class="ach-title jp">『1世紀旅行記』</span><span class="ach-meta" data-en="Nominated, COLOTEK AI Anime Contest (Project M team production)" data-ja="COLOTEK AIアニメコンテスト ノミネート（Project Mチーム制作作品）">Nominated, COLOTEK AI Anime Contest (Project M team production)</span></li>
-          <li><span class="ach-title">『Stone Memory』</span><span class="ach-meta" data-en="Selected as a Fairground AI TV launch partner" data-ja="Fairground AI TV ローンチパートナー選出">Selected as a Fairground AI TV launch partner</span></li>
-          <li><span class="ach-title">『Undelivered』</span><span class="ach-meta" data-en="Available on the Fairground Portal" data-ja="Fairground ポータルにて公開中">Available on the Fairground Portal</span></li>
-          <li><span class="ach-title">『Liminal Hunt : Shadows Awaken』</span><span class="ach-meta" data-en="Released at Chroma Awards 2025" data-ja="Chroma Awards 2025 公開作品">Released at Chroma Awards 2025</span></li>
-          <li><span class="ach-title">『Yeah Me Raw Riot』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Pre-event" data-ja="サマテイ2026 前夜祭公開作品">Released at SUMMATEI 2026 Pre-event</span></li>
-          <li><span class="ach-title">『Side Gig Glow』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Day 2" data-ja="サマテイ2026 Day2公開作品">Released at SUMMATEI 2026 Day 2</span></li>
-          <li><span class="ach-title">『We Both Loved This House』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Day 2" data-ja="サマテイ2026 Day2公開作品">Released at SUMMATEI 2026 Day 2</span></li>
-          <li><span class="ach-title">『MAD Kawaii / Lion City Night』</span><span class="ach-meta" data-en="Released at HALLOTEI 2026 Night 2" data-ja="ハロテイ2026 第二夜公開作品">Released at HALLOTEI 2026 Night 2</span></li>
-        </ul>
-        <div class="ach-sub reveal">Coming soon…</div>
-        <ul class="achievements-list soon reveal">
-          <li><span class="ach-title">『Meri Nara Merry-Go-Round Love』</span><span class="ach-meta" data-en="Coming to MERITEI 2026" data-ja="メリテイ2026 公開予定">Coming to MERITEI 2026</span></li>
-          <li><span class="ach-title">『Sugar Snow Eve』</span><span class="ach-meta" data-en="Coming to MERITEI 2026" data-ja="メリテイ2026 公開予定">Coming to MERITEI 2026</span></li>
-        </ul>
-        <div class="ach-roles reveal"><span>Dreamina CPP</span><span>CapCut CPP</span><span data-en="Template Creator" data-ja="テンプレートクリエイター">Template Creator</span></div>
+
 
         <div class="socials">
           <a class="social" data-brand="x" href="https://x.com/NeonTraum" target="_blank" rel="noopener noreferrer">
@@ -1525,6 +1539,27 @@ footer .foot-brand { color: var(--ink-dim); }
           </a>
         </div>
       </div>
+    </div>
+    <div class="works-awards">
+      <h3 class="wa-h reveal" data-en="Works &amp; Awards" data-ja="作品と実績">Works &amp; Awards</h3>
+        <ul class="achievements-list reveal">
+          <li><span class="ach-title jp">『いつもの道で見つけた、たからもの』</span><span class="ach-meta" data-en="The 2nd Hanzaki-san Sighting Contest — Grand Prix" data-ja="第2回 ハンザキさん目撃情報 グランプリ">The 2nd Hanzaki-san Sighting Contest — Grand Prix</span></li>
+          <li><span class="ach-title">『Stone Memory』</span><span class="ach-meta" data-en="AICU International Creator Award 2026 — Finalist" data-ja="AICU 国際クリエイターアワード2026 ファイナリスト">AICU International Creator Award 2026 — Finalist</span></li>
+          <li><span class="ach-title jp">『1世紀旅行記』</span><span class="ach-meta" data-en="Nominated, COLOTEK AI Anime Contest (Project M team production)" data-ja="COLOTEK AIアニメコンテスト ノミネート（Project Mチーム制作作品）">Nominated, COLOTEK AI Anime Contest (Project M team production)</span></li>
+          <li><span class="ach-title">『Stone Memory』</span><span class="ach-meta" data-en="Selected as a Fairground AI TV launch partner" data-ja="Fairground AI TV ローンチパートナー選出">Selected as a Fairground AI TV launch partner</span></li>
+          <li><span class="ach-title">『Undelivered』</span><span class="ach-meta" data-en="Available on the Fairground Portal" data-ja="Fairground ポータルにて公開中">Available on the Fairground Portal</span></li>
+          <li><span class="ach-title">『Liminal Hunt : Shadows Awaken』</span><span class="ach-meta" data-en="Released at Chroma Awards 2025" data-ja="Chroma Awards 2025 公開作品">Released at Chroma Awards 2025</span></li>
+          <li><span class="ach-title">『Yeah Me Raw Riot』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Pre-event" data-ja="サマテイ2026 前夜祭公開作品">Released at SUMMATEI 2026 Pre-event</span></li>
+          <li><span class="ach-title">『Side Gig Glow』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Day 2" data-ja="サマテイ2026 Day2公開作品">Released at SUMMATEI 2026 Day 2</span></li>
+          <li><span class="ach-title">『We Both Loved This House』</span><span class="ach-meta" data-en="Released at SUMMATEI 2026 Day 2" data-ja="サマテイ2026 Day2公開作品">Released at SUMMATEI 2026 Day 2</span></li>
+          <li><span class="ach-title">『MAD Kawaii / Lion City Night』</span><span class="ach-meta" data-en="Released at HALLOTEI 2026 Night 2" data-ja="ハロテイ2026 第二夜公開作品">Released at HALLOTEI 2026 Night 2</span></li>
+        </ul>
+        <div class="ach-sub reveal">Coming soon…</div>
+        <ul class="achievements-list soon reveal">
+          <li><span class="ach-title">『Meri Nara Merry-Go-Round Love』</span><span class="ach-meta" data-en="Coming to MERITEI 2026" data-ja="メリテイ2026 公開予定">Coming to MERITEI 2026</span></li>
+          <li><span class="ach-title">『Sugar Snow Eve』</span><span class="ach-meta" data-en="Coming to MERITEI 2026" data-ja="メリテイ2026 公開予定">Coming to MERITEI 2026</span></li>
+        </ul>
+        <div class="ach-roles reveal"><span>Dreamina CPP</span><span>CapCut CPP</span><span data-en="Template Creator" data-ja="テンプレートクリエイター">Template Creator</span></div>
     </div>
   </div>
 </section>
