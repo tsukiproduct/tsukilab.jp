@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>印刷台紙ツール — IP PASSPORT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Shippori+Mincho+B1:wght@800&display=swap">
+<style>
+:root{--bg:#0f1014;--sf:#181a20;--sf2:#20232b;--ink:#efede8;--mu:#a7aab2;--line:rgba(255,255,255,.14);--ac:#ff2f92;
+  --f:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--f)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{padding:20px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+header h1{margin:0;font:400 26px "Dela Gothic One",var(--f)}
+header p{margin:6px 0 0;color:var(--mu);font-size:13px}
+.app{display:grid;grid-template-columns:minmax(300px,420px) 1fr;min-height:calc(100vh - 90px)}
+aside{border-right:1px solid var(--line);padding:18px clamp(14px,3vw,24px) 120px;overflow:auto}
+main{padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#2a2c33}
+.step{margin:0 0 22px}
+.step h2{margin:0 0 10px;font:600 12px var(--m);letter-spacing:.14em;color:var(--ac)}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.presets button{min-height:56px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--sf);text-align:left;cursor:pointer;line-height:1.35}
+.presets button b{display:block;font-size:14px}
+.presets button small{color:var(--mu);font-size:11px}
+.presets button[aria-pressed="true"]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.dims label{display:flex;flex-direction:column;font-size:12px;color:var(--mu)}
+.dims input{min-height:44px;margin-top:3px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--sf);font:600 15px var(--m)}
+.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.slot{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--sf);margin-bottom:8px}
+.slot .th{width:64px;height:64px;border-radius:8px;background:var(--sf2) center/cover no-repeat;border:1px solid var(--line)}
+.slot b{display:block;font-size:14px}
+.slot small{display:block;color:var(--mu);font:500 11px var(--m)}
+.slot .row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.slot label.file,.slot button{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--sf2);font-size:12px;cursor:pointer}
+.slot input[type=file]{display:none}
+.texts label{display:block;font-size:12px;color:var(--mu);margin-bottom:8px}
+.texts input,.texts textarea{width:100%;margin-top:3px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--sf);font-size:14px}
+.texts textarea{min-height:76px;resize:vertical}
+.colors{display:flex;gap:10px}
+.colors label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu)}
+.colors input{width:44px;height:36px;border:0;background:none;padding:0}
+.out{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.out button{flex:1;min-height:54px;border-radius:999px;border:0;font-weight:700;cursor:pointer}
+.out .pdf{background:var(--ac);color:#fff}
+.out .png{background:var(--sf2);border:1px solid var(--line)}
+canvas{width:min(100%,760px);height:auto;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.hint{font:500 12px var(--m);color:#cfd1d6}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{border-right:0;padding-bottom:20px}main{order:-1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>印刷台紙ツール</h1>
+  <p>画像を入れると、実寸の切り取り線つきA4台紙を組みます。<b>PDFは原寸</b>なので、印刷時は「倍率100%（実際のサイズ）」を選んでください。</p>
+</header>
+<div class="app">
+<aside>
+  <section class="step"><h2>01 / アイテム</h2><div class="presets" id="presets"></div></section>
+  <section class="step"><h2>02 / 寸法（mm・実物に合わせて変更）</h2><div class="dims" id="dims"></div>
+    <p class="note" id="dimNote"></p></section>
+  <section class="step"><h2>03 / 画像</h2><div id="slots"></div>
+    <p class="note">ChatGPTで作った画像に差し替えます。比率が違う場合は中央を基準にトリミングされます。</p></section>
+  <section class="step texts"><h2>04 / 文字（自動で組む面）</h2>
+    <label>タイトル<input id="tTitle"></label>
+    <label>アーティスト<input id="tArtist"></label>
+    <label>クレジット（改行で区切り）<textarea id="tCredit"></textarea></label>
+    <div class="colors"><label>地色<input type="color" id="cBg"></label><label>文字<input type="color" id="cInk"></label><label>差し色<input type="color" id="cAcc"></label></div>
+  </section>
+  <div class="out"><button class="pdf" id="pdf" type="button">原寸PDFを保存</button><button class="png" id="png" type="button">PNG（300dpi）</button></div>
+</aside>
+<main><canvas id="cv" width="2480" height="3508" aria-label="印刷台紙のプレビュー"></canvas><p class="hint">A4 / 300dpi プレビュー</p></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+'use strict';
+var DPI=300, MM=DPI/25.4, A4={w:210,h:297};
+var cv=document.getElementById('cv'), g=cv.getContext('2d');
+
+/* ---------- 製品テンプレート（寸法は初期値。実物で測って直せる） ---------- */
+var PRODUCTS={
+  daisoCD:{name:'ダイソー CD型（大）', dims:{bw:53,bh:53,disc:46,hole:8,iw:72,ih:41,is:4.5},
+    note:'本体6.8×5.8×0.8cm（公式）。ブックレットは1面53×53mmで2つ折り。ケース裏は72×41mm（両端4.5mmで折ると63×41の横長）。ディスクとケース裏は仮寸法なので、実物で測って直してください。',
+    slots:['front','back','inL','inR','disc','inlay']},
+  seriaCD:{name:'セリア CD型（小）', dims:{bw:41,bh:41,disc:37,hole:7,iw:55,ih:37,is:3.5},
+    note:'本体5.2×5.2×0.8cm（公表値）。ジャケット41×41mm・裏面55×37mm・ディスク約37mmで作られた例に合わせた仮寸法です。',
+    slots:['front','back','inL','inR','disc','inlay']},
+  daisoCassette:{name:'ダイソー カセット型', dims:{jw:69,jf:41,js:11,jl:15,lw:58,lh:24},
+    note:'本体7.5×4.4×1.5cm（公式）。中の紙とラベルの寸法は公表されていないため仮の値です。実物で測って直してください。',
+    slots:['jfront','jflap','labelA','labelB']}
+};
+var SLOT_INFO={
+  front:['ジャケット（表）','正方形'], back:['ジャケット（裏）','正方形・空なら文字で自動'], inL:['ブックレット内側・左','正方形'], inR:['ブックレット内側・右','正方形'],
+  disc:['ディスク','正方形・円形に切り抜き'], inlay:['裏ジャケット（トレイ）','横長 約3:2・空なら自動'],
+  jfront:['Jカード表','横長 約5:3'], jflap:['Jカード折り返し','横長・空なら自動'], labelA:['ラベル A面','横長 約5:2'], labelB:['ラベル B面','横長 約5:2・空なら自動']
+};
+var DIM_LABEL={bw:'ジャケット幅',bh:'ジャケット高さ',disc:'ディスク直径',hole:'中央の穴',iw:'裏ジャケット幅',ih:'裏ジャケット高さ',is:'裏の折り返し幅',
+  jw:'Jカード幅',jf:'表の高さ',js:'背の高さ',jl:'折り返しの高さ',lw:'ラベル幅',lh:'ラベル高さ'};
+
+/* ---------- IPのプリセット（サイト内の画像を初期値に使う） ---------- */
+var P='../';
+var PRESETS={
+  nora:{label:'NORA',sub:'ダイソーCD（大）',product:'daisoCD',
+    img:{front:P+'ipcharacters/nora/cover.webp',inL:P+'ipcharacters/nora/poster.jpg',inR:P+'ipcharacters/nora/sheet.webp',disc:P+'ipcharacters/nora/cover.webp'},
+    t:{title:'Run Until You Break',artist:'NORA LINKS',credit:'CHARACTER  Nokosu  @nokosu_kansoku\nMV  月真猫  @atg_tsukimao\nIP PASSPORT  IP–0004'},c:{bg:'#0a1114',ink:'#efe8d8',acc:'#ffad1f'}},
+  luciel:{label:'ルシエル',sub:'ダイソーCD（大）',product:'daisoCD',
+    img:{front:P+'ipcharacters/luciel/cover.webp',inL:P+'ipcharacters/luciel/poster.jpg',inR:P+'ipcharacters/luciel/sheet.webp',disc:P+'ipcharacters/luciel/cover.webp'},
+    t:{title:'ひきよわヒーロー',artist:'ルシエル / LUCIEL',credit:'CHARACTER  ねね  @anonenonenonene\n夏フェスVer.\nIP PASSPORT  IP–0005'},c:{bg:'#0b0716',ink:'#f1ecff',acc:'#ffe14d'}},
+  maunyau:{label:'まう×にゃう',sub:'セリアCD（小）',product:'seriaCD',
+    img:{front:P+'ipcharacters/maunyau/poster.jpg',inL:P+'ipcharacters/maunyau/sheet-mau.webp',inR:P+'ipcharacters/maunyau/sheet-nyau.webp',disc:P+'ipcharacters/maunyau/poster.jpg'},
+    t:{title:'あめの日くるくる',artist:'まう・にゃう',credit:'SONG / MV  月真猫\nIP PASSPORT  IP–0001 / 0002\n@chukimau'},c:{bg:'#f1ece1',ink:'#17171a',acc:'#c8155f'}},
+  kikai:{label:'機械的行軍人生',sub:'ダイソーカセット',product:'daisoCassette',
+    img:{jfront:P+'ipworks/kikaiteki/poster.jpg',labelA:P+'ipworks/kikaiteki/poster.jpg'},
+    t:{title:'機械的行軍人生',artist:'月真猫 / TSUKIMAO',credit:'御影・与助・景樹\nDIRECTION  月真猫  @atg_tsukimao\nWORK–0001'},c:{bg:'#141824',ink:'#efe4cc',acc:'#c9a45c'}}
+};
+
+var state={preset:'nora',product:null,dims:{},img:{},t:{},c:{}};
+var cache={};
+function loadImg(src){
+  if(cache[src]) return cache[src];
+  cache[src]=new Promise(function(res){ var im=new Image(); im.crossOrigin='anonymous'; im.onload=function(){res(im);}; im.onerror=function(){res(null);}; im.src=src; });
+  return cache[src];
+}
+
+/* ---------- UI ---------- */
+var $=function(i){return document.getElementById(i);};
+var pr=$('presets');
+Object.keys(PRESETS).forEach(function(k){
+  var b=document.createElement('button'); b.type='button'; b.dataset.k=k;
+  b.innerHTML='<b>'+PRESETS[k].label+'</b><small>'+PRESETS[k].sub+'</small>';
+  b.addEventListener('click',function(){ applyPreset(k); });
+  pr.appendChild(b);
+});
+function applyPreset(k){
+  var p=PRESETS[k]; state.preset=k; state.product=p.product;
+  state.dims=JSON.parse(JSON.stringify(PRODUCTS[p.product].dims));
+  try{ var saved=JSON.parse(localStorage.getItem('ipc-print-dims:'+p.product)); if(saved) Object.assign(state.dims,saved); }catch(e){}
+  state.img=Object.assign({},p.img); state.t=Object.assign({},p.t); state.c=Object.assign({},p.c);
+  Array.prototype.forEach.call(pr.children,function(b){ b.setAttribute('aria-pressed',String(b.dataset.k===k)); });
+  buildDims(); buildSlots(); fillTexts(); render();
+}
+function buildDims(){
+  var d=$('dims'); d.innerHTML='';
+  Object.keys(state.dims).forEach(function(key){
+    var l=document.createElement('label'); l.textContent=DIM_LABEL[key];
+    var i=document.createElement('input'); i.type='number'; i.step='0.5'; i.min='1'; i.max='200'; i.value=state.dims[key]; i.inputMode='decimal';
+    i.addEventListener('input',function(){ var v=parseFloat(i.value); if(v>0){ state.dims[key]=v;
+      try{ localStorage.setItem('ipc-print-dims:'+state.product,JSON.stringify(state.dims)); }catch(e){} render(); } });
+    l.appendChild(i); d.appendChild(l);
+  });
+  $('dimNote').textContent=PRODUCTS[state.product].note;
+}
+function buildSlots(){
+  var s=$('slots'); s.innerHTML='';
+  PRODUCTS[state.product].slots.forEach(function(k){
+    var info=SLOT_INFO[k], row=document.createElement('div'); row.className='slot';
+    var th=document.createElement('div'); th.className='th'; if(state.img[k]) th.style.backgroundImage='url("'+state.img[k]+'")';
+    var body=document.createElement('div');
+    body.innerHTML='<b>'+info[0]+'</b><small>'+info[1]+'</small>';
+    var r=document.createElement('div'); r.className='row';
+    var lab=document.createElement('label'); lab.className='file'; lab.textContent='画像を選ぶ';
+    var inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+    inp.addEventListener('change',function(){ var f=inp.files[0]; if(!f) return; var u=URL.createObjectURL(f); state.img[k]=u; th.style.backgroundImage='url("'+u+'")'; render(); });
+    lab.appendChild(inp); r.appendChild(lab);
+    var clr=document.createElement('button'); clr.type='button'; clr.textContent='空にする';
+    clr.addEventListener('click',function(){ delete state.img[k]; th.style.backgroundImage=''; render(); });
+    r.appendChild(clr); body.appendChild(r);
+    row.appendChild(th); row.appendChild(body); s.appendChild(row);
+  });
+}
+function fillTexts(){
+  $('tTitle').value=state.t.title; $('tArtist').value=state.t.artist; $('tCredit').value=state.t.credit;
+  $('cBg').value=state.c.bg; $('cInk').value=state.c.ink; $('cAcc').value=state.c.acc;
+}
+['tTitle','tArtist','tCredit'].forEach(function(id){ $(id).addEventListener('input',function(){
+  state.t={title:$('tTitle').value,artist:$('tArtist').value,credit:$('tCredit').value}; render(); }); });
+['cBg','cInk','cAcc'].forEach(function(id){ $(id).addEventListener('input',function(){
+  state.c={bg:$('cBg').value,ink:$('cInk').value,acc:$('cAcc').value}; render(); }); });
+
+/* ---------- 描画ヘルパー ---------- */
+function px(mm){ return mm*MM; }
+function cover(im,x,y,w,h){
+  var r=Math.max(w/im.width,h/im.height), sw=w/r, sh=h/r;
+  g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);
+}
+function cutRect(x,y,w,h){
+  g.save(); g.strokeStyle='rgba(0,0,0,.55)'; g.lineWidth=1.2; g.strokeRect(x,y,w,h);
+  var L=px(4),o=px(1.5); g.strokeStyle='#000'; g.lineWidth=1.4;      // トンボ
+  [[x,y,-1,-1],[x+w,y,1,-1],[x,y+h,-1,1],[x+w,y+h,1,1]].forEach(function(c){
+    g.beginPath(); g.moveTo(c[0]+c[2]*o,c[1]); g.lineTo(c[0]+c[2]*(o+L),c[1]);
+    g.moveTo(c[0],c[1]+c[3]*o); g.lineTo(c[0],c[1]+c[3]*(o+L)); g.stroke(); });
+  g.restore();
+}
+function fold(x1,y1,x2,y2){ g.save(); g.setLineDash([px(1.4),px(1)]); g.strokeStyle='rgba(0,0,0,.6)'; g.lineWidth=1.4;
+  g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); g.restore(); }
+function caption(t,x,y){ g.save(); g.fillStyle='#555'; g.font='500 '+px(2.4)+'px "IBM Plex Mono",monospace'; g.textBaseline='bottom'; g.fillText(t,x,y-px(1.8)); g.restore(); }
+function wrapText(text,x,y,maxW,lh){
+  var lines=[]; String(text||'').split('\n').forEach(function(par){
+    // 欧文は単語で、和文は1文字ずつ折り返す
+    var toks=par.match(/[A-Za-z0-9'’.,!?&\-–]+\s*|\s+|./g)||[''];
+    var cur=''; toks.forEach(function(tk){ if(g.measureText((cur+tk).trimEnd()).width>maxW && cur.trim()){ lines.push(cur.trimEnd()); cur=tk.trimStart(); } else cur+=tk; });
+    lines.push(cur.trimEnd()); });
+  lines.forEach(function(l,i){ g.fillText(l,x,y+i*lh); }); return lines.length;
+}
+function autoPanel(x,y,w,h,kind){   // 画像がない面は文字で自動レイアウト
+  var c=state.c, t=state.t, s=Math.min(w,h);
+  g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
+  g.fillStyle=c.bg; g.fillRect(x,y,w,h);
+  g.strokeStyle=c.acc; g.lineWidth=s*.012; g.strokeRect(x+s*.05,y+s*.05,w-s*.1,h-s*.1);
+  g.fillStyle=c.acc; g.font='600 '+(s*.055)+'px "IBM Plex Mono",monospace'; g.textBaseline='top';
+  g.fillText(kind==='spine'?'':'IP PASSPORT',x+s*.1,y+s*.1);
+  g.fillStyle=c.ink; g.font='400 '+(s*(kind==='flap'||kind==='spine'?.2:.12))+'px "Dela Gothic One","Zen Kaku Gothic New",sans-serif';
+  var ty=y+s*(kind==='spine'?.25:.2), n=wrapText(t.title,x+s*.1,ty,w-s*.2,s*.15);
+  g.font='700 '+(s*.065)+'px "Zen Kaku Gothic New",sans-serif'; g.fillStyle=c.ink;
+  if(kind!=='spine'){
+    g.fillText(t.artist,x+s*.1,ty+n*s*.15+s*.03);
+    g.font='500 '+(s*.048)+'px "IBM Plex Mono","Zen Kaku Gothic New",monospace'; g.globalAlpha=.85;
+    wrapText(t.credit,x+s*.1,y+h-s*.1-s*.07*3,w-s*.2,s*.07);
+  }
+  g.restore();
+}
+function panel(k,x,y,w,h,auto){
+  return (state.img[k]?loadImg(state.img[k]):Promise.resolve(null)).then(function(im){
+    if(im){ g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip(); cover(im,x,y,w,h); g.restore(); }
+    else if(auto) autoPanel(x,y,w,h,auto);
+    else { g.fillStyle='#eee'; g.fillRect(x,y,w,h); g.fillStyle='#999'; g.font='500 '+px(2.6)+'px sans-serif'; g.fillText(SLOT_INFO[k][0],x+px(2),y+px(5)); }
+  });
+}
+function disc(k,cx,cy,d,hole){
+  var r=px(d/2);
+  return (state.img[k]?loadImg(state.img[k]):Promise.resolve(null)).then(function(im){
+    g.save(); g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.clip();
+    if(im) cover(im,cx-r,cy-r,r*2,r*2); else { g.fillStyle=state.c.bg; g.fillRect(cx-r,cy-r,r*2,r*2); }
+    g.fillStyle='rgba(255,255,255,.0)'; g.restore();
+    g.save(); g.strokeStyle='rgba(0,0,0,.6)'; g.lineWidth=1.4;
+    g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.stroke();
+    g.fillStyle='#fff'; g.beginPath(); g.arc(cx,cy,px(hole/2),0,Math.PI*2); g.fill(); g.stroke();
+    g.setLineDash([px(.8),px(.8)]); g.strokeStyle='rgba(0,0,0,.35)'; g.beginPath(); g.arc(cx,cy,px(hole/2)+px(4.5),0,Math.PI*2); g.stroke();
+    g.restore();
+  });
+}
+
+/* ---------- 台紙を組む ---------- */
+var token=0;
+function render(){
+  var my=++token;
+  g.setTransform(1,0,0,1,0,0); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height);
+  var d=state.dims, M=px(14), gap=px(12), y=M+px(20), jobs=[];
+  g.fillStyle='#111'; g.font='700 '+px(4)+'px "Zen Kaku Gothic New",sans-serif'; g.textBaseline='top';
+  g.fillText(PRESETS[state.preset].label+' ／ '+PRODUCTS[state.product].name,M,M);
+  g.font='500 '+px(2.6)+'px "IBM Plex Mono",monospace'; g.fillStyle='#666';
+  g.fillText('倍率100%で印刷 ／ 実線＝切る ／ 点線＝折る ／ 寸法は mm',M,M+px(6));
+  if(state.product!=='daisoCassette'){
+    var bw=px(d.bw),bh=px(d.bh);
+    caption('ブックレット外側（左＝裏 ／ 右＝表）  '+(d.bw*2)+'×'+d.bh,M,y);
+    jobs.push(panel('back',M,y,bw,bh,'back'),panel('front',M+bw,y,bw,bh));
+    y+=bh; var y1=y-bh; jobs.push(Promise.resolve().then(function(){ cutRect(M,y1,bw*2,bh); fold(M+bw,y1,M+bw,y1+bh); }));
+    y+=gap+px(6);
+    caption('ブックレット内側（外側と背中合わせに貼る）  '+(d.bw*2)+'×'+d.bh,M,y);
+    var y2=y; jobs.push(panel('inL',M,y,bw,bh),panel('inR',M+bw,y,bw,bh));
+    jobs.push(Promise.resolve().then(function(){ cutRect(M,y2,bw*2,bh); fold(M+bw,y2,M+bw,y2+bh); }));
+    y+=bh+gap+px(6);
+    caption('ディスク Ø'+d.disc+' ／ 穴Ø'+d.hole,M,y);
+    var dy=y; jobs.push(disc('disc',M+px(d.disc/2),y+px(d.disc/2),d.disc,d.hole));
+    if(d.iw){
+      var ix=M+px(d.disc)+gap*2;
+      jobs.push(Promise.resolve().then(function(){ caption('裏ジャケット  '+d.iw+'×'+d.ih,ix,dy); }));
+      jobs.push(panel('inlay',ix,dy,px(d.iw),px(d.ih),'back').then(function(){ cutRect(ix,dy,px(d.iw),px(d.ih));
+        var sp=d.is||3.5; fold(ix+px(sp),dy,ix+px(sp),dy+px(d.ih)); fold(ix+px(d.iw-sp),dy,ix+px(d.iw-sp),dy+px(d.ih)); }));
+    }
+    y+=px(d.disc)+gap+px(6);
+  } else {
+    var jw=px(d.jw), jf=px(d.jf), js=px(d.js), jl=px(d.jl);
+    caption('Jカード（上から 表 ／ 背 ／ 折り返し）  '+d.jw+'×'+(d.jf+d.js+d.jl),M,y);
+    var jy=y;
+    jobs.push(panel('jfront',M,jy,jw,jf));
+    jobs.push(Promise.resolve().then(function(){ autoPanel(M,jy+jf,jw,js,'spine'); }));
+    jobs.push(panel('jflap',M,jy+jf+js,jw,jl,'flap'));
+    jobs.push(Promise.resolve().then(function(){ cutRect(M,jy,jw,jf+js+jl); fold(M,jy+jf,M+jw,jy+jf); fold(M,jy+jf+js,M+jw,jy+jf+js); }));
+    y+=jf+js+jl+gap+px(6);
+    var lw=px(d.lw), lh=px(d.lh);
+    var ly=y;
+    ['labelA','labelB'].forEach(function(k,i){
+      var lx=M+i*(lw+gap);
+      caption((i?'B':'A')+'面ラベル  '+d.lw+'×'+d.lh,lx,ly);
+      jobs.push(panel(k,lx,ly,lw,lh,i?'flap':null).then(function(){
+        var y=ly; cutRect(lx,y,lw,lh);
+        g.save(); g.setLineDash([px(1),px(1)]); g.strokeStyle='rgba(255,255,255,.8)'; g.lineWidth=2;
+        var ww=lw*.5,wh=lh*.32; g.strokeRect(lx+(lw-ww)/2,y+(lh-wh)/2+lh*.08,ww,wh); g.restore(); // 窓の目安
+      }));
+    });
+    y+=lh+gap;
+  }
+  Promise.all(jobs).then(function(){
+    if(my!==token) return;
+    g.save(); g.fillStyle='#777'; g.font='500 '+px(2.6)+'px "Zen Kaku Gothic New",sans-serif'; g.textBaseline='top';
+    var tips=['・NFCタグはNTAG213〜215の丸型シール（直径25mm以下）が収まりやすいです。',
+              '・CDはディスクの裏、カセットはケースの内側に貼ると表から見えません。',
+              '・最初は普通紙で試し刷りし、実物に当てて寸法を詰めてから本番の用紙へ。'];
+    tips.forEach(function(tx,i){ g.fillText(tx,M,cv.height-M-px(16)+i*px(4.6)); });
+    g.restore();
+  });
+}
+
+/* ---------- 書き出し ---------- */
+function fileName(ext){ return 'ip-print-'+state.preset+'-'+state.product+'.'+ext; }
+$('png').addEventListener('click',function(){
+  try{ cv.toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fileName('png'); a.click(); },'image/png'); }
+  catch(e){ alert('画像を書き出せませんでした。'); }
+});
+$('pdf').addEventListener('click',function(){
+  if(!window.jspdf){ alert('PDFの部品を読み込めませんでした。PNGで保存してください。'); return; }
+  var doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  doc.addImage(cv.toDataURL('image/jpeg',0.95),'JPEG',0,0,A4.w,A4.h);
+  doc.save(fileName('pdf'));
+});
+
+(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+  var q=new URLSearchParams(location.search).get('ip'); applyPreset(PRESETS[q]?q:'nora');
+});
+})();
+</script>
+</body>
+</html>

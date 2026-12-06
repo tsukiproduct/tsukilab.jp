@@ -739,6 +739,7 @@ footer b{color:var(--fg)}
     <a href="#encounter" lang="en">ENCOUNTER</a>
     <a href="#collection" lang="en">COLLECTION</a>
     <a href="#event" lang="en">EVENT</a>
+    <a href="ipcharacters/" lang="en" style="color:#ff2f92">CHARACTERS →</a>
   </nav>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks"><span lang="en">MENU</span></button>
 </header>
@@ -1071,7 +1072,7 @@ document.documentElement.classList.remove('no-js');
       links.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href')==='#'+e.target.id ? 'true':'false'); });
     });
   }, {rootMargin:'-45% 0px -50% 0px'});
-  links.forEach(function(a){ var t=document.querySelector(a.getAttribute('href')); if(t) spy.observe(t); });
+  links.forEach(function(a){ var h=a.getAttribute('href'); if(h.charAt(0)!=='#') return; var t=document.querySelector(h); if(t) spy.observe(t); });
 
   toTop.addEventListener('click', function(){
     scrollTo({top:0, behavior: reduce?'auto':'smooth'});
