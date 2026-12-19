@@ -189,7 +189,47 @@ nav .m{margin-left:auto}nav .mo{margin-left:26px;text-decoration:none;font-size:
  .walk{height:212px}.walk .bb{font-size:14.5px;letter-spacing:.04em}.walk .bb small{font-size:12.5px;letter-spacing:.12em}
 }
 @media(max-width:359px){.clock{width:100px}.clock .tp small{display:none}}
-@media(min-width:821px) and (max-width:1500px){.sec,#gallery{padding-top:190px}}
+/* 絵の上の文字：細い縁取りと下側の影（2026-12-19） */
+.cmp .cap,.duo figcaption,.fr figcaption,nav .m a,nav b,.clock{text-shadow:0 0 1px #05080d,1px 0 1px #05080d,-1px 0 1px #05080d,0 1px 1px #05080d,0 -1px 1px #05080d,0 0 8px #05080de6,0 0 18px #05080dcc}
+.cmp:after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1;pointer-events:none;background:linear-gradient(#05080d00,#05080dd9)}
+.cmp .cap p{color:#fff}.cmp .l b{color:#b5d6f7}.cmp .r b{color:#ffb376}
+/* PC の文字を読みやすく */
+@media(min-width:821px){
+ nav{padding-bottom:34px}nav.on{background:linear-gradient(#0a0e15f2 0%,#0a0e15d9 55%,#0a0e1500 100%)}nav .m a{color:#f1ede5}nav b{font-size:20px}nav .mo{font-size:14px}
+ .clock{left:16px;top:66px;padding:8px 12px 12px;border-radius:10px;background:#0a0e15b3}.clock .d{font-size:13.5px;letter-spacing:.2em;color:#b4bfcc}.clock .tm{font-size:34px}.clock .tp{font-size:16px}.clock .tp span{font-size:23px}.clock .tp small{font-size:12.5px;letter-spacing:.22em;color:#b4bfcc}.clock .g{width:150px}
+ .hero .hint{font-size:14.5px}.scroll{font-size:13px}.hd span{font-size:16px;letter-spacing:.32em}
+ .screen .pl small{font-size:14px}.fh{font-size:16px}.watch.sm a{font-size:14.5px;color:#aab2bc}
+ .cmp .cap b{font-size:27px}.cmp .cap p{font-size:17px}.duo figcaption{font-size:17px;letter-spacing:.14em}.fr figcaption{font-size:15px}
+ .ch .tx{padding:30px 24px;gap:26px}.ch .ro{font-size:14px;letter-spacing:.32em}.ch .ds{font-size:clamp(14px,calc(14px + (100vw - 1000px)*.0107),17px);letter-spacing:.02em}
+ .poem p.src{font-size:16px}.stats span{font-size:14.5px;letter-spacing:.2em}.mk .col p{font-size:17px;letter-spacing:.1em}.mk .col p.big{font-size:clamp(20px,2.3vw,26px)}
+ .flow li{font-size:16px;letter-spacing:.06em}.flow li i{font-size:15px}.note{font-size:14.5px;letter-spacing:.12em}
+ .info dt{font-size:15px}.info dd{font-size:17px}footer{font-size:14px;letter-spacing:.2em}footer .r{font-size:13.5px}
+ .walk{height:215px}.walk .bb{font-size:16px}.walk .bb small{font-size:13px}
+ .stage .lab{top:218px}.sec,#gallery{padding-top:218px}
+}
+nav b,nav a{white-space:nowrap}
+@media(min-width:821px) and (max-width:1059px){nav .m a{margin-left:13px;font-size:12.5px;letter-spacing:.12em}}
+@media(min-width:1060px){nav .m a{font-size:14.5px;letter-spacing:.2em}}
+@media(min-width:1561px){.sec,#gallery{padding-top:160px}}
+/* 日付・YouTubeで開く・予告と本編の明るさ（2026-12-19） */
+:root{--mute:#a9b4c1}
+#intro .d,.clock .d{font-variant-numeric:lining-nums}#intro .d{font-size:clamp(22px,2.2vw,30px);letter-spacing:.26em;color:#dfe5eb}#skip{font-size:15px;color:#b9c0c8;border-color:#666;padding:8px 18px}
+.screen{box-shadow:0 0 0 1px #2b3646,0 24px 60px #0009}
+.screen img{filter:brightness(.82) saturate(.95)}.screen.film img{filter:brightness(.95)}
+.screen .pl i{background:#05080d80;border-color:#fffc}.screen .pl small{color:#fff;text-shadow:0 0 2px #000,0 0 8px #000,0 0 16px #000}.screen.film .pl small{font-size:0}.screen.film .pl{gap:0}
+.watch{position:relative;z-index:1}.watch.sm{margin-top:34px}.watch.sm a{font-size:18px;letter-spacing:.16em;color:#ffd9b0;border:1px solid #ffc58a88;border-radius:30px;padding:11px 28px}
+.info .en{font-size:15px!important;color:#c3ccd6!important}
+@media(min-width:821px){.clock .d{font-size:17px;letter-spacing:.1em;color:#d5dce4}.clock .tp small{font-size:14px;letter-spacing:.16em;color:#d5dce4}.clock .g{width:156px}}
+@media(max-width:820px){.clock .d{font-size:12.5px;letter-spacing:.06em;color:#d5dce4}.clock .tp small{font-size:10.5px;color:#d5dce4}.watch.sm a{font-size:17px}}
+/* PCの時計は上の帯の中へ。本文の左端と重ならない（2026-12-19） */
+@media(min-width:821px){
+ nav{padding:16px 28px 46px}nav.on{background:linear-gradient(#0a0e15 0%,#0a0e15 calc(100% - 24px),#0a0e1500 100%)}
+ .clock{left:112px;top:9px;z-index:51;padding:0;border-radius:0;background:none;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;width:232px}
+ .clock .d{width:100%;font-size:15.5px;line-height:1.25}.clock .tm{font-size:25px;letter-spacing:.04em;line-height:1.15;font-variant-numeric:lining-nums}
+ .clock .tp{font-size:15px;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:lining-nums}.clock .tp span{font-size:20px}.clock .tp small{font-size:13px;letter-spacing:.12em;margin-left:6px}.clock .g{width:100%;margin-top:4px}
+}
+@media(min-width:1400px){nav{padding-bottom:52px}.clock{top:7px;width:268px}.clock .d{font-size:17px}.clock .tm{font-size:29px}.clock .tp{font-size:17px}.clock .tp span{font-size:23px}.clock .tp small{font-size:14.5px}}
+@media(min-width:821px) and (max-width:1239px){nav{flex-wrap:wrap}nav .mo{margin-left:auto}nav .m{order:3;width:100%;margin:27px 0 0;display:flex;justify-content:space-between}nav .m a{margin:0;font-size:14px;letter-spacing:.14em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.step p{opacity:1;transform:none}#snow{display:none}}
 </style></head><body>
 <div id="intro"><p class="d">2045 . 12 . 24</p><p>ロボットと共存するのが当たり前の街。</p><p>新製品が出る度に、<br>人々は次々と買い換えては捨てていく。</p><button id="skip">SKIP</button></div>
@@ -304,7 +344,7 @@ var seen=false;try{seen=!!sessionStorage.getItem('yonetsu_seen')}catch(e){}if(re
  setTimeout(start,500+ps.length*1500+1400);
  document.getElementById('skip').onclick=start;intro.addEventListener('click',start)}
 // ナビ
-var nav=document.querySelector('nav');addEventListener('scroll',function(){nav.classList.toggle('on',scrollY>innerHeight*.7)},{passive:true});
+var nav=document.querySelector('nav');addEventListener('scroll',function(){nav.classList.toggle('on',scrollY>40)},{passive:true});
 // 出てくる
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.18});
 document.querySelectorAll('.rv,.ch').forEach(function(el){io.observe(el)});
