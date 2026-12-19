@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yumeai Fantasy / Matsuri Yumeai — Short film director and visual creator exploring dreamcore, liminal spaces, memory, and absence." />
+<meta property="og:type"        content="website" />
+<meta property="og:url"         content="https://tsukilab.jp/yumeaifantasy/" />
+<meta property="og:title"       content="Yumeai Fantasy / Matsuri Yumeai" />
+<meta property="og:description" content="Psychological short films, music videos, and liminal visual worlds by Matsuri Yumeai." />
+<meta property="og:image"       content="https://tsukilab.jp/yumeaifantasy/images/ogp-yumeai-fantasy.jpg" />
+<meta property="og:image:width"  content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale"      content="en_US" />
+<meta property="og:site_name"   content="Yumeai Fantasy" />
+<meta name="twitter:card"        content="summary_large_image" />
+<meta name="twitter:site"        content="@NeonTraum" />
+<meta name="twitter:title"       content="Yumeai Fantasy / Matsuri Yumeai" />
+<meta name="twitter:description" content="Psychological short films, music videos, and liminal visual worlds by Matsuri Yumeai." />
+<meta name="twitter:image"       content="https://tsukilab.jp/yumeaifantasy/images/ogp-yumeai-fantasy.jpg" />
+<link rel="canonical" href="https://tsukilab.jp/yumeaifantasy/" />
+<link rel="icon" type="image/png" href="../images/favicon.png" />
+<link rel="apple-touch-icon" href="../images/favicon.png" />
+<title>Yumeai Fantasy / Matsuri Yumeai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* layout: ロゴがネオンで灯る → 扉が開く → 横長ヘッダーの上にトップの文言と余熱 → 廊下の両側の壁に作品が展示（左＝短編映像、右＝MV）。今の HP の色のまま、明るめに */
+:root{
+  --bg:#0A0A12; --bg2:#121022; --ink:#F7F4F0; --ink2:#E0D9EC; --mute:#A79EBD;
+  --pink:#FFB8DC; --blue:#A8D5FF; --lav:#C9B8FF; --amber:#FFD9B3; --mint:#C4F0E0;
+  --panel:rgba(18,16,34,.8); --line:rgba(201,184,255,.26);
+  --display:"Cormorant Garamond","Shippori Mincho",serif;
+  --mincho:"Shippori Mincho","Yu Mincho",serif;
+  --sans:"Jost","Zen Kaku Gothic New",system-ui,sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.k{font:400 12px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--pink)}
+h2.sec{font:400 clamp(34px,5vw,54px)/1.1 var(--display);margin:6px 0 0}
+h2.sec i,.exit h2 i,.hero .lead em,.aethr b,.pick h3 em{background:linear-gradient(95deg,var(--pink),var(--lav) 50%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,184,220,.35));padding-right:.08em}
+.hero .sub{background:linear-gradient(95deg,var(--pink),var(--lav) 50%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(255,184,220,.3));width:fit-content}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:500 14px var(--sans);letter-spacing:.14em;padding:15px 24px;border:1px solid var(--pink);color:#1a1226;background:var(--pink);transition:box-shadow .3s,transform .3s;cursor:pointer}
+.cta:hover{box-shadow:0 0 34px #ffb8dc88;transform:translateY(-2px)}
+.cta.ghost{background:rgba(18,16,34,.7);color:var(--ink)}
+.cta.ghost:hover{border-color:var(--blue);box-shadow:0 0 30px #a8d5ff55}
+.cta:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---- ネオンの残光（ページ全体） ---- */
+#glow{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none;mix-blend-mode:screen}
+
+/* ---- 入場：ロゴ → 扉 ---- */
+#intro{position:fixed;inset:0;z-index:80;pointer-events:auto}
+#intro.gone{display:none}
+#intro .room{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,#2a2148,#0d0b18 75%);transition:opacity .6s}
+#intro .logo{position:absolute;left:50%;top:50%;width:min(46vw,220px);aspect-ratio:1;margin:calc(min(46vw,220px)/-2) 0 0 calc(min(46vw,220px)/-2);border-radius:50%;opacity:0;filter:drop-shadow(0 0 0 #ffb8dc00)}
+#intro .logo img{width:100%;height:100%;border-radius:50%;display:block}
+#intro.s1 .logo{animation:neon 1.6s steps(1) forwards,glowup 1.6s ease-out forwards}
+@keyframes neon{0%{opacity:0}8%{opacity:.7}12%{opacity:.1}20%{opacity:.9}24%{opacity:.25}34%{opacity:1}100%{opacity:1}}
+@keyframes glowup{to{filter:drop-shadow(0 0 22px #ffb8dcaa) drop-shadow(0 0 60px #a8d5ff66)}}
+#intro.s2 .logo{opacity:1;filter:drop-shadow(0 0 22px #ffb8dcaa) drop-shadow(0 0 60px #a8d5ff66);animation:hop .9s cubic-bezier(.5,-0.4,.7,0) forwards}
+@keyframes hop{0%{transform:translateY(0)}25%{transform:translateY(16px) scale(1.04,.94)}100%{transform:translateY(-120vh) scale(.9,1.1)}}
+.doors{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;perspective:1400px;opacity:0;transition:opacity .5s}
+#intro.s2 .doors,#intro.s3 .doors{opacity:1}
+.doors i{position:relative;background:linear-gradient(180deg,#3a2f63,#2a2347 60%,#221c3c);transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+.doors i:before{content:"";position:absolute;inset:7% 12%;border:1px solid #c9b8ff55;box-shadow:inset 0 0 40px #c9b8ff22}
+.doors i:after{content:"";position:absolute;top:50%;width:6px;height:70px;margin-top:-35px;border-radius:3px;background:linear-gradient(#ffd9b3,#b0739a);box-shadow:0 0 12px #ffd9b388}
+.doors i:first-child{transform-origin:left center}.doors i:first-child:after{right:7%}
+.doors i:last-child{transform-origin:right center}.doors i:last-child:after{left:7%}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#ffb8dc,#fff,#a8d5ff);box-shadow:0 0 24px 6px #ffb8dc88,0 0 80px 20px #a8d5ff55;opacity:0;transition:opacity .6s}
+#intro.s2 .seam{opacity:1}
+#intro.s3 .seam{opacity:0}
+#intro.s3 .doors i:first-child{transform:rotateY(-100deg)}
+#intro.s3 .doors i:last-child{transform:rotateY(100deg)}
+#intro.s3 .room{opacity:0}
+#intro.s3{pointer-events:none}
+.skip{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));font:400 12px var(--sans);letter-spacing:.3em;background:none;color:var(--mute);border:1px solid var(--line);padding:9px 16px;cursor:pointer;z-index:2}
+
+/* ---- ナビ ---- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));background:linear-gradient(#0A0A12dd,#0A0A1200)}
+.nav .lg{display:flex;align-items:center;gap:10px;font:italic 500 19px var(--display);text-decoration:none}
+.nav .lg img{width:30px;height:30px;border-radius:50%;box-shadow:0 0 12px #ffb8dc77}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.lang{display:flex;border:1px solid var(--line);margin-left:22px;flex:0 0 auto}
+.lang button{background:none;border:0;color:var(--ink2);font:500 12px var(--sans);letter-spacing:.2em;padding:7px 12px;cursor:pointer}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed="true"]{background:var(--pink);color:#1a1226}.nav nav a{font:400 12px var(--sans);letter-spacing:.26em;text-decoration:none;color:var(--ink2)}.nav nav a:hover{color:var(--pink)}
+
+/* ---- ヘッダー ---- */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .bgs{position:absolute;inset:0;z-index:-1}
+.hero .bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 2.4s,transform 9s linear}
+.hero .bgs img.on{opacity:1;transform:scale(1)}
+.hero .bgs:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0A0A1255 0%,#0A0A1222 35%,#0A0A12c4 70%,var(--bg) 100%),linear-gradient(90deg,#0A0A12cc,#0A0A1233 55%,#0A0A1200 80%)}
+.hero .in{width:100%;padding-block:120px 64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.hero h1{font:400 clamp(40px,5.5vw,90px)/1 var(--display);white-space:nowrap;margin:14px 0 8px;text-shadow:0 2px 30px #0008}
+.hero .sub{font:italic 400 clamp(20px,2.4vw,27px) var(--display);color:var(--pink);margin:0 0 20px}
+.hero .lead em{font-style:normal;font-weight:600;text-shadow:none}
+.pick h3 em{font-style:normal}
+.hero .lead{font-size:clamp(16px,1.7vw,18px);color:var(--ink);margin:0;max-width:30em;text-shadow:0 1px 12px #000c}
+.pick{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffb8dc55;box-shadow:0 30px 80px #0008,0 0 50px #ffb8dc22}
+.pick .ph{position:relative;aspect-ratio:16/9;overflow:hidden}
+.pick video,.pick img{width:100%;height:100%;object-fit:cover;display:block}
+.pick .badge{position:absolute;top:12px;left:12px;font:500 11px var(--sans);letter-spacing:.24em;background:var(--pink);color:#1a1226;padding:4px 10px}
+.pick .tx{padding:18px 20px 20px;display:grid;gap:8px}
+.pick small{font:400 12px var(--sans);letter-spacing:.22em;color:var(--blue)}
+.pick h3{margin:0;font:600 26px/1.3 var(--mincho)}
+.pick p{margin:0;font:500 15.5px/1.7 var(--mincho);color:var(--pink)}
+.pickcol{display:grid;gap:14px}
+.pick .ph{display:block}
+.pick .ph img{transition:filter .4s,transform .6s}.pick .ph:hover img{filter:brightness(1.12);transform:scale(1.03)}
+.ytb{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;filter:drop-shadow(0 4px 14px #000a);transition:transform .3s}
+.ytb svg{width:100%;height:100%;display:block}.pick .ph:hover .ytb{transform:scale(1.1)}
+.dur{position:absolute;right:10px;bottom:10px;font:500 12px var(--sans);background:#000c;color:#fff;padding:2px 6px;border-radius:3px}
+.pick .tx .cta{margin-top:6px}
+.site{display:grid;grid-template-columns:40% 1fr;text-decoration:none;color:var(--ink);background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffb8dc55;transition:border-color .3s,transform .5s}
+.site:hover{border-color:var(--pink);transform:translateY(-3px)}
+.site img{width:100%;height:100%;min-height:120px;object-fit:cover;display:block}
+.site span{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.site b{font:600 19px var(--mincho);letter-spacing:.06em}
+.site i{font-style:normal;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.site em{font-style:normal;font:500 14px var(--sans);color:var(--pink);letter-spacing:.08em;margin-top:auto}
+.pick .cta{padding:15px 10px;font-size:14px;letter-spacing:.08em}
+
+/* ---- 展示の廊下 ---- */
+.gallery{position:relative;padding-block:100px 70px;overflow:hidden;isolation:isolate}
+.gallery .bgv{position:absolute;inset:0;z-index:-2}
+.gallery .bgv video{width:100%;height:100%;object-fit:cover;filter:brightness(1.25) saturate(1.1)}
+.gallery .bgv:after{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 50% 55%,#c9b8ff22,#0000 70%),linear-gradient(180deg,var(--bg),#0A0A1255 18%,#0A0A1244 80%,var(--bg))}
+.ghead{text-align:center}
+.ghead p{color:var(--ink2);margin:10px auto 0;max-width:34em;font-size:15.5px}
+/* 流れる列（余熱のギャラリーと同じ） */
+.rows{margin-top:44px;display:grid;gap:34px}
+.rowh{display:flex;align-items:baseline;gap:14px;font:400 13px var(--sans);letter-spacing:.26em;color:var(--pink)}
+.rowh span{font:500 17px var(--body);letter-spacing:.08em;color:var(--ink)}
+.rowh i{font-style:normal;color:var(--amber);letter-spacing:0}
+.flow{overflow:hidden;padding:26px 0 54px;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
+.belt{display:flex;gap:28px;width:max-content;will-change:transform}
+.flow{touch-action:pan-y;cursor:grab}.flow.drag{cursor:grabbing}
+.frame{flex:0 0 auto;width:clamp(240px,27vw,380px);aspect-ratio:16/9;position:relative;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame .pic{position:absolute;inset:0;border:5px solid #2b2540;outline:1px solid #ffd9b388;box-shadow:0 0 0 2px #120f20,0 18px 36px #000a,0 -26px 50px -20px #ffd9b355;overflow:hidden;background:#000}
+.frame .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.05);transition:filter .4s,transform .6s}
+.frame .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#0A0A12aa;border:1px solid #ffb8dcaa;display:grid;place-items:center;font-size:18px;color:#fff;box-shadow:0 0 24px #ffb8dc66;opacity:.85;transition:opacity .3s,transform .3s}
+.frame:hover,.frame:focus-visible{transform:translateY(-6px) scale(1.04);z-index:2}
+.frame:hover .pic img,.frame:focus-visible .pic img{filter:brightness(1.25) saturate(1.15);transform:scale(1.05)}
+.frame:hover .play{opacity:1;transform:scale(1.1)}
+.frame .lbl{position:absolute;left:0;right:0;top:calc(100% + 10px);font:500 16px/1.3 var(--display);font-style:italic;text-align:center;color:var(--ink);text-shadow:0 1px 8px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame .lbl.jp{font:600 14px/1.4 var(--mincho);font-style:normal}
+.frame .lbl small{display:block;font:400 10.5px var(--sans);letter-spacing:.2em;color:var(--pink);font-style:normal}
+.hint{text-align:center;font:400 12px var(--sans);letter-spacing:.24em;color:var(--mute);margin-top:6px}
+
+/* ---- タップで大きくなって再生 ---- */
+.pov{position:fixed;inset:0;z-index:70;overflow:auto;overscroll-behavior:contain;background:#07060ee6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .45s;padding:calc(64px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pov[hidden]{display:none}.pov.on{opacity:1}
+.pov .x{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #ffb8dc88;background:#0A0A12cc;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 0 20px #ffb8dc44}
+.stage{position:relative;width:min(1100px,100%,calc((100svh - 150px)*16/9));aspect-ratio:16/9;margin:0 auto;background:#000;border:1px solid #ffd9b366;box-shadow:0 0 0 6px #1a1628,0 0 80px #ffb8dc33,0 30px 80px #000;transform-origin:0 0;overflow:hidden}
+.stage video,.stage img,.stage iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.stage .bigplay{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-decoration:none;color:#fff;background:radial-gradient(40% 50% at 50% 50%,#0A0A1299,#0000)}
+.stage .bigplay b{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#0A0A12aa;border:1px solid var(--pink);box-shadow:0 0 40px #ffb8dc88;animation:pulse 2.4s ease-in-out infinite}
+.stage .bigplay span{font:500 15px var(--sans);letter-spacing:.14em;text-shadow:0 1px 10px #000;background:#0A0A12aa;padding:6px 14px}
+@keyframes pulse{50%{box-shadow:0 0 70px #ffb8dccc}}
+.pinfo{width:min(1100px,100%);margin:22px auto 0;display:grid;grid-template-columns:1.2fr 1fr;gap:18px 40px;opacity:0;transform:translateY(14px);transition:opacity .5s .35s,transform .5s .35s}
+.pov.on .pinfo{opacity:1;transform:none}
+.pinfo small{font:400 12px var(--sans);letter-spacing:.22em;color:var(--blue)}
+.pinfo h3{margin:6px 0 8px;font:500 clamp(26px,3.4vw,38px)/1.15 var(--display)}
+.pinfo h3.jp{font:600 clamp(22px,2.8vw,30px)/1.3 var(--mincho)}
+.pinfo p{margin:0;color:var(--ink2)}
+.pinfo ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;align-content:start}
+.pinfo li{font-size:15px;background:#0A0A12aa;border-left:2px solid var(--pink);padding:8px 14px}
+.pinfo .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.pinfo .note{grid-column:1/-1;font:400 12px var(--sans);letter-spacing:.08em;color:var(--mute)}
+
+/* ---- 下の背景：ヘッダーと同じ夢の景色を、暗く・少しぼかして、画面に貼りつけたように ---- */
+.lower{position:relative;isolation:isolate;overflow:clip}
+.lbg{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:-1;overflow:hidden;pointer-events:none}
+.lbg img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px) brightness(.8) saturate(1.2);transform:scale(1.06)}
+.lbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0A12a6,#0A0A1238 50%,#0A0A12a6),linear-gradient(180deg,#0A0A1266,#0A0A1210 30%,#0A0A1222 75%,#0A0A1299)}
+.lower:before{content:"";position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(var(--bg),#0A0A1200);z-index:0;pointer-events:none}
+.lower:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(#0A0A1200,#0e0c1a);z-index:0;pointer-events:none}
+.lower>section{position:relative;z-index:1}
+
+.exit .in{background:#0A0A1299;border:1px solid var(--line);padding:44px 24px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lower .ocard,.lower .soon div,.lower .aethr{background:#14112add;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* 実績の一覧：1件ずつ板にのせて、内側に余白 */
+.lower .rec ol{gap:12px 16px}
+.lower .rec li{padding:18px 22px 18px 24px;border:1px solid var(--line);border-left:2px solid var(--pink);background:#14112ad9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lower .rec li b{margin-left:-.45em}
+.lower .rec li span{margin-top:6px}
+
+/* ---- 音楽とほかの活動 ---- */
+.other{padding-block:70px 30px}
+.aethr{margin-top:30px;display:grid;grid-template-columns:1.1fr 1fr;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid #c9b8ff55;box-shadow:0 0 50px #c9b8ff1f;transition:border-color .3s,transform .5s}
+.aethr:hover{border-color:var(--lav);transform:translateY(-4px)}
+.aethr .ph{aspect-ratio:16/9;overflow:hidden}.aethr .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}.aethr:hover .ph img{transform:scale(1.04)}
+.aethr .tx{padding:26px 28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.aethr small{font:400 12px var(--sans);letter-spacing:.22em;color:var(--amber)}
+.aethr b{font:500 clamp(30px,3.6vw,42px)/1.1 var(--display);font-style:italic}
+.aethr i{font-style:normal;color:var(--ink2);font-size:15.5px}
+.aethr .tags{display:flex;gap:8px;flex-wrap:wrap}.aethr .tags em{font:400 12px var(--sans);font-style:normal;letter-spacing:.1em;border:1px solid var(--line);padding:5px 12px;color:var(--ink2)}
+.aethr .tags em:first-child{border-color:#ffb8dc88;color:var(--pink);box-shadow:0 0 14px #ffb8dc33}
+.aethr .go{font:500 14px var(--sans);letter-spacing:.1em;color:var(--lav);margin-top:4px}
+.ogrid{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ocard{background:var(--bg2);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+.ogrid>*,.aethr>*{min-width:0}
+.ocard .pod{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0A0A12;display:block}
+.ocard .books{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#0A0A12;padding:14px}
+.ocard .books img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;box-shadow:0 10px 30px #000a;transition:transform .4s}.ocard .books a:hover img{transform:translateY(-4px)}
+.ocard small{font:400 12px var(--sans);letter-spacing:.22em;color:var(--blue);margin-top:6px}
+.ocard h3{margin:0;font:600 24px/1.35 var(--mincho)}
+.ocard .tg{align-self:flex-start;font:400 12.5px var(--sans);letter-spacing:.08em;border:1px solid #ffb8dc66;color:var(--pink);padding:4px 12px}
+.ocard p{margin:0;color:var(--ink2);font-size:15.5px}
+.ocard .cap{font:400 12.5px var(--sans);letter-spacing:.14em;color:var(--mute);margin-top:auto}
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.plats a{text-align:center;text-decoration:none;font:500 13.5px var(--sans);letter-spacing:.06em;color:var(--ink);border:1px solid var(--line);background:#0A0A12aa;padding:12px 4px;transition:border-color .3s,color .3s}
+.plats a:hover{border-color:var(--pink);color:var(--pink)}
+.ocard .cta{align-self:flex-start}
+
+/* ---- 記録・出口 ---- */
+.rec{padding-block:90px 50px}
+.rec ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.rec li{padding:17px 0;border-bottom:1px solid var(--line);min-width:0}
+.rec li b{display:block;font:500 21px/1.4 var(--display);font-style:italic}
+.rec li b.jp{font:600 18px/1.5 var(--mincho);font-style:normal}
+.rec li span{display:block;font-size:15.5px;color:var(--ink2);margin-top:3px}
+.soon{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.soon div{position:relative;border:1px solid var(--line);padding:24px 24px 28px;background:var(--bg2);overflow:hidden}
+.soon div:after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;background:var(--amber);box-shadow:0 0 22px 6px #ffd9b355;animation:under 3.6s ease-in-out infinite}
+@keyframes under{50%{opacity:.35}}
+.soon small{font:400 12px var(--sans);letter-spacing:.24em;color:var(--amber)}
+.soon h4{font:italic 500 24px/1.3 var(--display);margin:6px 0 4px}
+.soon p{margin:0;font-size:15px;color:var(--ink2)}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.roles span{font:400 14px var(--sans);letter-spacing:.1em;border:1px solid var(--line);padding:8px 16px;color:var(--ink2)}
+.exit{padding-block:110px 80px;text-align:center}
+.exit h2{font:400 clamp(34px,5vw,52px)/1.15 var(--display);margin:8px 0 12px}
+
+.exit p{color:var(--ink2);max-width:34em;margin:0 auto 28px}
+.follow{margin:46px auto 14px!important;font-size:15px}
+.sns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.sns a{text-decoration:none;font:500 13.5px var(--sans);letter-spacing:.08em;color:var(--ink);border:1px solid var(--line);background:#0A0A12aa;padding:10px 16px;transition:border-color .3s,color .3s}
+.sns a:hover{border-color:var(--pink);color:var(--pink)}
+footer{position:relative;z-index:5;border-top:1px solid var(--line);background:#0e0c1a}
+footer .in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-block:26px;font:400 13px var(--sans);letter-spacing:.18em;color:var(--ink2)}
+footer a{color:var(--pink);text-decoration:none;border:1px solid #ffb8dc66;padding:7px 14px}
+
+@media (max-width:820px){
+  .nav nav{display:none}
+  .hero .in{grid-template-columns:1fr;gap:26px;padding-block:100px 40px}
+  .rows{gap:22px;margin-top:34px}
+  .frame{width:min(68vw,300px)}
+  .frame .lbl{font-size:14px}.frame .lbl.jp{font-size:12.5px}
+  .belt{gap:18px}
+  .pov{padding-top:calc(72px + env(safe-area-inset-top,0px))}
+  .stage{width:100%}
+  .pinfo{grid-template-columns:1fr}
+  .rec ol,.soon,.ogrid,.aethr{grid-template-columns:1fr}
+  .plats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro{display:none}}
+</style>
+</head>
+<body>
+
+<canvas id="glow" aria-hidden="true"></canvas>
+
+<div id="intro" aria-hidden="true">
+  <div class="room"></div>
+  <div class="doors"><i></i><i></i></div><div class="seam"></div>
+  <div class="logo"><img src="../home/logo.png" alt=""></div>
+  <button class="skip" id="skip" type="button">SKIP</button>
+</div>
+
+<header class="nav"><a class="lg" href="#top"><img src="../home/logo.png" alt="">Yumeai Fantasy</a>
+  <nav><a href="#gallery">GALLERY</a><a href="#records">RECORDS</a><a href="#other">MORE</a><a href="#contact">CONTACT</a></nav><div class="lang" role="group" aria-label="Language / 言語"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ja" aria-pressed="false">JP</button></div></header>
+
+<section class="hero" id="top">
+  <div class="bgs" id="bgs"><img src="../home/header.jpg" alt="" class="on"><img src="../home/stone-memory.jpg" alt=""><img src="../home/undelivered.jpg" alt=""></div>
+  <div class="in">
+    <div>
+      <div class="k">Short Film Director ／ Visual Creator</div>
+      <h1>Matsuri Yumeai</h1>
+      <p class="sub" data-en="Short Films &amp;amp; Music Videos by Yumeai Fantasy">夢逢真月里の短編映像・ミュージックビデオ</p>
+      <p class="lead" data-en="Strangely familiar, though you have never known it. I use color and light to call up feelings that words cannot reach, from the palest tones to piercing, vivid color. I choose every shot one by one and edit them together myself.<br>My latest film, the short anime <em>余熱 STILL WARM</em>, is out now.">知らないはずなのに、懐かしい。言葉にできない気持ちを、色と光で呼び起こします。淡い色も、突き刺すような極彩色も。1カットずつ選び、自分の手でつないでいます。<br>最新作、短編アニメ<em>『余熱 STILL WARM』</em>を公開しました。</p>
+    </div>
+    <div class="pickcol">
+    <article class="pick">
+      <a class="ph" href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener" aria-label="余熱 STILL WARM をYouTubeで再生"><img src="../home/yonetsu-yt.jpg" alt=""><span class="badge">PICK UP ・ NEW</span><span class="ytb" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3s-21.3 0-26.6 1.4c-2.9.8-5.1 3.1-5.9 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6 1.4-5.3 1.4-16.3 1.4-16.3s0-11-1.4-16.3z" fill="#f00"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span></a>
+      <div class="tx"><small>SHORT ANIME ・ 2026</small><h3>余熱 <em>STILL WARM</em></h3><p data-en="If it breaks, just replace it. Is that really all?">壊れたら、買い換えればいい。本当に、それだけだろうか。</p>
+        <a class="cta" href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener" data-en="▶ Watch on YouTube (13 min)">▶ YouTubeで再生（約13分）</a></div>
+    </article>
+    <a class="site" href="../yonetsu/"><img src="../home/yonetsu-ogp.jpg" alt=""><span><b data-en="余熱 Official Site">余熱 公式サイト</b><i data-en="Story, world, characters and making-of.">あらすじ・世界観・登場人物・制作背景。</i><em data-en="Visit the site →">公式サイトへ →</em></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="bgv"><video src="../home/corridor_d.mp4" poster="../home/corridor_d.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+  <div class="in ghead"><div class="k">Gallery</div><h2 class="sec" data-en="The Memory &lt;i&gt;Gallery&lt;/i&gt;">記憶の <i>展示室</i></h2>
+    <p data-en="Works drift slowly down the corridor. Tap one and it opens up full-screen and starts playing.">作品が、廊下をゆっくり流れていきます。気になる作品をタップすると、画面いっぱいに広がって再生が始まります。</p></div>
+  <div class="rows">
+    <div><div class="in rowh" data-en="SHORT FILMS &lt;i&gt;→&lt;/i&gt;">SHORT FILMS <span>短編映像</span><i>→</i></div><div class="flow" id="fl"><div class="belt" id="bl"></div></div></div>
+    <div><div class="in rowh" data-en="MUSIC VIDEOS &lt;i&gt;←&lt;/i&gt;">MUSIC VIDEOS <span>MV</span><i>←</i></div><div class="flow rev" id="fm"><div class="belt" id="bm"></div></div></div>
+  </div>
+  <p class="hint" data-en="Swipe to move the rows ・ Touch the screen to leave a neon afterglow">指でなぞると流れを送れます ・ 画面に触れるとネオンの残光が残ります</p>
+</section>
+
+<div class="lower"><div class="lbg" aria-hidden="true"><img src="../home/header.jpg" alt=""></div>
+<section class="rec" id="records"><div class="in">
+  <div class="k">Records</div><h2 class="sec" data-en="Works &amp;amp; &lt;i&gt;Awards&lt;/i&gt;">作品と <i>実績</i></h2>
+  <ol id="recList"></ol>
+  <div class="soon"><div><small data-en="COMING SOON ・ MERITEI 2026">COMING SOON ・ メリテイ2026</small><h4>Meri Nara Merry-Go-Round Love</h4><p data-en="Release planned">公開予定</p></div><div><small data-en="COMING SOON ・ MERITEI 2026">COMING SOON ・ メリテイ2026</small><h4>Sugar Snow Eve</h4><p data-en="Release planned">公開予定</p></div></div>
+  <div class="roles"><span>Dreamina CPP</span><span>CapCut CPP</span><span data-en="Template Creator">テンプレートクリエイター</span></div>
+</div></section>
+
+<section class="other" id="other"><div class="in">
+  <div class="k">Music &amp; Other Works</div><h2 class="sec" data-en="Music &amp;amp; &lt;i&gt;Other Works&lt;/i&gt;">音楽と、<i>ほかの活動</i></h2>
+  <a class="aethr" href="../music/">
+    <span class="ph"><img src="../home/music_thumbnail.jpg" alt="" loading="lazy"></span>
+    <span class="tx"><small data-en="★ New Activity ・ 2026">★ 新活動 ・ 2026</small><b>AethrMusik</b><i data-en="AI-generated music exploring dreamcore, liminal, and Y2K aesthetics. Now streaming on AethrMusik.">ドリームコア・リミナル・Y2Kの美学を探求するAI生成音楽。AethrMusikにて配信中。</i>
+      <span class="tags"><em>Dreamcore</em><em>Liminal</em><em>Y2K</em></span><span class="go" data-en="Explore music →">音楽を見る →</span></span>
+  </a>
+  <div class="ogrid">
+    <article class="ocard">
+      <img class="pod" src="../home/eigaba.png" alt="月真猫 真月里の映画場" loading="lazy">
+      <small data-en="Podcast">ポッドキャスト</small><h3 data-en="Tsukimako &amp;amp; Matsuri's Movie Room">月真猫 真月里の映画場</h3><span class="tg" data-en="Irregular Updates">不定期更新</span>
+      <p data-en="A casual Japanese-language film podcast hosted by two creators, sharing impressions, discoveries, and conversations about movies. Currently updated on an irregular schedule.">月真猫と夢逢真月里が、観た映画や気になった作品について、感想や雑談を交えながらゆるく語る映画ポッドキャストです。通勤や作業のお供に、気軽にお楽しみください。現在は不定期で更新しています。</p>
+      <p class="cap" data-en="Choose a listening platform">配信先を選ぶ</p>
+      <div class="plats">
+        <a href="https://podcasts.apple.com/jp/podcast/%E6%9C%88%E7%9C%9F%E7%8C%AB%E7%9C%9F%E6%9C%88%E9%87%8C%E3%81%AE%E6%98%A0%E7%94%BB%E5%A0%B4/id1775065637" target="_blank" rel="noopener">Apple</a>
+        <a href="https://open.spotify.com/show/1153LH93uOBgnnKT3KxiLH" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.amazon.co.jp/podcasts/ee9d259b-e9cc-49ad-9a30-7e33d616cc9d/%E6%9C%88%E7%9C%9F%E7%8C%AB%E7%9C%9F%E6%9C%88%E9%87%8C%E3%81%AE%E6%98%A0%E7%94%BB%E5%A0%B4" target="_blank" rel="noopener">Amazon</a>
+        <a href="https://youtube.com/playlist?list=PLCU9PnzGkb5mwqMqsE9XY56lctZrEpLBU" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </article>
+    <article class="ocard">
+      <div class="books"><a href="https://amzn.to/4fp7cRq" target="_blank" rel="noopener"><img src="../home/omotebyousshi.jpg" alt="黒の聖餐 表表紙" loading="lazy"></a><a href="https://amzn.to/4fp7cRq" target="_blank" rel="noopener"><img src="../home/urabyoushi.jpg" alt="黒の聖餐 裏表紙" loading="lazy"></a></div>
+      <small data-en="Vampire Anthology">吸血鬼アンソロジー</small><h3 data-en="The Black Communion">黒の聖餐</h3><span class="tg" data-en="Book Design &amp;amp; Commentary">表紙デザイン・装丁・解説</span>
+      <p data-en="A vampire anthology novel published by Bungei Sosho CAL. Responsible for cover design, book design, and editorial notes on two works.">文芸叢書CAL主催の吸血鬼アンソロジー小説。表紙デザイン、装丁、総解説二作品を担当。</p>
+      <p class="cap" data-en="Released October 10, 2024">2024年10月10日発売</p>
+      <a class="cta" href="https://amzn.to/4fp7cRq" target="_blank" rel="noopener" data-en="View on Amazon →">Amazonで見る →</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="exit" id="contact"><div class="in">
+  <div class="k">Contact</div><h2>Get in <i>Touch</i></h2>
+  <p data-en="For short films, music videos, visual direction, promotional videos, and creative collaborations, please use the contact form. You may write your inquiry in English.">短編映像、ミュージックビデオ、ビジュアル制作、プロモーション映像、コラボのご相談は、お問い合わせフォームからどうぞ。</p>
+  <a class="cta" href="https://form.run/@neontraum--2sxkJMaR3o5E8Yt3b4vC" target="_blank" rel="noopener" data-en="Open contact form →">お問い合わせフォームを開く →</a>
+  <p class="follow" data-en="Follow on X for creative process and updates, and YouTube for films.">制作の様子や最新情報はXで、作品はYouTubeで。</p>
+  <div class="sns"><a href="https://x.com/NeonTraum" target="_blank" rel="noopener">X / Twitter</a><a href="https://www.youtube.com/@yumeaifantasy" target="_blank" rel="noopener">YouTube</a><a href="https://note.com/neontraum_71" target="_blank" rel="noopener">note</a><a href="https://www.tiktok.com/@reverieneon.71" target="_blank" rel="noopener">TikTok</a><a href="https://mobile.capcutshare.com/imlv/personal-homepage?publicid=MS4wLjABAAAA0hLwSnTXadyFfV3VG0fA3Fj_2uIoESEB3ZNvm1g7slHusE9VQJgMSOUS0V6OJ04H&amp;language=JA&amp;region=JP&amp;enable_looki=false" target="_blank" rel="noopener">CapCut</a><a href="https://www.instagram.com/yumeaifantasy/" target="_blank" rel="noopener">Instagram</a></div>
+</div></section>
+</div>
+<footer><div class="in"><span>© Yumeai Fantasy ／ Matsuri Yumeai</span><a href="https://buymeacoffee.com/yumeaifantasy" target="_blank" rel="noopener">☕ Support</a></div></footer>
+
+<div class="pov" id="pov" hidden role="dialog" aria-modal="true" aria-label="作品を再生"><button class="x" id="px" type="button" aria-label="閉じる">✕</button><div class="stage" id="stage"></div><div class="pinfo" id="pinfo"></div></div>
+
+<script>
+var FILMS=[
+ {t:'余熱 STILL WARM',jp:1,eb:'SHORT ANIME ・ 2026',img:'../home/yonetsu-yt.jpg',d:'ロボットと共存するのが当たり前の街。光の届かぬ路地の片隅で一人で暮らす少女が、雪の中にほのかなぬくもりを見つける。',aw:['ロボットカーニバル AI フィルムコンテスト 応募作品','公式サイト 公開中'],yt:'vCZr0j0qWuc',cta:[['▶ YouTubeで再生（約13分）','https://youtu.be/vCZr0j0qWuc'],['余熱 公式サイト →','../yonetsu/']]},
+ {t:'Stone Memory',eb:'PSYCHOLOGICAL SHORT ・ 2026',img:'../home/stone-memory.jpg',d:'記憶、不在、そして持ち主が去ったあとに残されるものを描いた、静かな心理映画。',aw:['AICU 国際クリエイターアワード2026 ファイナリスト','Fairground AI TV ローンチパートナー選出'],cta:[['▶ Fairgroundで見る','https://fairground.tv/watch/6394335259112']]},
+ {t:'Undelivered',eb:'EXPERIMENTAL SHORT ・ 2026',img:'../home/undelivered.jpg',d:'あなたはこれを、どこかに忘れた。置き去りにされた物、断片化した記憶、消えようとしない不在をめぐるリミナルな旅。',aw:['Fairground ポータルにて公開中'],cta:[['▶ Fairgroundで見る','https://fairground.tv/watch/6403045771112']]},
+ {t:'Liminal Hunt : Shadows Awaken',eb:'LIMINAL HORROR ・ 2025',img:'../home/liminal.jpg',d:'断片化した記憶と、溶けていく現実を描いたリミナルホラー短編。',aw:['Chroma Awards 2025 公開作品'],yt:'1SPELzf_a4E',cta:[['▶ YouTubeで再生','https://youtu.be/1SPELzf_a4E']]}
+];
+var MVS=[
+ {t:'MAD Kawaii / Lion City Night',eb:'MV ・ ハロテイ2026 第二夜',img:'../home/mad.jpg',aw:['ハロテイ2026 第二夜 公開作品'],yt:'zL6y-VFAT0o',cta:[['▶ YouTubeで再生','https://youtu.be/zL6y-VFAT0o']]},
+ {t:'We Both Loved This House',eb:'MV ・ サマテイ2026 Day2',img:'../home/both.jpg',aw:['サマテイ2026 Day2 公開作品'],yt:'UBdyQFq7K4A',cta:[['▶ YouTubeで再生','https://youtu.be/UBdyQFq7K4A']]},
+ {t:'Side Gig Glow',eb:'MV ・ サマテイ2026 Day2',img:'../home/side.jpg',aw:['サマテイ2026 Day2 公開作品'],yt:'WuuXRKsw2pQ',cta:[['▶ YouTubeで再生','https://youtu.be/WuuXRKsw2pQ']]},
+ {t:'Yeah Me Raw Riot — Director\'s Cut',eb:'MV ・ サマテイ2026 前夜祭',img:'../home/yeah.jpg',aw:['サマテイ2026 前夜祭 公開作品'],yt:'a82a1J7S1AE',cta:[['▶ YouTubeで再生','https://youtu.be/a82a1J7S1AE']]}
+];
+var EN={
+ f:[{eb:'SHORT ANIME ・ 2026',d:'In a city where robots are part of everyday life, a girl living alone in a sunless alley finds a faint warmth in the snow.',aw:['Robot Carnival AI Film Contest Entry','Official site now live'],cta:['▶ Watch on YouTube (13 min)','余熱 Official Site →']},
+  {eb:'PSYCHOLOGICAL SHORT ・ 2026',d:'A quiet psychological film about memory, absence, and what remains after its owner is gone.',aw:['AICU International Creator Award 2026 — Finalist','Selected as a Fairground AI TV launch partner'],cta:['▶ Watch on Fairground']},
+  {eb:'EXPERIMENTAL SHORT ・ 2026',d:'You forgot this, somewhere. A liminal journey through abandoned objects, fragmented memory, and an absence that refuses to disappear.',aw:['Available on the Fairground Portal'],cta:['▶ Watch on Fairground']},
+  {eb:'LIMINAL HORROR ・ 2025',d:'A liminal horror film exploring fractured memory and dissolving realities.',aw:['Released at Chroma Awards 2025'],cta:['▶ Watch on YouTube']}],
+ m:[{eb:'MV ・ HALLOTEI 2026 Night 2',aw:['Released at HALLOTEI 2026 Night 2'],cta:['▶ Watch on YouTube']},
+  {eb:'MV ・ SUMMATEI 2026 Day 2',aw:['Released at SUMMATEI 2026 Day 2'],cta:['▶ Watch on YouTube']},
+  {eb:'MV ・ SUMMATEI 2026 Day 2',aw:['Released at SUMMATEI 2026 Day 2'],cta:['▶ Watch on YouTube']},
+  {eb:'MV ・ SUMMATEI 2026 Pre-event',aw:['Released at SUMMATEI 2026 Pre-event'],cta:['▶ Watch on YouTube']}],
+ rt:{0:'The Treasure I Found Along My Usual Path'},
+ r:['The 2nd Hanzaki-san Sighting Contest — Grand Prix','Selected as a Fairground AI TV launch partner','AICU International Creator Award 2026 — Finalist','Nominated, COLOTEK AI Anime Contest (Project M team production)','Available on the Fairground Portal','Released at Chroma Awards 2025','Released at SUMMATEI 2026 Pre-event','Released at SUMMATEI 2026 Day 2','Released at SUMMATEI 2026 Day 2','Released at HALLOTEI 2026 Night 2']
+};
+var LANG='en';
+// 今の言語で作品データを返す
+function L(w,k,i){if(LANG!=='en')return w;var e=EN[k][i];return {t:w.t,jp:w.jp,img:w.img,v:w.v,yt:w.yt,eb:e.eb,d:e.d,aw:e.aw,cta:w.cta.map(function(c,j){return [e.cta[j]||c[0],c[1]]})}}
+var REC=[['いつもの道で見つけた、たからもの',1,'第2回 ハンザキさん目撃情報 グランプリ'],['Stone Memory',0,'Fairground AI TV ローンチパートナー選出'],
+ ['Stone Memory',0,'AICU 国際クリエイターアワード2026 ファイナリスト'],['1世紀旅行記',1,'COLOTEK AIアニメコンテスト ノミネート（Project Mチーム制作作品）'],
+ ['Undelivered',0,'Fairground ポータルにて公開中'],['Liminal Hunt : Shadows Awaken',0,'Chroma Awards 2025 公開作品'],
+ ['Yeah Me Raw Riot',0,'サマテイ2026 前夜祭公開作品'],['Side Gig Glow',0,'サマテイ2026 Day2公開作品'],
+ ['We Both Loved This House',0,'サマテイ2026 Day2公開作品'],['MAD Kawaii / Lion City Night',0,'ハロテイ2026 第二夜公開作品']];
+var $=function(id){return document.getElementById(id)};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- 入場 ----
+(function(){var it=$('intro');if(reduce){it.classList.add('gone');return}
+ document.body.classList.add('lock');var ts=[];
+ function end(){ts.forEach(clearTimeout);it.className='s3';document.body.classList.remove('lock');setTimeout(function(){it.classList.add('gone')},1900)}
+ ts.push(setTimeout(function(){it.className='s1'},300));
+ ts.push(setTimeout(function(){it.className='s2'},2100));
+ ts.push(setTimeout(end,3100));
+ $('skip').onclick=end;
+})();
+
+// ---- ヘッダー背景をゆっくり切り替え ----
+(function(){var im=$('bgs').children,i=0;if(reduce)return;setInterval(function(){im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},7000)})();
+
+// ---- 流れる列（同じ並びを2回つないで、途切れずに流す） ----
+function frames(list,key){var out='',n=0;while(n<8){list.forEach(function(w0,i){var w=L(w0,key,i);out+='<button class="frame" type="button" data-k="'+key+'" data-i="'+i+'"'+(n>=list.length?' tabindex="-1" aria-hidden="true"':'')+'><span class="pic"><img src="'+w.img+'" alt="" loading="lazy"></span><span class="play" aria-hidden="true">▶</span><span class="lbl'+(w.jp?' jp':'')+'"><small>'+w.eb+'</small>'+w.t+'</span></button>';n++})}return out}
+function fill(belt,list,key,sec){var one=frames(list,key);belt.innerHTML=one+one.replace(/<button class="frame" type="button"/g,'<button class="frame" type="button" tabindex="-1" aria-hidden="true"');belt.style.setProperty('--dur',sec+'s')}
+fill($('bl'),FILMS,'f',70);fill($('bm'),MVS,'m',64);
+function flow(id,belt,speed){var r=$(id),b=$(belt),x=0,half=0,down=null,hover=false,hold=0,vx=0,last=performance.now();
+ function meas(){half=b.scrollWidth/2}meas();addEventListener('resize',meas);
+ r.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))hover=true});r.addEventListener('focusout',function(){hover=false});r.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});r.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hover=false});
+ r.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY,x0:x,t:performance.now(),moved:false,id:e.pointerId}});
+ r.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-down.x;if(!down.moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-down.y)){down.moved=true;r.classList.add('drag');try{r.setPointerCapture(down.id)}catch(_){}}
+  if(down.moved){x=down.x0+dx}});
+ function up(e){if(!down)return;var d=down;down=null;r.classList.remove('drag');hold=performance.now()+1500;
+  if(!d.moved){var el=document.elementFromPoint(e.clientX,e.clientY),fr=el&&el.closest('.frame');if(fr&&r.contains(fr))play(pickW(fr),fr)}}
+ r.addEventListener('pointerup',up);r.addEventListener('pointercancel',function(){down=null;r.classList.remove('drag')});
+ r.addEventListener('click',function(e){e.preventDefault()});
+ r.addEventListener('keydown',function(e){var fr=e.target.closest('.frame');if(fr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(pickW(fr),fr)}});
+ (function f(n){var dt=Math.min(64,n-last);last=n;
+  if(!down&&!hover&&n>hold&&$('pov').hidden)x-=speed*dt/1000;
+  if(half){while(x<=-half)x+=half;while(x>0)x-=half}
+  b.style.transform='translate3d('+x+'px,0,0)';requestAnimationFrame(f)})(last);
+}
+flow('fl','bl',38);flow('fm','bm',-34);
+
+function pickW(el){var k=el.dataset.k,i=+el.dataset.i;return L(k==='f'?FILMS[i]:MVS[i],k,i)}
+// ---- タップした作品が、その場から大きくなって再生 ----
+var lastFocus=null;
+function play(w,from){lastFocus=document.activeElement;var st=$('stage'),pv=$('pov');
+ var media;
+ if(w.v)media='<video src="'+w.v+'" poster="'+w.img+'" controls autoplay playsinline></video>';
+ else if(w.yt&&w.yt!=='vCZr0j0qWuc')media='<iframe src="https://www.youtube-nocookie.com/embed/'+w.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+w.t.replace(/"/g,'&quot;')+'"></iframe>';
+ else media='<img src="'+w.img+'" alt=""><a class="bigplay" href="'+w.cta[0][1]+'" target="_blank" rel="noopener"><b>▶</b><span>'+(LANG==='en'?(w.yt?'Watch on YouTube':'Watch on Fairground'):(w.yt?'YouTubeで再生':'Fairgroundで見る'))+'</span></a>';
+ st.innerHTML=media;
+ $('pinfo').innerHTML='<div><small>'+w.eb+'</small><h3'+(w.jp?' class="jp"':'')+'>'+w.t+'</h3>'+(w.d?'<p>'+w.d+'</p>':'')+'</div><div><ul>'+w.aw.map(function(a){return '<li>✦ '+a+'</li>'}).join('')+'</ul><div class="ctas">'+w.cta.map(function(c,k){return '<a class="cta'+(k?' ghost':'')+'" href="'+c[1]+'" target="_blank" rel="noopener">'+c[0]+'</a>'}).join('')+'</div></div>';
+ pv.hidden=false;pv.scrollTop=0;document.body.classList.add('lock');
+ // カードの位置から、大きな画面の位置へ
+ if(from&&!reduce){var a=from.getBoundingClientRect(),b=st.getBoundingClientRect();
+  st.style.transition='none';st.style.transform='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')';
+  st.offsetWidth;st.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';st.style.transform='none'}
+ requestAnimationFrame(function(){pv.classList.add('on')});
+ var v=st.querySelector('video');if(v){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play()})}
+ $('px').focus()}
+function close(){var pv=$('pov'),v=pv.querySelector('video');if(v)v.pause();pv.classList.remove('on');document.body.classList.remove('lock');
+ setTimeout(function(){pv.hidden=true;$('stage').innerHTML=''},reduce?0:400);if(lastFocus)lastFocus.focus()}
+$('px').onclick=close;
+$('pov').addEventListener('click',function(e){if(e.target===this)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('pov').hidden)close()});
+function renderRec(){$('recList').innerHTML=REC.map(function(r,i){var et=LANG==='en'&&EN.rt[i];return '<li><b'+(r[1]&&!et?' class="jp"':'')+'>『'+(et||r[0])+'』</b><span>'+(LANG==='en'?EN.r[i]:r[2])+'</span></li>'}).join('')}
+// ---- 英語／日本語の切り替え（元のHPと同じく、選んだ言語を覚えておく） ----
+var I18N=[].slice.call(document.querySelectorAll('[data-en]'));I18N.forEach(function(el){el.dataset.ja=el.innerHTML});
+function setLang(l){LANG=l==='ja'?'ja':'en';document.documentElement.lang=LANG;
+ I18N.forEach(function(el){el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.ja});
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===LANG))});
+ fill($('bl'),FILMS,'f',70);fill($('bm'),MVS,'m',64);renderRec();dispatchEvent(new Event('resize'));
+ try{localStorage.setItem('yf_lang',LANG)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+var saved='en';try{saved=localStorage.getItem('yf_lang')||'en'}catch(e){}
+setLang(saved);
+
+// ---- ネオンの残光：余熱のサイトの「熱」と同じく、やわらかい光のにじみが残ってゆっくり消える ----
+(function(){var c=$('glow'),x=c.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W,H,last=null,n=0,ps=[];
+ function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+ var cols=['255,184,220','168,213,255','201,184,255','196,240,224'];
+ function dot(px,py){ps.push({x:px,y:py,r:26+Math.random()*22,l:1,c:cols[(n++>>4)%4]})}
+ function add(px,py){var now=performance.now();if(last&&now-last.t<220){var dx=px-last.x,dy=py-last.y,d=Math.hypot(dx,dy),k=Math.max(1,Math.floor(d/10));for(var i=1;i<=k;i++)dot(last.x+dx*i/k,last.y+dy*i/k)}else dot(px,py);last={x:px,y:py,t:now}}
+ addEventListener('pointermove',function(e){add(e.clientX,e.clientY)},{passive:true});
+ addEventListener('touchmove',function(e){var t=e.touches[0];add(t.clientX,t.clientY)},{passive:true});
+ addEventListener('touchstart',function(e){var t=e.touches[0];last={x:t.clientX,y:t.clientY,t:performance.now()};dot(t.clientX,t.clientY)},{passive:true});
+ (function f(){x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  for(var i=ps.length-1;i>=0;i--){var p=ps[i];p.l-=.0075;p.r*=1.006;if(p.l<=0){ps.splice(i,1);continue}
+   var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba('+p.c+','+(.16*p.l)+')');g.addColorStop(.45,'rgba('+p.c+','+(.07*p.l)+')');g.addColorStop(1,'rgba('+p.c+',0)');
+   x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+  if(ps.length>900)ps.splice(0,ps.length-900);requestAnimationFrame(f)})();
+})();
+</script>
+
+</body>
+</html>
