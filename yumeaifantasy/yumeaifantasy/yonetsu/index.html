@@ -212,6 +212,16 @@ nav b,nav a{white-space:nowrap}
 @media(min-width:821px) and (max-width:1059px){nav .m a{margin-left:13px;font-size:12.5px;letter-spacing:.12em}}
 @media(min-width:1060px){nav .m a{font-size:14.5px;letter-spacing:.2em}}
 @media(min-width:1561px){.sec,#gallery{padding-top:160px}}
+/* 日付・YouTubeで開く・予告と本編の明るさ（2026-12-19） */
+:root{--mute:#a9b4c1}
+#intro .d,.clock .d{font-variant-numeric:lining-nums}#intro .d{font-size:clamp(22px,2.2vw,30px);letter-spacing:.26em;color:#dfe5eb}#skip{font-size:15px;color:#b9c0c8;border-color:#666;padding:8px 18px}
+.screen{box-shadow:0 0 0 1px #2b3646,0 24px 60px #0009}
+.screen img{filter:brightness(.82) saturate(.95)}.screen.film img{filter:brightness(.95)}
+.screen .pl i{background:#05080d80;border-color:#fffc}.screen .pl small{color:#fff;text-shadow:0 0 2px #000,0 0 8px #000,0 0 16px #000}.screen.film .pl small{font-size:0}.screen.film .pl{gap:0}
+.watch{position:relative;z-index:1}.watch.sm{margin-top:34px}.watch.sm a{font-size:18px;letter-spacing:.16em;color:#ffd9b0;border:1px solid #ffc58a88;border-radius:30px;padding:11px 28px}
+.info .en{font-size:15px!important;color:#c3ccd6!important}
+@media(min-width:821px){.clock .d{font-size:17px;letter-spacing:.1em;color:#d5dce4}.clock .tp small{font-size:14px;letter-spacing:.16em;color:#d5dce4}.clock .g{width:156px}}
+@media(max-width:820px){.clock .d{font-size:12.5px;letter-spacing:.06em;color:#d5dce4}.clock .tp small{font-size:10.5px;color:#d5dce4}.watch.sm a{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.step p{opacity:1;transform:none}#snow{display:none}}
 </style></head><body>
 <div id="intro"><p class="d">2045 . 12 . 24</p><p>ロボットと共存するのが当たり前の街。</p><p>新製品が出る度に、<br>人々は次々と買い換えては捨てていく。</p><button id="skip">SKIP</button></div>
