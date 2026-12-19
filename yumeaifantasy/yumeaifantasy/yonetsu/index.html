@@ -173,7 +173,22 @@ nav .m{margin-left:auto}nav .mo{margin-left:26px;text-decoration:none;font-size:
  .stats b{font-size:40px}.stats b small{display:block;margin:8px 0 0;font-size:11px}.stats span{font-size:10px;letter-spacing:.1em}.stats div{padding:24px 4px}.flow{grid-template-columns:1fr}.info{grid-template-columns:1fr}.info dt{border-bottom:0;padding-bottom:0}
  .bar{height:6vh}.scroll{bottom:calc(6vh + 14px)}
 }
-@media(max-width:359px){.clock{width:92px}.clock .tp small{display:none}}
+/* スマホの文字を読みやすく（2026-12-19） */
+@media(max-width:820px){
+ #intro p{font-size:17px}#intro .d{font-size:14px}
+ .hero .ti{font-size:15px}.hero .cp{font-size:17px;letter-spacing:.22em}.hero .hint{font-size:13.5px;letter-spacing:.24em;color:#aab4c1}.scroll{font-size:12px}
+ nav .mo{font-size:12px}.clock{width:156px;top:11px}.clock .d{font-size:10.5px;letter-spacing:.12em}.clock .tm{font-size:19px}.clock .tp{font-size:12px}.clock .tp span{font-size:15px}.clock .tp small{font-size:9.5px;letter-spacing:.08em}
+ .hd span{font-size:14.5px;letter-spacing:.3em}.screen .pl small{font-size:14px}.fh{font-size:15px}.watch.sm a{font-size:14px;letter-spacing:.2em;color:#aab2bc}
+ .step p{font-size:21px;letter-spacing:.1em}
+ .lead{font-size:clamp(15px,calc((100vw - 42px)/20.8),17px)!important;letter-spacing:.02em!important}.cmp-m{font-size:15px!important}.duo figcaption{font-size:15px;letter-spacing:.1em}
+ .ch .ro{font-size:13.5px;letter-spacing:.3em}.ch .tx{padding:0;gap:12px}.ch .nm{font-size:36px}.ch q{font-size:clamp(15px,calc((100vw - 92px)/17.4),18px);letter-spacing:0}.ch .ds{font-size:clamp(14px,calc((100vw - 92px)/19.4),16px);line-height:2.1;letter-spacing:0!important}
+ .fr figcaption{font-size:13px}.poem p{font-size:17.5px!important}.poem p.src{font-size:15.5px!important}
+ .mk .col p{font-size:clamp(14.5px,calc((100vw - 42px)/22.3),16px);line-height:2.2;letter-spacing:0!important}.mk .col p.big{font-size:21px}.flow li{font-size:15.5px;letter-spacing:.06em}.flow li i{font-size:14.5px}.note{font-size:13.5px;letter-spacing:.08em}
+ .stats span{font-size:12.5px}.stats b small{font-size:12.5px}
+ .info dt{font-size:14px}.info dd{font-size:16px}footer{font-size:13px;letter-spacing:.18em}footer .r{font-size:13px;opacity:.8}
+ .walk{height:212px}.walk .bb{font-size:14.5px;letter-spacing:.04em}.walk .bb small{font-size:12.5px;letter-spacing:.12em}
+}
+@media(max-width:359px){.clock{width:100px}.clock .tp small{display:none}}
 @media(min-width:821px) and (max-width:1500px){.sec,#gallery{padding-top:190px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.step p{opacity:1;transform:none}#snow{display:none}}
 </style></head><body>
@@ -219,9 +234,9 @@ nav .m{margin-left:auto}nav .mo{margin-left:26px;text-decoration:none;font-size:
 <section id="character" class="sec" data-k="30 15:20 36.5"><div class="hd rv"><h2>CHARACTER</h2><span>登場人物</span></div>
 <div class="ch"><div class="pic"><img src="../../yonetsu/assets/c_fuyuka.jpg" alt="冬華"></div><div class="tx"><h3 class="nm">冬華</h3><div>
 <div class="ro">FUYUKA EMBER</div><q>あっちの光は、私のじゃない。</q>
-<div class="ds">光の届かぬ路地に、一人で暮らす高校生。<br>内向的で、友達はいない。<br>「冬に咲く華」という名を、<br>名前負けだと思い込んでいる。<br>壊れた物を直す腕を持ち、工具を手放さない。</div></div></div></div>
+<div class="ds">光の届かぬ路地に、一人で暮らす高校生。<br>内向的で、友達はいない。<br>「冬に咲く華」という名を、<br>名前負けだと思い込んでいる。<br>壊れた物を直す腕を持ち、<wbr><span style="white-space:nowrap">工具を手放さない。</span></div></div></div></div>
 <div class="ch"><div class="pic"><img src="../../yonetsu/assets/c_domi.jpg" alt="ドミー"></div><div class="tx"><h3 class="nm">ドミー</h3><div>
-<div class="ro">DM-01 / DOMESTIC MATE</div><q>撥水加工されているので大丈夫です。</q>
+<div class="ro">DM-01 / DOMESTIC MATE</div><q>撥水加工されているので<wbr><span style="white-space:nowrap">大丈夫です。</span></q>
 <div class="ds">2044年製、旧型の家庭用ロボット。<br>すでにサポートは終了している。<br>きのこの傘のようなドームと、丸い目。<br>感情は、顔の光の色に宿る。</div></div></div></div>
 <div class="ch"><div class="pic"><img src="../../yonetsu/assets/c_haruki.jpg" alt="ハルキ"></div><div class="tx"><h3 class="nm">ハルキ</h3><div>
 <div class="ro">HARUKI</div><q>自分を持ってる子がいいな。</q>
