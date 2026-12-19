@@ -85,6 +85,8 @@ h2.sec i,.exit h2 i,.hero .lead em,.aethr b,.pick h3 em{background:linear-gradie
 
 /* ---- ナビ ---- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));background:linear-gradient(#0A0A12dd,#0A0A1200)}
+.nav:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(#0A0A12 0%,#0A0A12f5 calc(100% - 26px),#0A0A1200 100%)}
+.nav.sc:before{opacity:1}
 .nav .lg{display:flex;align-items:center;gap:10px;font:italic 500 19px var(--display);text-decoration:none}
 .nav .lg img{width:30px;height:30px;border-radius:50%;box-shadow:0 0 12px #ffb8dc77}
 .nav nav{display:flex;gap:22px;margin-left:auto}
@@ -306,7 +308,7 @@ footer a{color:var(--pink);text-decoration:none;border:1px solid #ffb8dc66;paddi
     <div class="pickcol">
     <article class="pick">
       <a class="ph" href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener" aria-label="余熱 STILL WARM をYouTubeで再生"><img src="../home/yonetsu-yt.jpg" alt=""><span class="badge">PICK UP ・ NEW</span><span class="ytb" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3s-21.3 0-26.6 1.4c-2.9.8-5.1 3.1-5.9 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6 1.4-5.3 1.4-16.3 1.4-16.3s0-11-1.4-16.3z" fill="#f00"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span></a>
-      <div class="tx"><small>SHORT ANIME ・ 2026</small><h3>余熱 <em>STILL WARM</em></h3><p data-en="If it breaks, just replace it. Is that really all?">壊れたら、買い換えればいい。本当に、それだけだろうか。</p>
+      <div class="tx"><small>SHORT ANIME ・ 2026</small><h3>余熱 <em>STILL WARM</em></h3><p data-en="If it breaks, just replace it. Is that really all?">壊れたら、買い換えればいい。本当に、<wbr><span style="white-space:nowrap">それだけだろうか。</span></p>
         <div class="ctas"><a class="cta" href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener" data-en="▶ Watch on YouTube (13 min)">▶ YouTubeで再生（約13分）</a><a class="cta ghost" href="./yonetsu/#trailer" data-en="▶ Watch Trailer (58 sec)">▶ 予告を見る（58秒）</a></div></div>
     </article>
     <a class="site" href="./yonetsu/"><img src="../home/yonetsu-ogp.jpg" alt=""><span><b data-en="余熱 Official Site">余熱 公式サイト</b><i data-en="Story, world, characters and making-of.">あらすじ・世界観・登場人物・制作背景。</i><em data-en="Visit the site →">公式サイトへ →</em></span></a>
@@ -497,6 +499,7 @@ setLang(saved);
    x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
   if(ps.length>900)ps.splice(0,ps.length-900);requestAnimationFrame(f)})();
 })();
+(function(){var n=document.querySelector('.nav'),f=function(){n.classList.toggle('sc',scrollY>24)};addEventListener('scroll',f,{passive:true});f()})();
 </script>
 
 </body>

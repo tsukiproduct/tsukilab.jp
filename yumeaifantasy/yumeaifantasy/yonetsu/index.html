@@ -326,7 +326,7 @@ var seen=false;try{seen=!!sessionStorage.getItem('yonetsu_seen')}catch(e){}if(re
  setTimeout(start,500+ps.length*1500+1400);
  document.getElementById('skip').onclick=start;intro.addEventListener('click',start)}
 // ナビ
-var nav=document.querySelector('nav');addEventListener('scroll',function(){nav.classList.toggle('on',scrollY>innerHeight*.7)},{passive:true});
+var nav=document.querySelector('nav');addEventListener('scroll',function(){nav.classList.toggle('on',scrollY>40)},{passive:true});
 // 出てくる
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.18});
 document.querySelectorAll('.rv,.ch').forEach(function(el){io.observe(el)});
