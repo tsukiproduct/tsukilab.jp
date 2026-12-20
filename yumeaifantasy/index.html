@@ -278,6 +278,17 @@ footer a{color:var(--pink);text-decoration:none;border:1px solid #ffb8dc66;paddi
 }
 @media (max-width:359px){.nav .lg{font-size:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro{display:none}}
+/* お問い合わせフォーム（Web3Forms） */
+.cform{display:grid;text-align:left;max-width:34em;margin:0 auto 34px}.cform[hidden],.cdone[hidden],.cerr[hidden]{display:none}
+.cform .bot{display:none}
+.cform label{font:500 14px var(--sans);letter-spacing:.08em;color:var(--pink);margin:0 0 6px}
+.cform input[type=text],.cform input[type=email],.cform textarea{width:100%;box-sizing:border-box;margin:0 0 20px;padding:13px 14px;font:16px/1.7 var(--body);color:var(--ink);background:#0A0A12cc;border:1px solid #c9b8ff66;border-radius:0;-webkit-appearance:none;appearance:none}
+.cform textarea{resize:vertical;min-height:150px;display:block}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-color:var(--blue)}
+.cform .cta{justify-self:center;min-width:220px}.cform .cta:disabled{opacity:.55;cursor:wait}
+.exit .cerr{margin:16px auto 0;text-align:center;color:var(--amber)}
+.cdone{max-width:34em;margin:0 auto 34px;padding:34px 22px;border:1px solid var(--pink);background:#0A0A12cc;outline:none}
+.cdone b{display:block;font:600 22px/1.6 var(--mincho);color:var(--pink)}.cdone span{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -368,7 +379,17 @@ footer a{color:var(--pink);text-decoration:none;border:1px solid #ffb8dc66;paddi
   <div class="k">Contact</div><h2>Get in <i>Touch</i></h2>
   <h3 data-en="Stories designed to be felt, not over-explained."><span style="white-space:nowrap">観る人に説明しすぎず、</span><wbr><span style="white-space:nowrap">感じてもらう物語の設計。</span></h3>
   <p data-en="For short films, music videos, visual direction, promotional videos, and creative collaborations, please use the contact form. You may write your inquiry in English.">短編映像、ミュージックビデオ、ビジュアル制作、プロモーション映像、コラボのご相談は、お問い合わせフォームからどうぞ。</p>
-  <a class="cta" href="https://form.run/@neontraum--2sxkJMaR3o5E8Yt3b4vC" target="_blank" rel="noopener" data-en="Open contact form →">お問い合わせフォームを開く →</a>
+  <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="8b6a9b23-6c5e-46b2-93e9-7688f8902fd4">
+    <input type="hidden" name="subject" value="Yumeai Fantasy お問い合わせ">
+    <input type="checkbox" name="botcheck" class="bot" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="cf-name">お名前 / Name</label><input id="cf-name" type="text" name="name" autocomplete="name" required>
+    <label for="cf-email">メールアドレス / Email</label><input id="cf-email" type="email" name="email" autocomplete="email" required>
+    <label for="cf-msg">メッセージ / Message</label><textarea id="cf-msg" name="message" rows="6" required></textarea>
+    <button class="cta" type="submit">送信する / Send</button>
+    <p class="cerr" id="cerr" role="alert" hidden><span data-en="Your message could not be sent. Please wait a moment and try again.">送信できませんでした。時間をおいて、もう一度お試しください。</span></p>
+  </form>
+  <div class="cdone" id="cdone" role="status" tabindex="-1" hidden><b data-en="Thank you.">ありがとうございます。</b><span data-en="Your message has been sent.">メッセージを送信しました。</span></div>
   <p class="follow" data-en="Follow on X for creative process and updates, and YouTube for films.">制作の様子や最新情報はXで、作品はYouTubeで。</p>
   <div class="sns"><a href="https://x.com/NeonTraum" target="_blank" rel="noopener">X / Twitter</a><a href="https://www.youtube.com/@yumeaifantasy" target="_blank" rel="noopener">YouTube</a><a href="https://note.com/neontraum_71" target="_blank" rel="noopener">note</a><a href="https://www.tiktok.com/@reverieneon.71" target="_blank" rel="noopener">TikTok</a><a href="https://mobile.capcutshare.com/imlv/personal-homepage?publicid=MS4wLjABAAAA0hLwSnTXadyFfV3VG0fA3Fj_2uIoESEB3ZNvm1g7slHusE9VQJgMSOUS0V6OJ04H&amp;language=JA&amp;region=JP&amp;enable_looki=false" target="_blank" rel="noopener">CapCut</a><a href="https://www.instagram.com/yumeaifantasy/" target="_blank" rel="noopener">Instagram</a></div>
 </div></section>
@@ -500,6 +521,17 @@ setLang(saved);
   if(ps.length>900)ps.splice(0,ps.length-900);requestAnimationFrame(f)})();
 })();
 (function(){var n=document.querySelector('.nav'),f=function(){n.classList.toggle('sc',scrollY>24)};addEventListener('scroll',f,{passive:true});f()})();
+// ---- お問い合わせフォーム：ページを移らずに送り、お礼を表示する ----
+(function(){var f=$('cform'),btn=f.querySelector('button'),err=$('cerr'),done=$('cdone');
+ f.addEventListener('submit',function(e){e.preventDefault();if(btn.disabled)return;
+  var blank=['name','message'].map(function(n){return f.elements[n]}).filter(function(i){return !i.value.trim()})[0];
+  if(blank){blank.value='';blank.reportValidity();return}
+  btn.disabled=true;err.hidden=true;
+  fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw 0})})
+   .then(function(){f.reset();f.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({block:'center'})})
+   .catch(function(){err.hidden=false})
+   .then(function(){btn.disabled=false})})})();
 </script>
 
 </body>
