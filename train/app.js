@@ -22,10 +22,10 @@ const nav=['検索','乗車中','保存','運行情報'],items=['search','train'
 let tab=0,mode=0,list=[],a,b,when='',kind=1
 const jst=()=>new Date(Date.now()+32400000).toISOString().slice(0,16)
 function popup(title,html){modal.innerHTML='<div class="bar"><h3>'+title+'</h3><button aria-label="閉じる" class="circle" onclick="modal.close()">'+icon('close')+'</button></div>'+html;modal.showModal()}
-function timeLabel(){$('#when').innerHTML=icon('clock',19)+(when?when.slice(5).replace('T',' ').replace('-','/')+(kind==1?' 発':' 着'):'今すぐ出発')+' ▾'}
+function timeLabel(){$('#when').innerHTML=icon('clock',19)+(when?when.slice(5).replace('T',' ').replace('-','/')+(kind==1?' 発':' 着'):'現在 '+jst().slice(11)+' 発')+' ▾'}
 timeLabel()
-$('#when').onclick=()=>popup('ダイヤ検索の日時','<p class="note">日本時間で指定します。Yahoo!路線情報に引き継ぎます。端末内の目安は時間帯により変わりません。</p><input aria-label="日時" id="dt" type="datetime-local" value="'+(when||jst())+'"><select id="kind" aria-label="指定方法"><option value="1">出発</option><option value="4" '+(kind==4?'selected':'')+'>到着</option></select><div class="actions"><button class="primary" onclick="setTime(true)">決定</button><button class="soft" onclick="setTime(false)">今すぐ</button></div>')
-function setTime(use){when=use?$('#dt').value:'';kind=when?+$('#kind').value:1;modal.close();timeLabel();if(out.innerHTML)render()}
+$('#when').onclick=()=>popup('何時に乗る？','<p class="note">日本時間で出発・到着を指定。実際の列車はYahoo!路線情報で確認できます。</p><div class="chips"><button class="chip" onclick="plusMin(5)">5分後</button><button class="chip" onclick="plusMin(10)">10分後</button><button class="chip" onclick="plusMin(30)">30分後</button></div><p></p><input aria-label="日時" id="dt" type="datetime-local" value="'+(when||jst())+'"><select id="kind" aria-label="指定方法"><option value="1">出発</option><option value="4" '+(kind==4?'selected':'')+'>到着</option></select><div class="actions"><button class="primary" onclick="setTime(true)">決定</button><button class="soft" onclick="setTime(false)">今すぐ</button></div>')
+function setTime(use){if(use&&!$('#dt').value)return $('#dt').focus();when=use?$('#dt').value:'';kind=when?+$('#kind').value:1;modal.close();timeLabel();if(out.innerHTML)render()}
 function norm(s){let t=s.trim().normalize('NFKC').replace(/(.)駅$/,'$1').replace(/[ヶが]/g,'ケ');return ({いちかわ:'市川',しぶや:'渋谷',ろっぽんぎ:'六本木',もとやわた:'本八幡',ふなばし:'船橋',おおみや:'大宮',とうきょう:'東京',しんじゅく:'新宿',きんしちょう:'錦糸町',市ヶ谷:'市ケ谷',四谷:'四ツ谷',明治神宮前原宿:'明治神宮前'})[t]||t}
 function suggest(e,box){
  let q=norm(e.value);box.innerHTML=''
@@ -46,7 +46,7 @@ const same=(x,y)=>x[0]===y[0]&&x[1]===y[1]
 const about='<p class="note">首都圏の主要'+services.length+'系統・'+graph.size+'駅名に対応。独自の簡略路線図で駅間の目安と乗換余裕（7〜16分）を合算します。列車待ち・運休・実際のダイヤ・曜日・直通の有無は未反映。各停や快速の停車駅が変わる場合があります。始発候補は一部の列車のみで、空席や混雑は未確認です。駅名は漢字で入力してください。</p>'+services.map(s=>'<details><summary>'+s[0]+(s[4]?'・'+s[4]:'')+'</summary>'+s[2].replace(/\d+/g,'')+'</details>').join('')
 function pick(el){[fromEl.value,toEl.value]=JSON.parse(el.dataset.pair);show(0);run(0)}
 function link(url,label,cls='full'){return '<a class="'+cls+'" rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+label+icon('out',16)+'</a>'}
-function yahoo(via=[]){let params=new URLSearchParams({from:a,to:b,ticket:'ic',type:when?kind:1});if(when){let [y,m,d,hh,min]=when.split(/[-T:]/);for(let [k,v] of Object.entries({y,m,d,hh,m1:min[0],m2:min[1]}))params.set(k,v)}
+function yahoo(via=[]){let params=new URLSearchParams({from:a,to:b,ticket:'ic',type:when?kind:1});{let [y,m,d,hh,min]=(when||jst()).split(/[-T:]/);for(let [k,v] of Object.entries({y,m,d,hh,m1:min[0],m2:min[1]}))params.set(k,v)}
  via.forEach(v=>params.append('via',v));return 'https://transit.yahoo.co.jp/search/result?'+params}
 function run(m){document.activeElement.blur();
  if(!$('#form').reportValidity())return
@@ -63,17 +63,17 @@ function score(r){let starts=r.legs.filter(l=>l.origin).reduce((n,l)=>n+Math.min
  return r.time+[0,14,5,36][mode]*(r.legs.length-1)-[0,.8,1.7,0][mode]*starts}
 function render(){
  let routes=[...list].sort((x,y)=>score(x)-score(y))
- out.innerHTML='<div class="bar"><h2 class="row">'+pair([a,b])+'</h2><button class="link" onclick="bookmark()">'+icon('pin',18)+(state.saved.some(v=>same(v,[a,b]))?'保存済み':'保存')+'</button></div>'+link(yahoo(),(when?when.slice(5).replace('T',' ')+(kind==1?'発':'着'):'今の')+' ダイヤ・運賃を確認','primary')+'<div class="bar"><small>Yahoo!路線情報で開きます</small>'+link('https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(a+'駅')+'&destination='+encodeURIComponent(b+'駅'),'Google マップ','link')+'</div>'
+ out.innerHTML='<div class="bar"><h2 class="row">'+pair([a,b])+'</h2><button class="link" onclick="bookmark()">'+icon('pin',18)+(state.saved.some(v=>same(v,[a,b]))?'保存済み':'保存')+'</button></div>'+link(yahoo(),(when?when.slice(5).replace('T',' ')+(kind==1?'発':'着'):'<span id="nowstamp">'+jst().slice(11)+'</span>から')+'の列車・運賃を見る','primary')+'<div class="bar"><small>Yahoo!路線情報で開きます</small>'+link('https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(a+'駅')+'&destination='+encodeURIComponent(b+'駅'),'Google マップ','link')+'</div>'
  if(!routes.length){out.innerHTML+='<p class="card">端末内の比較対象外です。上のリンクで経路を検索できます。</p>';return}
  out.innerHTML+='<div class="chips">'+['時間順','疲れた','始発優先','乗換少'].map((v,i)=>'<button aria-pressed="'+(mode===i)+'" class="chip '+(mode===i?'active':'')+'" onclick="mode='+i+';render()">'+v+'</button>').join('')+'</div><p class="note">'+['所要時間の短い順。','乗換の少なさと始発区間の長さを優先。','乗る駅から始発を狙える区間を優先。','乗換が少ない候補を優先。'][mode]+'全て待ち時間を除く概算です。番線・始発列車・運行状況は出発前に確認してください。</p>'
- +routes.map((r,i)=>'<article class="card result"><div class="bar"><span class="tag">'+(i?'候補 '+(i+1):['時間順 1位','疲れた日に','始発優先 1位','乗換少 1位'][mode])+'</span><strong>'+(r.legs.length===1?'乗換なし':'乗換 '+(r.legs.length-1)+' 回')+'</strong></div><div style="margin:12px 0">約 <b class="big">'+r.time+'</b> 分　<small>'+(r.time>list[0].time?'最短候補より＋'+(r.time-list[0].time)+'分':'待ち時間を除く')+'</small></div>'+r.legs.map(l=>(l.walk?'<small>乗換の余裕 ＋'+l.walk+'分</small>':'')+'<div class="leg" style="--c:#'+l.color+'"><b>'+l.a+' → '+l.b+'</b>'+l.name+hint(l)+'<details><summary>'+l.path[0]+'方面 ・ '+l.path.length+'駅 ・ 約'+l.m+'分</summary><p>'+l.path.join(' → ')+'</p></details>'+(l.origin?'<span class="tag">'+l.a+'始発を狙える区間</span>':'')+'</div>').join('')+(mode&&!r.legs.some(l=>l.origin)?'<p class="note">この候補に登録済みの始発区間はありません。</p>':'')+'<button class="soft" onclick="ride('+list.indexOf(r)+')">'+icon('train')+'この経路で乗車ガイド</button>'+link(yahoo(r.legs.slice(1).map(l=>l.a)),'ダイヤを照合する','full')+'<small>外部検索で経由駅と列車をご確認ください。</small></article>').join('')
+ +routes.map((r,i)=>'<article class="card result"><div class="bar"><span class="tag">'+(i?'候補 '+(i+1):['時間順 1位','疲れた日に','始発優先 1位','乗換少 1位'][mode])+'</span><strong>'+(r.legs.length===1?'乗換なし':'乗換 '+(r.legs.length-1)+' 回')+'</strong></div><div style="margin:12px 0">約 <b class="big">'+r.time+'</b> 分　<small>'+(r.time>list[0].time?'最短候補より＋'+(r.time-list[0].time)+'分':'待ち時間を除く')+'</small></div>'+timeBox(r)+'<button class="link wide" onclick="alarmForm('+list.indexOf(r)+')">アラームを設定</button>'+r.legs.map(l=>(l.walk?'<small>乗換の余裕 ＋'+l.walk+'分</small>':'')+'<div class="leg" style="--c:#'+l.color+'"><b>'+l.a+' → '+l.b+'</b>'+l.name+hint(l)+'<details><summary>'+l.path[0]+'方面 ・ '+l.path.length+'駅 ・ 約'+l.m+'分</summary><p>'+l.path.join(' → ')+'</p></details>'+(l.origin?'<span class="tag">'+l.a+'始発を狙える区間</span>':'')+'</div>').join('')+(mode&&!r.legs.some(l=>l.origin)?'<p class="note">この候補に登録済みの始発区間はありません。</p>':'')+'<button class="soft" onclick="ride('+list.indexOf(r)+')">'+icon('train')+'この経路で乗車ガイド</button>'+link(yahoo(r.legs.slice(1).map(l=>l.a)),'ダイヤを照合する','full')+'<small>外部検索で経由駅と列車をご確認ください。</small></article>').join('')
 }
 function ride(i){state.ride={legs:list[i].legs,idx:0,pos:0};save();show(1)}
 function advance(n){let r=state.ride;if(n<0&&r.pos===0){r.idx--;r.pos=r.legs[r.idx].path.length}else if(n>0&&r.pos===r.legs[r.idx].path.length){r.idx++;r.pos=0}else r.pos+=n;save();show(1)}
 function guide(){
  let r=state.ride;if(!r)return '<h2>乗車ガイド</h2><div class="card">検索結果から経路を選ぶと、残りの駅数や次の乗換を確認できます。<button class="soft" style="margin-top:15px" onclick="show(0)">経路を探す</button></div>'
  let {legs,idx,pos}=r,l=legs[idx],next=legs[idx+1],left=l.path.length-pos
- return '<div class="bar"><h2>乗車ガイド</h2><button class="link" onclick="state.ride=null;save();show(0)">終了</button></div><p class="note">手動で進めるガイドです。実際の停車駅は車内案内で確認してください。</p><div class="card"><div class="leg" style="--c:#'+l.color+'">'+l.name+hint(l)+'<h2>現在　'+[l.a,...l.path][pos]+'</h2></div><progress max="'+l.path.length+'" value="'+pos+'"></progress><p class="big"><b>'+(left?'あと '+left+' 駅':next?'乗り換え':'到着！')+'</b></p><h2>'+l.b+(next?'で '+next.name+' へ':'で降車')+'</h2><div class="actions"><button class="primary" '+(!left&&!next?'onclick="state.ride=null;save();show(0)"':'onclick="advance(1)"')+'>'+(left?'次は '+l.path[pos]:next?'乗り換えた':'ガイド終了')+'</button><button class="soft" '+(!idx&&!pos?'disabled':'')+' onclick="advance(-1)">ひとつ戻る</button></div></div><h2>現在駅を選択</h2><div class="chips">'+[l.a,...l.path].map((s,i)=>'<button class="chip '+(i===pos?'active':'')+'" onclick="state.ride.pos='+i+';save();show(1)">'+s+'</button>').join('')+'</div><h2>この先の経路</h2>'+legs.slice(idx).map(k=>'<p class="leg" style="--c:#'+k.color+'">'+k.name+'<b>'+k.a+' → '+k.b+'</b></p>').join('')
+ return '<div class="bar"><h2>乗車ガイド</h2><button class="link" onclick="state.ride=null;save();show(0)">終了</button></div><p class="note"><button class="soft" onclick="alarmForm(-1)">降車アラームを設定</button>手動で進めるガイドです。実際の停車駅は車内案内で確認してください。</p><div class="card"><div class="leg" style="--c:#'+l.color+'">'+l.name+hint(l)+'<h2>現在　'+[l.a,...l.path][pos]+'</h2></div><progress max="'+l.path.length+'" value="'+pos+'"></progress><p class="big"><b>'+(left?'あと '+left+' 駅':next?'乗り換え':'到着！')+'</b></p><h2>'+l.b+(next?'で '+next.name+' へ':'で降車')+'</h2><div class="actions"><button class="primary" '+(!left&&!next?'onclick="state.ride=null;save();show(0)"':'onclick="advance(1)"')+'>'+(left?'次は '+l.path[pos]:next?'乗り換えた':'ガイド終了')+'</button><button class="soft" '+(!idx&&!pos?'disabled':'')+' onclick="advance(-1)">ひとつ戻る</button></div></div><h2>現在駅を選択</h2><div class="chips">'+[l.a,...l.path].map((s,i)=>'<button class="chip '+(i===pos?'active':'')+'" onclick="state.ride.pos='+i+';save();show(1)">'+s+'</button>').join('')+'</div><h2>この先の経路</h2>'+legs.slice(idx).map(k=>'<p class="leg" style="--c:#'+k.color+'">'+k.name+'<b>'+k.a+' → '+k.b+'</b></p>').join('')
 }
 function show(n){
  tab=n;$('#home').classList.toggle('hide',!!n);page.classList.toggle('hide',!n)
@@ -98,3 +98,90 @@ function hint(l){
  }
  return (no?'<div class="tag" style="margin:6px 0;width:fit-content">通常 '+no+' 番線から乗車</div>':'')+(note?'<p class="note">錦糸町で降車 ・ '+note+' '+link('https://wadattsu261.com/content/kinshicho-'+(l.id===2?'metrohanzomon':'soburapid-sobuslow')+'home-info/','乗車位置の資料','link')+'</p>':'')
 }
+
+const localDate=ms=>new Date(ms+32400000).toISOString().slice(0,16)
+const epoch=s=>Date.parse(s+':00+09:00')
+function plusMin(n){$('#dt').value=localDate(Date.now()+60000*n);$('#kind').value=1}
+$('#nowride').onclick=()=>{when='';kind=1;timeLabel();run(0)}
+function trip(min){
+ const ref=epoch(when||jst()),start=ref-(kind===4?min*60000:0)
+ return [localDate(start),localDate(start+min*60000)]
+}
+function range(min){
+ let [x,y]=trip(min)
+ const cross=x.slice(0,10)!==y.slice(0,10);return (cross&&kind===4?'前日 ':'')+x.slice(11)+' → '+(cross&&kind!==4?'翌日 ':'')+y.slice(11)
+}
+function timeBox(r){return '<div class="times"><small>計算上の出発 → 到着</small><strong class="ticker" data-min="'+r.time+'">'+range(r.time)+'</strong><small>待ち時間を除く目安です。実際のダイヤは上のボタンから確認できます。</small></div>'}
+let lastMinute=''
+function refreshTimes(){
+ const now=jst();if(now===lastMinute)return
+ lastMinute=now
+ if(when)return
+ timeLabel()
+ if($('#nowstamp'))$('#nowstamp').textContent=now.slice(11)
+ document.querySelectorAll('[data-min]').forEach(el=>el.textContent=range(+el.dataset.min))
+ document.querySelectorAll('#output a[href^="https://transit.yahoo.co.jp/search/result"]').forEach(el=>el.href=yahoo(new URL(el.href).searchParams.getAll('via')))
+}
+let alarmPair,defaults,ctx
+function alarmForm(i){
+ const rideMode=i===-1,route=list[i],l=rideMode?state.ride.legs[state.ride.idx]:null
+ alarmPair=l?[l.a,l.b]:[norm(fromEl.value),norm(toEl.value)]
+ let def=localDate(Date.now()+600000)
+ defaults=route?trip(route.time):[when&&kind===1?when:def,when&&kind===4?when:def]
+ let choice=rideMode||route||kind===4?1:0
+ popup('アラーム','<p class="note">'+pairText(alarmPair)+'</p><select aria-label="お知らせの種類" id="action" onchange="changeTarget()"><option>出発</option><option>降車</option></select><label>予定時刻（日本時間）<input id="target" type="datetime-local" value="'+defaults[choice]+'"></label><label>お知らせ<select id="lead">'+[0,1,3,5,10,15,30].map(n=>'<option value="'+n+'" '+(n===3?'selected':'')+'>'+(n?n+'分前':'時刻ちょうど')+'</option>').join('')+'</select></label><p id="at" class="tag"></p><p id="alarmwarning" role="alert"></p><p class="note">'+(route?'初期値は待ち時間を含まない概算です。':'')+'時刻表や車内案内で予定時刻を確認して調整してください。遅延には連動しません。</p><button class="primary" onclick="arm()">画面内アラームを設定</button><p class="note">この画面を開いている間だけ動作します。音量や端末設定により音が出ない場合があります。</p><button class="soft" onclick="calendarFile()">通知付きカレンダー用ファイル</button><p class="note">画面を閉じる場合は、ダウンロードした予定をカレンダーに追加し、通知時刻を確認してください。</p>')
+ $('#action').selectedIndex=choice;$('#target').oninput=$('#lead').onchange=previewAlarm;previewAlarm()
+}
+function pairText(p){return p.filter(Boolean).map(esc).join(' → ')}
+function changeTarget(){if(defaults.includes($('#target').value))$('#target').value=defaults[$('#action').selectedIndex];previewAlarm()}
+function previewAlarm(){
+ let target=epoch($('#target').value),lead=+$('#lead').value,ms=target-lead*60000
+ let valid=Number.isFinite(ms)&&ms>Date.now()
+ $('#at').textContent=Number.isFinite(ms)?localDate(ms).slice(5).replace('T',' ').replace('-','/')+' にお知らせ':''
+ $('#alarmwarning').textContent=valid?'':'通知が今より後になるように設定してください。'
+ if(valid)return {ms,target,lead,action:$('#action').value,pair:alarmPair}
+}
+function arm(){
+ let v=previewAlarm();if(!v)return
+ try{ctx??=new AudioContext();ctx.resume().catch(()=>{})}catch{}
+ state.alarms=state.alarms||[]
+ state.alarms.push({...v,id:Date.now()});state.alarms.sort((x,y)=>x.ms-y.ms)
+ save();modal.close();tick();window.scrollTo(0,0);toast('画面内アラームを設定しました')
+}
+function ring(){
+ try{navigator.vibrate?.([200,120,200]);if(ctx?.state!=='running')return
+ for(let n of [0,.32,.64]){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+n;o.frequency.value=880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17,t+.02);g.gain.linearRampToValueAtTime(0,t+.23);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.24)}
+ }catch{}
+}
+function removeAlarm(id){state.alarms=state.alarms.filter(v=>v.id!==id);save();tick()}
+function manageAlarm(id){
+ const v=state.alarms.find(x=>x.id===id);if(!v)return
+ popup(v.action+'アラーム','<p>'+pairText(v.pair)+'</p><p class="note">'+localDate(v.ms).replace('T',' ')+' に画面内でお知らせ</p><button class="tired" onclick="removeAlarm('+id+');modal.close()">解除する</button>')
+}
+let nextRing=0,displayKey=''
+function tick(){
+ refreshTimes()
+ const alarms=state.alarms||[],now=Date.now(),first=alarms[0],due=first&&first.ms<=now
+ if(due&&now>=nextRing){
+ if(now-first.ms<60000)ring()
+ if(!nextRing){if(modal.open)modal.close();window.scrollTo(0,0)}
+ nextRing=now+4000
+ }
+ if(!due)nextRing=0
+ let key=alarms.map(v=>v.id+'-'+(v.ms<=now)).join(',')
+ if(key!==displayKey){
+ displayKey=key
+ $('#alerts').innerHTML=alarms.map(v=>'<div class="alarmbar '+(v.ms<=now?'ring':'')+'"><button onclick="'+(v.ms<=now?'removeAlarm':'manageAlarm')+'('+v.id+')">'+icon('clock',18)+localDate(v.ms).slice(5).replace('T',' ').replace('-','/')+' '+esc(v.pair[v.action==='降車'?1:0])+' '+v.action+(v.lead?v.lead+'分前':'時刻')+(v.ms<=now?' ・ 停止':' ・ 設定中')+'</button></div>').join('')
+ }
+ if(due)$('#alerts').classList.add('urgent');else $('#alerts').classList.remove('urgent')
+}
+function calendarFile(){
+ const v=previewAlarm();if(!v)return
+ const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ const label=('スワレル '+v.action+' '+v.pair.join(' → ')).replace(/[\\,;\r\n]/g,' ')
+ let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tsukilab//Suwareru//JA','BEGIN:VEVENT','UID:'+Date.now()+'@tsukilab.jp','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(v.target),'DTEND:'+stamp(v.target+60000),'SUMMARY:'+label,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:'+(v.lead?'-PT'+v.lead+'M':'PT0S'),'DESCRIPTION:'+label,'END:VALARM','END:VEVENT','END:VCALENDAR','']
+ const enc=new TextEncoder()
+ const body=lines.map(s=>{let result='',bytes=0;for(let char of s){let n=enc.encode(char).length;if(bytes+n>75){result+='\r\n ';bytes=1}result+=char;bytes+=n}return result}).join('\r\n')
+ const anchor=document.createElement('a');anchor.href=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));anchor.download='suwareru.ics';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(anchor.href),60000)
+}
+tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);window.addEventListener('pageshow',tick)
