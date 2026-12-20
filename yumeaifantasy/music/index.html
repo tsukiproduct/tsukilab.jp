@@ -489,12 +489,16 @@ function setLanguage(lang) {
   document.querySelectorAll('[data-en][data-ja]').forEach(el => {
     el.textContent = lang === 'ja' ? el.dataset.ja : el.dataset.en;
   });
+}
+function chooseLanguage(lang) {
+  setLanguage(lang);
   try { localStorage.setItem('yf_lang', lang); } catch (e) {}
 }
-document.getElementById('langEn').addEventListener('click', () => setLanguage('en'));
-document.getElementById('langJa').addEventListener('click', () => setLanguage('ja'));
-let saved = 'en';
-try { saved = localStorage.getItem('yf_lang') || 'en'; } catch (e) {}
+document.getElementById('langEn').addEventListener('click', () => chooseLanguage('en'));
+document.getElementById('langJa').addEventListener('click', () => chooseLanguage('ja'));
+let saved = null;
+try { saved = localStorage.getItem('yf_lang'); } catch (e) {}
+if (saved !== 'ja' && saved !== 'en') saved = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
 setLanguage(saved);
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
