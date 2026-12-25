@@ -17,9 +17,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308090b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff2f92'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Shippori+Mincho+B1:wght@800&display=swap">
-<link rel="stylesheet" href="../../assets/ipc.css">
-<script>window.IPC={"ids": ["mau", "nyau", "murineko"], "names": {"mau": "MAU", "nyau": "NYAU", "murineko": "MURINEKO"}, "stampWord": "SEEN", "ar": [{"id": "mau", "name": "まう", "en": "MAU", "src": "cut-mau.webp", "tint": "#c8155f"}, {"id": "nyau", "name": "にゃう", "en": "NYAU", "src": "cut-nyau.webp", "tint": "#1286b3"}, {"id": "murineko", "name": "ムリねこ", "en": "MURI", "src": "cut-murineko.webp", "tint": "#f0bf1c", "scale": 0.42}]};</script>
-<script src="../../assets/ipc.js" defer></script>
+<link rel="stylesheet" href="../../assets/ipc.css?v=20261225">
+<link rel="stylesheet" href="../../assets/ar.css?v=20261225">
+<script>window.IPC={"ids": ["mau", "nyau", "murineko"], "names": {"mau": "MAU", "nyau": "NYAU", "murineko": "MURINEKO"}, "stampWord": "SEEN", "ar": [{"id": "mau", "name": "まう", "en": "MAU", "src": "cut-mau.webp", "tint": "#c8155f", "glb": "fig-mau.glb"}, {"id": "nyau", "name": "にゃう", "en": "NYAU", "src": "cut-nyau.webp", "tint": "#1286b3", "glb": "fig-nyau.glb"}, {"id": "murineko", "name": "ムリねこ", "en": "MURI", "src": "cut-murineko.webp", "tint": "#f0bf1c", "scale": 0.42, "glb": "fig-murineko.glb", "rim": "#1a1718", "base": 1.75}]};</script>
+<script src="../../assets/ipc.js?v=20261225" defer></script>
+<script src="../../assets/ar.js?v=20261225" defer></script>
+<script type="module" src="../../assets/fig3d.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -89,8 +92,8 @@ IP0006&lt;&lt;&lt;7TKL&lt;&lt;&lt;&lt;&lt;&lt;0&lt;9912315&lt;&lt;&lt;&lt;&lt;&l
 <section class="sec " id="ar"><div class="wrap">
   <div class="sec-head rv"><span class="no">05 / AR</span><h2><span class="ransom"><span>手</span><span>の</span><span>ひ</span><span>ら</span><span>に</span><span>呼</span><span>ぶ</span></span></h2></div>
   <div class="ar-card rv">
-  <div><h3>3人まとめて、手のひらへ。</h3><p>カメラを手のひらに向けると、そこに立ちます。呼ぶ子は画面の下で切り替え。ムリねこは、ちょっと小さめ。</p><div class="ar-picks"><button class="btn btn-primary" type="button" data-ar="mau">まうを呼ぶ</button><button class="btn btn-ghost" type="button" data-ar="nyau">にゃうを呼ぶ</button><button class="btn btn-ghost" type="button" data-ar="murineko">ムリねこを呼ぶ</button></div></div>
-  <div class="fig" aria-hidden="true"><img src="cut-mau.webp" alt="" loading="lazy"><img src="cut-nyau.webp" alt="" loading="lazy"><img src="cut-murineko.webp" alt="" class=small loading="lazy"></div>
+  <div><h3>3人まとめて、手のひらへ。</h3><p>カメラを手のひらに向けると、そこに立ちます。3Dフィギュアと2Dイラストは、いつでも切り替えられます。3Dなら、手を回すとしっぽまで見えるだう。</p><div class="ar-picks"><button class="btn btn-primary" type="button" data-ar="mau">まうを呼ぶ</button><button class="btn btn-ghost" type="button" data-ar="nyau">にゃうを呼ぶ</button><button class="btn btn-ghost" type="button" data-ar="murineko">ムリねこを呼ぶ</button></div></div>
+  <div data-fig='[{"id":"mau","name":"まう","src":"cut-mau.webp","tint":"#c8155f","glb":"fig-mau.glb"},{"id":"nyau","name":"にゃう","src":"cut-nyau.webp","tint":"#1286b3","glb":"fig-nyau.glb"},{"id":"murineko","name":"ムリねこ","src":"cut-murineko.webp","tint":"#f0bf1c","glb":"fig-murineko.glb","rim":"#1a1718","base":1.75,"size":0.62}]'></div>
 </div>
 </div></section>
 <section class="sec "><div class="wrap">

@@ -261,6 +261,8 @@ dialog.lightbox .lb-hint{position:fixed;left:50%;bottom:calc(var(--safe-b) + 16p
 .ar-card .fig{display:flex;align-items:flex-end;gap:4px;height:clamp(180px,28vw,300px)}
 .ar-card .fig img{height:100%;width:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
 .ar-card .fig img.small{height:42%}
+.ar-card .figv{height:clamp(340px,46vw,460px);width:clamp(280px,38vw,420px)}
+.ar-card .figv[data-fig*='},{']{width:clamp(280px,40vw,460px)}
 .ar-picks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 
 /* ---------- 10. 記録 ---------- */
@@ -450,6 +452,7 @@ dialog.lightbox .lb-hint{position:fixed;left:50%;bottom:calc(var(--safe-b) + 16p
   .about{grid-template-columns:1fr}
   .ar-card{grid-template-columns:1fr}
   .ar-card .fig{justify-content:center;order:-1}
+  .ar-card .figv{order:-1;width:100%;height:400px}
   .cast{grid-template-columns:1fr}
 }
 @media (max-width:420px){
@@ -470,43 +473,8 @@ dialog.lightbox .lb-hint{position:fixed;left:50%;bottom:calc(var(--safe-b) + 16p
 }
 
 /* ==========================================================
-   ARカメラ（オーバーレイ）
+   ARカメラと立体ビューアは ar.css へ分離
    ========================================================== */
-#arRoot{position:fixed;inset:0;z-index:400;display:none;background:#08090b;color:#f2f2ee;font-family:var(--f-body);-webkit-user-select:none;user-select:none}
-#arRoot.on{display:block}
-#arRoot canvas{width:100%;height:100%;display:block;touch-action:none}
-#arRoot video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-#arRoot button{color:#f2f2ee}
-.ar-x{position:absolute;z-index:12;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3)!important;background:rgba(8,9,11,.8)!important;font-size:18px}
-.ar-hud{position:absolute;z-index:10;top:calc(env(safe-area-inset-top,0px) + 18px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;max-width:62vw;padding:10px 16px;border-radius:999px;background:rgba(8,9,11,.82);border:1px solid rgba(255,255,255,.2);font:500 11px var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ar-hud i{width:8px;height:8px;border-radius:50%;background:#6a6d74;flex:none}
-.ar-hud.ok i{background:#00e5a0;box-shadow:0 0 10px #00e5a0}
-.ar-hud.warn i{background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.ar-ui{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:16px 16px calc(var(--safe-b) + 18px);background:linear-gradient(transparent,rgba(8,9,11,.88) 42%);display:flex;flex-direction:column;gap:16px;align-items:center}
-.ar-chars{display:flex;gap:10px}
-.ar-chars button{width:64px;min-height:64px;padding:6px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.22)!important;background:rgba(18,19,24,.7)!important;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 10px var(--f-mono);letter-spacing:.06em}
-.ar-chars img{width:32px;height:32px;object-fit:contain;object-position:top}
-.ar-chars button[aria-pressed="true"]{border-color:var(--accent)!important;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 50%,transparent)}
-.ar-row{display:flex;align-items:center;justify-content:center;gap:22px}
-.ar-ic{min-width:60px;height:56px;padding:0 14px;border-radius:28px;border:1px solid rgba(255,255,255,.25)!important;background:rgba(18,19,24,.7)!important;font:600 11px var(--f-body)}
-.ar-shutter{width:78px;height:78px;border-radius:50%;border:3px solid #fff!important;background:rgba(255,255,255,.12)!important;display:grid;place-items:center}
-.ar-shutter::after{content:"";width:60px;height:60px;border-radius:50%;background:#fff}
-.ar-shutter:active{transform:scale(.94)}
-.ar-gate{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 24px calc(var(--safe-b) + 40px);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--accent) 22%,#08090b),#08090b 64%)}
-.ar-gate[hidden],.ar-shot[hidden],.ar-ui[hidden],.ar-hud[hidden]{display:none!important}
-.ar-tag{font:600 11px var(--f-mono);letter-spacing:.22em;color:var(--accent);margin:0}
-.ar-gate h2{font-family:var(--f-jpd);font-weight:400;font-size:clamp(30px,9vw,46px);line-height:1.15;margin:18px 0 0}
-.ar-gate p{color:#b9bcc4;margin:18px 0 0;max-width:26em;font-size:14px}
-.ar-start{margin-top:30px;min-height:60px;padding:0 32px;border-radius:999px;background:var(--accent)!important;color:var(--on-accent)!important;font:700 15px var(--f-body);letter-spacing:.08em}
-.ar-note{font-size:12px!important;color:#8d9099!important}
-.ar-note.err{color:#ff7ab0!important}
-.ar-shot{position:absolute;inset:0;z-index:13;background:rgba(8,9,11,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
-.ar-shot img{max-width:100%;max-height:64vh;border:1px solid rgba(255,255,255,.2)}
-.ar-shot div{display:flex;gap:12px}
-.ar-shot button{min-height:52px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35)!important;font:700 13px var(--f-body)}
-.ar-save{background:var(--accent)!important;color:var(--on-accent)!important;border-color:var(--accent)!important}
-.ar-toast{position:absolute;z-index:14;left:50%;bottom:calc(var(--safe-b) + 200px);transform:translate(-50%,8px);padding:11px 18px;border-radius:999px;background:rgba(18,19,31,.92);border:1px solid rgba(255,255,255,.2);font-size:13px;opacity:0;pointer-events:none;transition:.25s}
-.ar-toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 調整（実機確認後） ---------- */
 .hero-media .portrait{display:none}
