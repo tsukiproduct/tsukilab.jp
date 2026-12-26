@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>高精細うんこ 3Dモデル</title>
+<meta name="description" content="回して、拡大して、間近で観察できるリアルなうんこの3Dモデル。お食事中の方は食後にどうぞ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="高精細うんこ 3Dモデル">
+<meta property="og:description" content="回して、拡大して、間近で観察できるリアルなうんこの3Dモデル。お食事中の方は食後にどうぞ。">
+<meta property="og:url" content="https://tsukilab.jp/etc/kuso/model/">
+<meta property="og:image" content="https://tsukilab.jp/etc/kuso/model/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* 古いタイル床の青緑 + 茶色。両テーマ共通の一枚絵 */
+:root{color-scheme:light;--tile:#8fbdb9;--ink:#1d2b2a;--paper:#f3f6f1;--brown:#5b2f12}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--tile);color:var(--ink);font:500 16px/1.5 "Zen Kaku Gothic New",sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+header{position:fixed;left:16px;top:14px;right:16px;pointer-events:none}
+h1{font:400 clamp(30px,8vw,46px)/1.05 "Dela Gothic One",sans-serif;margin:0}
+header p{margin:8px 0 0;font-size:14px;font-weight:700}
+#msg{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none}
+#msg[hidden]{display:none}
+#ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--paper);padding:12px;border-radius:14px;display:grid;gap:10px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+button{min-height:44px;border:0;border-radius:9px;background:#d9e4df;color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer;padding:0 4px}
+button[aria-pressed=true]{background:var(--brown);color:#fff}
+:focus-visible{outline:3px solid #1d2b2a;outline-offset:2px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:14px}
+.row button{padding:0 14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--brown);margin:0}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="うんこの3Dモデル。ドラッグで回転、ピンチで拡大"></canvas>
+<header><h1>高精細うんこ</h1><p>ドラッグで回転、ピンチで接写</p></header>
+<div id="msg" role="status">モデルを読み込んでいます…</div>
+<div id="ui">
+  <div class="modes" role="group" aria-label="表示">
+    <button data-m="pbr" aria-pressed="true">質感</button><button data-m="clay" aria-pressed="false">粘土</button><button data-m="nrm" aria-pressed="false">法線</button><button data-m="wire" aria-pressed="false">ワイヤー</button>
+  </div>
+  <div class="row"><label for="wet">乾燥</label><input id="wet" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="しっとり具合"><span>新鮮</span><button id="spin" aria-pressed="true">回転</button></div>
+</div>
+<script>addEventListener('error',e=>{const m=document.getElementById('msg');if(!m.hidden)m.textContent='読み込みに失敗しました。ページを再読み込みしてください。'},true)</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="model.js" defer></script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=i=>document.getElementById(i), cv=$('c');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2)); R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap;
+let dirty=true;
+const S=new T.Scene(); S.background=new T.Color('#8fbdb9'); S.fog=new T.Fog('#8fbdb9',45,90);
+const cam=new T.PerspectiveCamera(32,1,.1,200); cam.position.set(11,14,25);
+const oc=new OrbitControls(cam,cv); oc.target.set(0,2,0); oc.enableDamping=true; oc.enablePan=false; oc.minDistance=7; oc.maxDistance=50; oc.maxPolarAngle=1.5; oc.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches; oc.autoRotateSpeed=.9;
+$('spin').setAttribute('aria-pressed',oc.autoRotate);
+
+// 映り込み用のスタジオ照明（濡れたハイライトの形はここで決まる）
+{const e=new T.Scene(), box=(x,y,z,w,h,k,c='#fff')=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+ e.add(new T.Mesh(new T.SphereGeometry(50),new T.MeshBasicMaterial({color:'#5d6f6d',side:1})));
+ box(-7,9,3,6,5,9,'#fff3e2'); box(9,5,-6,2,7,7,'#dff0ff'); box(0,12,-7,9,2,4); box(6,3,9,3,3,1.5);
+ const g=new T.Mesh(new T.CircleGeometry(40,32),new T.MeshBasicMaterial({color:'#4b6c69'}));g.rotation.x=-Math.PI/2;g.position.y=-3;e.add(g);
+ const p=new T.PMREMGenerator(R);S.environment=p.fromScene(e,.02).texture;S.environmentIntensity=.75;}
+const key=new T.DirectionalLight('#fff0dc',2.6); key.position.set(-13,17,7); key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:5,far:45}); key.shadow.bias=-.0006; key.shadow.normalBias=.05; key.shadow.radius=5; S.add(key);
+
+// タイルの床
+{const q=document.createElement('canvas');q.width=q.height=512;const x=q.getContext('2d');x.fillStyle='#6f9a96';x.fillRect(0,0,512,512);
+ for(let j=0;j<4;j++)for(let i=0;i<4;i++){const l=68+((i*7+j*5)%4)*1.3;x.fillStyle=`hsl(${173+(i*3+j)%4},27%,${l}%)`;x.beginPath();x.roundRect(i*128+3,j*128+3,122,122,8);x.fill()}
+ const t=new T.CanvasTexture(q);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(10,10);t.anisotropy=8;
+ const f=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({map:t,roughness:.38}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;S.add(f);
+ // 接地影
+ const at=new T.TextureLoader().load(window.UNKO_AO,()=>dirty=true);at.colorSpace=T.SRGBColorSpace;const o=new T.Mesh(new T.PlaneGeometry(18,18),new T.MeshBasicMaterial({map:at,transparent:true,depthWrite:false}));o.rotation.x=-Math.PI/2;o.position.y=.012;S.add(o);}
+
+let mesh,mats,mode='pbr';
+const un={value:1};
+const wet=()=>{const w=+$('wet').value,m=mats.pbr;m.clearcoat=Math.max(0,w-.12)*.95;m.clearcoatRoughness=.42-.30*w;un.value=1.35-.72*w;const k=1.32-.5*w;m.color.setRGB(k,k,k*(1.03-.06*w));dirty=true};
+const show=m=>{mode=m;mesh.material=mats[m];document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));dirty=true};
+const bin=Uint8Array.from(atob(window.UNKO_GLB),c=>c.charCodeAt(0)).buffer; window.UNKO_GLB=null;
+new GLTFLoader().parse(bin,'',g=>{
+ g.scene.scale.setScalar(100); g.scene.position.y=0;
+ g.scene.traverse(o=>{if(o.isMesh)mesh=o}); mesh.castShadow=mesh.receiveShadow=true;
+ const a=mesh.material, an=R.capabilities.getMaxAnisotropy(); for(const t of[a.map,a.normalMap,a.roughnessMap])t.anisotropy=Math.min(8,an);
+ a.onBeforeCompile=s=>{s.uniforms.uDry=un;s.fragmentShader='uniform float uDry;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*uDry,.12,1.);')};
+ mats={pbr:a,clay:new T.MeshStandardMaterial({color:'#b9b4aa',roughness:.72,normalMap:a.normalMap,normalScale:a.normalScale.clone(),aoMap:a.aoMap}),
+  nrm:new T.MeshNormalMaterial({normalMap:a.normalMap,normalScale:a.normalScale.clone()}),wire:new T.MeshBasicMaterial({color:'#3a1c08',wireframe:true})};
+ S.add(g.scene); wet(); $('msg').hidden=true; window.ready=true;
+},()=>{$('msg').textContent='モデルを表示できませんでした。'});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mesh&&show(b.dataset.m));
+$('wet').oninput=()=>mats&&wet();
+$('spin').onclick=()=>{oc.autoRotate=!oc.autoRotate;$('spin').setAttribute('aria-pressed',oc.autoRotate)};
+cv.addEventListener('keydown',e=>{const s={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(s){cam.position.sub(oc.target).applyAxisAngle(new T.Vector3(0,1,0),s).add(oc.target);dirty=true;e.preventDefault()}});
+oc.addEventListener('change',()=>dirty=true);
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?Math.min(58,2*Math.atan(.30/cam.aspect)*57.3):32;cam.setViewOffset(w,h,0,h*.045,w,h);cam.updateProjectionMatrix();dirty=true};
+addEventListener('resize',size);size();
+const draw=()=>{oc.update();if(dirty){dirty=false;R.render(S,cam)}};
+window.dbg={cam,oc,show,R,S,draw,wet};
+if(!window.NOLOOP)R.setAnimationLoop(draw);
+</script></body></html>
