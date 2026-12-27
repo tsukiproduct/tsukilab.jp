@@ -39,7 +39,11 @@ nav b{font-weight:400;letter-spacing:.5em;font-size:18px}nav .m a{margin-left:22
 .hero .ti{font-family:var(--en);letter-spacing:.8em;text-indent:.8em;color:var(--warm);font-size:clamp(13px,1.6vw,17px);margin-top:4px;opacity:0;transition:opacity 2s 1.6s}
 .hero .cp{margin-top:38px;font-size:clamp(15px,2vw,19px);color:#e6dfd2;letter-spacing:.3em;opacity:0;transition:opacity 2s 2.4s}
 .hero .hint{margin-top:30px;font-size:11px;color:#97a2b0;letter-spacing:.35em;opacity:0;transition:opacity 2s 3.2s}
-.ready .hero .ti,.ready .hero .cp,.ready .hero .hint{opacity:1}
+.hero .lg{margin:18px 0 0;font-size:clamp(13px,1.5vw,15px);line-height:2;color:#b3b1ac;letter-spacing:.22em;opacity:0;transition:opacity 2s 2.8s}
+.hero .go{margin:22px 0 0;opacity:0;transition:opacity 2s 3s}
+.hero .go a{display:inline-block;padding:12px 24px;border:1px solid #ff9d4d80;color:var(--warm);font-size:13px;letter-spacing:.2em;text-decoration:none;transition:border-color .5s,box-shadow .5s}
+.hero .go a:hover{border-color:var(--warm);box-shadow:0 0 30px #ff9d4d33}
+.ready .hero .ti,.ready .hero .cp,.ready .hero .lg,.ready .hero .go,.ready .hero .hint{opacity:1}
 .scroll{position:absolute;bottom:calc(9vh + 18px);left:50%;transform:translateX(-50%);z-index:4;font:11px var(--en);letter-spacing:.45em;color:var(--mute)}
 .scroll:after{content:"";display:block;width:1px;height:46px;margin:10px auto 0;background:linear-gradient(var(--warm),transparent);animation:dr 2.4s ease-in-out infinite}
 @keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -210,6 +214,11 @@ nav .m{margin-left:auto}nav .mo{margin-left:26px;text-decoration:none;font-size:
 nav b,nav a{white-space:nowrap}
 @media(min-width:821px) and (max-width:1059px){nav .m a{margin-left:13px;font-size:12.5px;letter-spacing:.12em}}
 @media(min-width:1060px){nav .m a{font-size:14.5px;letter-spacing:.2em}}
+/* 最初の画面：高さの低い画面で、案内と SCROLL が重ならないように詰める（2026-12-27） */
+@media(max-width:820px) and (max-height:740px){.hero .in{padding-bottom:68px}.hero .cp{margin-top:20px}.hero .lg{margin-top:12px}.hero .go{margin-top:14px}.hero .hint{margin-top:16px}}
+@media(min-width:821px) and (max-height:860px){.hero .in{padding-bottom:120px}.hero .cp{margin-top:18px}.hero .lg{margin-top:12px}.hero .go{margin-top:14px}.hero .hint{margin-top:16px}}
+@media(min-width:821px) and (max-height:740px){.hero h1{font-size:min(15vw,17vh)}.hero .in{padding-bottom:0}.scroll{display:none}}
+@media(max-height:600px){.scroll{display:none}}
 @media(min-width:1561px){.sec,#gallery{padding-top:160px}}
 /* 日付・YouTubeで開く・予告と本編の明るさ（2026-12-19） */
 :root{--mute:#a9b4c1}
@@ -241,6 +250,8 @@ nav b,nav a{white-space:nowrap}
 <div class="bar t"></div><div class="bar b"></div>
 <div class="in"><h1>余熱</h1><div class="ti">STILL WARM</div>
 <p class="cp">冷たい街の片隅で、<br>消え残る熱を見つけた。</p>
+<p class="lg">捨てられた家庭用ロボットと、<br>ひとりの少女の、8日間。</p>
+<p class="go"><a href="https://youtu.be/vCZr0j0qWuc" target="_blank" rel="noopener">▶ 本編を観る（13分）</a></p>
 <p class="hint">画面に触れてみてください。<br>触れた場所に、熱が残る。</p></div>
 <div class="scroll">SCROLL</div></header>
 
@@ -299,24 +310,22 @@ nav b,nav a{white-space:nowrap}
 <p class="rv src">この問いは、短編小説<a href="https://note.com/neontraum_71/n/nefeb51649212" target="_blank" rel="noopener">『追憶の色彩』</a>から続いている。</p></div></section>
 
 <section id="making" class="sec"><div class="hd rv"><h2>MAKING</h2><span>制作背景</span></div>
-<div class="stats rv"><div><b>160<small>CUTS</small></b><span>カット</span></div><div><b>1<small>PERSON</small></b><span>選別も編集も、ひとりで</span></div><div><b>13<small>MIN</small></b><span>約13分の<wbr>短編アニメ</span></div></div>
+<div class="stats rv"><div><b>8<small>DAYS</small></b><span>12月24日から<wbr>31日まで</span></div><div><b>36.5<small>℃</small></b><span>心に灯る、<wbr>ひとの体温</span></div><div><b>13<small>MIN</small></b><span>約13分の<wbr>短編アニメ</span></div></div>
 <div class="mk">
 <div class="col rv"><p class="big">私が描きたいのは、<br>綺麗なだけの世界じゃない。</p>
 <p>光が眩しいほど、<br>影はより濃く深くなる。<br>陽のあたらない場所に生きる人々の、<br>小さな物語を描き続けてきた。</p>
-<p class="w">160カットのすべてをひとつひとつ、<br>自分の目で確かめて選び、手作業で編集。<br>選別も編集も、夢逢真月里がひとりで手がけた。</p>
-<p>生成された映像は、素材にすぎない。<br>どのコマを残し、どこで切り、<br>どの音を重ねるか。<br>その一つひとつを、人の手で決めている。</p></div>
-<div class="col rv"><p>先人たちが築いてきた、<br>映画とアニメーションへの敬意。<br>AIにすべてを任せない、ものづくり。<br>非効率であっても、自分の世界観を伝えたい。<br>観た人の心に、何かが残るものを作りたい。</p>
+<p class="w">この映画は、温度で物語を運ぶ。<br>−6℃の朝から始まり、<br>小さな灯りがともるたびに、<br>画面の熱が少しずつ上がっていく。</p>
+<p>青灰色の路地と、まぶしい光の街。<br>ドミーの顔に宿る、緑・黄・赤・虹の光。<br>色も、光も、音も、<br>冷たさとぬくもりの対比から組み立てた。</p></div>
+<div class="col rv"><p>先人たちが築いてきた、<br>映画とアニメーションへの敬意。<br>新しい道具を使っても、<br>物語の芯は、自分で決める。<br>観た人の心に、何かが残るものを作りたい。</p>
 <p>残されたもの、わからないもの。<br>人はそこに、懐かしさを覚える。<br>Yumeai Fantasy の<br><a href="https://fairground.tv/watch/6394335259112" target="_blank" rel="noopener">『Stone Memory』</a>と<a href="https://fairground.tv/watch/6403045771112" target="_blank" rel="noopener">『Undelivered』</a>から続くこの原則は、<br>『余熱』にも流れている。</p>
-<p>新しい物が出れば、すぐに買い換える人々。<br>古い物を修理しながら、使い続ける人々。<br>その対比は、短編小説<a href="https://note.com/neontraum_71/n/nefeb51649212" target="_blank" rel="noopener">『追憶の色彩』</a>でも描いてきた。</p>
 <p>『余熱』は、Yumeai Fantasy の作品として生まれた。</p></div></div>
 <ol class="flow rv">
 <li><i>01 / STORYBOARD</i>場面ごとの絵コンテと、カット割りの設計。</li>
-<li><i>02 / SELECT</i>生成した映像を一つずつ自分の目で確かめ、残すカットを選ぶ。</li>
-<li><i>03 / EDIT</i>160カットの並べ替えとつなぎを、すべて手作業で。</li>
+<li><i>02 / IMAGE</i>場面ごとに温度と光の向きを決め、映像にする。</li>
+<li><i>03 / EDIT</i>間と呼吸を整え、13分の流れに編む。</li>
 <li><i>04 / LOOK</i>色と質感の統一。グレインと、光のにじみ。</li>
 <li><i>05 / VOICE</i>登場人物の声と、ロボットの機械の響き。</li>
-<li><i>06 / SOUND</i>環境音の分離と重ね直し、効果音、音楽、字幕。</li></ol>
-<p class="note">使用したモデル、プロンプト、設定の記録は、規定に沿って保管している。</p></section>
+<li><i>06 / SOUND</i>環境音の分離と重ね直し、効果音、音楽、字幕。</li></ol></section>
 
 <section id="info" class="sec"><div class="hd rv"><h2>INFO</h2><span>作品情報</span></div>
 <dl class="info rv">
