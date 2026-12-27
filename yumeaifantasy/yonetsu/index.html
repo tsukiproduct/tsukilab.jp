@@ -149,17 +149,18 @@ nav .m{margin-left:auto}nav .mo{margin-left:26px;text-decoration:none;font-size:
 .ready .clock{opacity:1}.clock .d{font-size:11px;letter-spacing:.32em;color:var(--mute)}.clock .tm{font-size:30px;letter-spacing:.08em;line-height:1.1}
 .clock .tp{font-size:13px;letter-spacing:.12em;color:var(--cold)}.clock .tp span{font-size:18px}.clock .tp small{font-size:9px;letter-spacing:.35em;margin-left:8px;color:var(--mute)}
 .clock .g{width:130px;height:1px;background:#ffffff22;margin-top:7px;position:relative}.clock .g i{position:absolute;left:0;top:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--cold),var(--warm));transition:width 1.2s}
-.walk{position:relative;height:190px;overflow:hidden;max-width:1200px;margin:0 auto}
-.walk a{position:absolute;bottom:14px;left:0;display:block;width:120px;text-decoration:none;transform:translateX(-160px);transition:transform 3.2s cubic-bezier(.3,.6,.4,1)}
+.walk{--go:calc(50vw + 100px);position:relative;height:190px;overflow:hidden;max-width:1200px;margin:0 auto}
+.walk a{position:absolute;bottom:14px;left:0;display:block;width:120px;text-decoration:none;transform:translateX(-160px)}.walk.on a,.walk.on .bb{transition:transform 1.6s cubic-bezier(.3,.6,.4,1),opacity .2s}
 .walk.r a{left:auto;right:0;transform:translateX(160px)}
 .walk.on a{transform:translateX(calc(50vw - 60px))}.walk.r.on a{transform:translateX(calc(-50vw + 60px))}
-@media(min-width:1200px){.walk.on a{transform:translateX(540px)}.walk.r.on a{transform:translateX(-540px)}}
-.walk img{width:120px;display:block;filter:drop-shadow(0 8px 14px #000a)}.walk.on img{animation:wb .45s ease-in-out 7 alternate}
+@media(min-width:1200px){.walk{--go:700px}.walk.on a{transform:translateX(540px)}.walk.r.on a{transform:translateX(-540px)}}
+.walk img{width:120px;display:block;filter:drop-shadow(0 8px 14px #000a)}.walk.on img{animation:wb .4s ease-in-out 4 alternate}
 @keyframes wb{to{transform:translateY(-6px) rotate(2deg)}}
-.walk .bb{position:absolute;bottom:112px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;background:#f4fbf7;color:#173a33;font-size:14px;padding:10px 16px 8px;border-radius:16px;box-shadow:0 6px 24px #0008;transition:opacity .4s 3.1s,transform .4s 3.1s;font-family:var(--min)}
+.walk .bb{position:absolute;bottom:112px;left:50%;transform:translateX(calc(-50% + var(--go)));opacity:0;white-space:nowrap;background:#f4fbf7;color:#173a33;font-size:14px;padding:10px 16px 8px;border-radius:16px;box-shadow:0 6px 24px #0008;font-family:var(--min)}
+.walk.r .bb{transform:translateX(calc(-50% - var(--go)))}
 .walk .bb:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#f4fbf7}
 .walk .bb small{display:block;font:10px var(--en);letter-spacing:.2em;color:#c4632e;margin-top:3px}
-.walk.on .bb{opacity:1;transform:translateX(-50%) scale(1)}.walk a:hover .bb{background:#fff}
+.walk.on .bb{opacity:1;transform:translateX(-50%)}.walk a:hover .bb{background:#fff}
 @media(max-width:820px){
  nav .m{display:none}nav .mo{margin-left:auto;font-size:11px;padding:6px 12px}nav{padding:16px}.clock{left:86px;top:13px;z-index:51;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;width:140px}.clock .d{width:100%;font-size:9px;letter-spacing:.16em;line-height:1.2}.clock .tm{font-size:17px;letter-spacing:.04em}.clock .tp{font-size:10px;letter-spacing:.04em;white-space:nowrap}.clock .tp span{font-size:13px}.clock .tp small{font-size:8px;letter-spacing:.14em;margin-left:4px}.clock .g{width:100%;margin-top:3px}.walk .bb{font-size:12.5px}.sec{padding:110px 20px}
  .stage:after{background:linear-gradient(#0a0e15 0%,#0a0e1500 20%,#0a0e1500 45%,#0a0e15ee 100%)}
@@ -314,7 +315,7 @@ nav b,nav a{white-space:nowrap}
 <div class="mk">
 <div class="col rv"><p class="big">私が描きたいのは、<br>綺麗なだけの世界じゃない。</p>
 <p>光が眩しいほど、<br>影はより濃く深くなる。<br>陽のあたらない場所に生きる人々の、<br>小さな物語を描き続けてきた。</p>
-<p class="w">この映画は、温度で物語を運ぶ。<br>−6℃の朝から始まり、<br>小さな灯りがともるたびに、<br>画面の熱が少しずつ上がっていく。</p>
+<p class="w">この映像は、温度で物語を運ぶ。<br>−6℃の朝から始まり、<br>小さな灯りがともるたびに、<br>画面の熱が少しずつ上がっていく。</p>
 <p>青灰色の路地と、まぶしい光の街。<br>ドミーの顔に宿る、緑・黄・赤・虹の光。<br>色も、光も、音も、<br>冷たさとぬくもりの対比から組み立てた。</p></div>
 <div class="col rv"><p>先人たちが築いてきた、<br>映画とアニメーションへの敬意。<br>新しい道具を使っても、<br>物語の芯は、自分で決める。<br>観た人の心に、何かが残るものを作りたい。</p>
 <p>残されたもの、わからないもの。<br>人はそこに、懐かしさを覚える。<br>Yumeai Fantasy の<br><a href="https://fairground.tv/watch/6394335259112" target="_blank" rel="noopener">『Stone Memory』</a>と<a href="https://fairground.tv/watch/6403045771112" target="_blank" rel="noopener">『Undelivered』</a>から続くこの原則は、<br>『余熱』にも流れている。</p>
@@ -371,7 +372,7 @@ function show(m,t){var d=Math.floor(m/1440),r=Math.round(m-d*1440),hh=Math.floor
 function go(k){if(k===last)return;last=k;var a=now,b=pk(k),s0=performance.now();if(an)cancelAnimationFrame(an);(function f(n){var q=Math.min(1,(n-s0)/1300),e=1-Math.pow(1-q,3);now={m:a.m+(b.m-a.m)*e,t:a.t+(b.t-a.t)*e};show(now.m,now.t);if(q<1)an=requestAnimationFrame(f)})(s0)}
 var tk=false;function chk(){tk=false;var y=innerHeight*.55,k=ks[0].dataset.k;ks.forEach(function(el){if(el.getBoundingClientRect().top<y)k=el.dataset.k});go(k)}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(chk)}},{passive:true});show(now.m,now.t);chk();
-var wo2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');wo2.unobserve(e.target)}})},{threshold:.6});document.querySelectorAll('.walk').forEach(function(w){wo2.observe(w)})})();
+var wo2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)e.target.classList.remove('on');else if(e.intersectionRatio>=.3)e.target.classList.add('on')})},{threshold:[0,.3]});document.querySelectorAll('.walk').forEach(function(w){wo2.observe(w)})})();
 var cmp=document.querySelector('.cmp');if(cmp){var a=cmp.querySelector('.a'),h=cmp.querySelector('.h');
  function mv(x){var r=cmp.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-r.left)/r.width));a.style.clipPath='inset(0 '+((1-p)*100)+'% 0 0)';h.style.left=(p*100)+'%'}
  var dn=false;cmp.addEventListener('pointerdown',function(e){dn=true;mv(e.clientX)});addEventListener('pointerup',function(){dn=false});
