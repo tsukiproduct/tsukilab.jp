@@ -1,98 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>月ラボ — tsukilab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=EB+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-    }
-
-    body {
-      background-color: #ebe6db;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      font-family: 'Noto Serif JP', serif;
-    }
-
-    .container {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-    }
-
-    .title {
-      font-family: 'Noto Serif JP', serif;
-      font-weight: 400;
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      color: #2c2420;
-      letter-spacing: 0.05em;
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      font-family: 'EB Garamond', serif;
-      font-style: italic;
-      font-size: clamp(0.85rem, 1.5vw, 1rem);
-      color: #8b4c3c;
-      letter-spacing: 0.35em;
-      margin-bottom: 1.6rem;
-    }
-
-    .divider {
-      width: 2.4rem;
-      height: 1px;
-      background-color: #8b4c3c;
-      margin-bottom: 2rem;
-    }
-
-    .body-text {
-      font-family: 'Noto Serif JP', serif;
-      font-weight: 300;
-      color: #3a3230;
-      line-height: 2.1;
-    }
-
-    .body-text .en {
-      font-size: clamp(0.8rem, 1.4vw, 0.92rem);
-      letter-spacing: 0.15em;
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-
-    .body-text .ja {
-      font-size: clamp(0.7rem, 1.3vw, 0.82rem);
-      letter-spacing: 0.08em;
-      display: block;
-      line-height: 2;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>月ラボ｜月真猫のゲーム、物語、音楽、道具</title>
+<meta name="description" content="月真猫が作ったゲーム、物語、音楽、道具、サイト。月ラボの39の入り口が、ここに全部あります。">
+<meta name="theme-color" content="#ffd91a">
+<link rel="canonical" href="https://tsukilab.jp/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tsukilab.jp/"><meta property="og:site_name" content="月ラボ">
+<meta property="og:title" content="月ラボ、ぜんぶ。"><meta property="og:description" content="月真猫が作ったゲーム、物語、音楽、道具、サイト。月ラボの39の入り口が、ここに全部あります。">
+<meta property="og:image" content="https://tsukilab.jp/top/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Atg_Tsukimao">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2731%27%20fill%3D%27%23ffd91a%27/%3E%3Cpath%20d%3D%27M22%2C26L19%2C10L28%2C16H36L45%2C10L42%2C26Q43%2C34%2037%2C38Q46%2C44%2048%2C58L16%2C58Q18%2C44%2027%2C38Q21%2C34%2022%2C26Z%27%20fill%3D%27%23111%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--moon:#ffd91a;--ink:#111;--paper:#fff;--blue:#1a2fe0;--d:"Dela Gothic One","Noto Sans JP",sans-serif;--g:max(4vw,16px,env(safe-area-inset-left,0px));--gr:max(4vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;word-break:auto-phrase;text-wrap:pretty}
+a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}h1,h2,p{margin:0}img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{position:relative;background:var(--moon);overflow:hidden;overflow:clip;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 28px) var(--gr) 40px var(--g);min-height:min(820px,100svh);display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:32px}
+.hero>*{position:relative;z-index:1}
+.brand{font:900 18px/1.3 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;display:flex;gap:8px 28px;align-items:center;min-height:44px}
+.brand a{display:inline-flex;min-height:44px;align-items:center;border-bottom:3px solid}
+.say{width:min(100%,500px,42vw)}
+h1{font:400 clamp(60px,10vw,146px)/1.06 var(--d);letter-spacing:-.045em;margin-left:-.04em;white-space:nowrap}
+.say p{font-size:18px;font-weight:700;margin-top:26px;max-width:27em}
+.find{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.find input{flex:1 1 220px;height:56px;border:3px solid var(--ink);background:#fff;font:inherit;font-weight:700;padding:0 18px;border-radius:0;color:var(--ink);appearance:none}
+.find input::placeholder{color:#666;font-weight:400}
+.btn{height:56px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font:900 17px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;padding:0 26px;flex:0 0 auto;transition:background .15s}
+.btn:hover{background:var(--blue)}
+.hint{min-height:28px;font-weight:700;font-size:15px}
+.moon{position:absolute!important;z-index:0!important;width:min(74vw,1060px);aspect-ratio:1;border-radius:50%;overflow:hidden;overflow:clip;right:max(-19vw,-270px);top:50%;transform:translateY(-50%);background:#111;box-shadow:-26px 30px 0 #e0b400}
+.tiles{position:absolute;inset:-9%;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:1fr;transform:rotate(-9deg)}
+.cat{position:absolute!important;bottom:-2px;right:47vw;width:clamp(110px,12vw,176px);color:var(--ink);pointer-events:none;z-index:2!important}.cat svg{overflow:visible;display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){.tiles{animation:turn linear both;animation-timeline:scroll(root);animation-range:0 110vh}@keyframes turn{from{transform:rotate(-9deg)}to{transform:rotate(-46deg)}}}}
+.tiles a{overflow:hidden;display:block}
+.tiles img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.tiles a:hover img{transform:scale(1.18)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 30%,rgba(255,240,170,.26) 0,rgba(255,240,170,0) 38%,rgba(10,8,0,0) 56%,rgba(10,8,0,.62) 100%)}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:#fff}
+.bar .in2{display:flex;overflow-x:auto;scrollbar-width:none;padding-left:calc(var(--g) - 14px);padding-right:var(--gr)}.in2::-webkit-scrollbar{display:none}
+.bar a{flex:none;min-height:56px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;font-weight:700;font-size:15px}
+.bar a span{font-size:13px;opacity:.65}
+@media(hover:hover){.bar a:hover{background:var(--moon);color:var(--ink)}}.bar a.on{background:var(--moon);color:var(--ink)}.bar a.on span,.bar a:hover span{opacity:1}
+.band{padding:clamp(52px,7vw,104px) var(--gr) clamp(56px,7vw,104px) var(--g)}
+.in{max-width:1280px;margin:auto}
+header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:6px 24px;margin-bottom:clamp(24px,3vw,40px);border-bottom:6px solid;padding-bottom:16px}
+h2{font:400 clamp(32px,5vw,68px)/1.1 var(--d);letter-spacing:-.02em}
+header p{font-weight:700;padding-bottom:4px}.n{font:400 clamp(38px,5.8vw,80px)/1 var(--d)}
+.top,.rest{display:grid;gap:clamp(24px,2.6vw,36px) clamp(14px,2vw,28px)}
+.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.t4,.rest{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rest{margin-top:clamp(28px,3.4vw,48px)}
+.pic{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:#222;margin-bottom:14px}
+.pic::after{content:"";position:absolute;inset:0;border:1px solid rgba(128,128,128,.35)}
+.pic img{height:100%;object-fit:cover;transition:transform .3s}
+li a:hover .pic img{transform:scale(1.05)}
+li b{overflow-wrap:anywhere}
+li>a{display:block}li>a b{display:block;font-weight:900;font-size:17px;line-height:1.35}li>a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.big>a b{font:400 clamp(20px,2.1vw,28px)/1.35 var(--d)}
+.d{display:block;font-size:14px;line-height:1.65;color:#444;margin-top:5px}.big .d{font-size:15.5px}
+.sig{display:grid;place-content:center;height:100%;background:var(--blue);color:#fff;font:400 clamp(34px,4.4vw,62px)/1 var(--d);text-align:center}.sig small{font:700 14px/1.4 "Zen Kaku Gothic New",sans-serif;letter-spacing:0;font-weight:700;margin-top:12px}
+.story{background:#0d0d0f;color:#fff}.story .d{color:#c3c3c8}.story :focus-visible{outline-color:var(--moon)}
+.chara{background:var(--blue);color:#fff}.chara .d{color:#e2e5ff}.chara :focus-visible{outline-color:var(--moon)}
+.site{background:#ededeb}
+.idea{background:var(--moon)}
+.idea ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px)}
+.idea li{border-bottom:2px solid;padding:20px 0 22px;display:flex;flex-direction:column;align-items:flex-start}
+.idea i{font-style:normal;font-weight:700;font-size:13px;background:var(--ink);color:#fff;padding:2px 9px;margin-bottom:9px}
+.idea b{font:900 20px/1.45 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}.idea li span{font-size:15px;margin-top:4px}
+.idea li a{margin-top:8px;min-height:44px;display:inline-flex;align-items:center;font-weight:900;border-bottom:3px solid}
+.none{padding:90px var(--gr) 110px var(--g);font-weight:700;font-size:20px;text-align:center}
+footer{background:var(--ink);color:#fff;padding:clamp(48px,6vw,84px) var(--gr) calc(48px + env(safe-area-inset-bottom,0px)) var(--g)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:end}
+footer p.l{font:400 clamp(27px,4.2vw,56px)/1.3 var(--d)}
+footer ul{display:grid;gap:2px}footer li a{min-height:48px;display:flex;align-items:center;font-weight:700;border-bottom:1px solid #555}footer li a:hover{color:var(--moon)}
+footer small{display:block;margin-top:28px;color:#aaa;font-size:13px}
+@media(max-width:1000px){.t4,.rest{grid-template-columns:repeat(3,minmax(0,1fr))}.t4{grid-template-columns:repeat(2,minmax(0,1fr))}.idea ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.hero{min-height:0;padding-bottom:0;gap:18px;align-content:start}.hero h1{font-size:clamp(60px,20.5vw,132px)}
+.say{width:min(100%,500px)}.brand{white-space:nowrap;font-size:clamp(14px,4.3vw,18px)}.say p{font-size:16px;margin-top:18px}.find{margin-top:18px}.brand{justify-content:space-between}
+.moon{position:relative!important;width:118vw;right:auto;left:0;top:auto;transform:none;margin:8px 0 -46vw -4vw;box-shadow:-14px 16px 0 #e0b400}
+.hint{display:none}.cat{right:auto;left:6vw;width:96px}
+.t2,.t3{grid-template-columns:minmax(0,1fr)}.t4,.rest{grid-template-columns:repeat(2,minmax(0,1fr))}
+header{grid-template-columns:minmax(0,1fr) auto}header p{grid-column:1/-1;grid-row:2}
+li>a b{font-size:15px}.big>a b{font-size:21px}.d{font-size:13.5px;line-height:1.55}.pic{margin-bottom:10px}
+.idea ul,footer .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>@view-transition{navigation:auto}</style>
 </head>
 <body>
-  <div class="container">
-    <h1 class="title">月ラボ</h1>
-    <p class="subtitle">tsukilab</p>
-    <div class="divider"></div>
-    <div class="body-text">
-      <span class="en">This is Tsukilab.</span>
-      <span class="ja">ただいま準備を進めております。<br>サービス開始まで、いましばらくお待ちください。</span>
-    </div>
-  </div>
+
+<div lang="ja"><div class="hero" id="top">
+<div class="brand"><span>月ラボ tsukilab.jp</span><a href="/tsukimao/official/">月真猫オフィシャル</a></div>
+<div class="say"><h1>月ラボ、<br>ぜんぶ。</h1>
+<p>月真猫が作ってきた、遊べるもの、読めるもの、使えるもの。39の入り口から、好きなところへどうぞ。</p>
+<form class="find" id="find" role="search"><input id="q" type="search" placeholder="探す（例：ホラー、猫、麻雀）" aria-label="作品を探す" autocomplete="off"><a class="btn" id="any" href="#game">おまかせで1つ</a></form></div>
+<p class="hint" id="hint" aria-hidden="true">月にさわると、作品の名前が出ます。</p>
+<div class="cat" aria-hidden="true"><svg viewBox="0 0 250 268"><path d="M72,92L62,30Q86,38 101,58Q112,55 123,58Q138,38 162,30L152,92Q158,124 134,140Q172,168 178,268L46,268Q52,168 90,140Q66,124 72,92Z" fill="#ffd91a" stroke="#ffd91a" stroke-width="16" stroke-linejoin="round"/><path d="M168,254C222,262 238,214 218,178C204,152 214,128 236,136" fill="none" stroke="#ffd91a" stroke-width="31" stroke-linecap="round"/><path d="M168,254C222,262 238,214 218,178C204,152 214,128 236,136" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/><path d="M72,92L62,30Q86,38 101,58Q112,55 123,58Q138,38 162,30L152,92Q158,124 134,140Q172,168 178,268L46,268Q52,168 90,140Q66,124 72,92Z" fill="currentColor"/></svg></div><div class="moon" aria-hidden="true"><div class="tiles"><a href="/game/" tabindex="-1" data-t="蒼炎決戦"><img src="/top/souen.webp" alt="" width="800" height="500" decoding="async"></a><a href="/music/v/ailu_official/" tabindex="-1" data-t="哀瑠 AILU OFFICIAL"><img src="/top/ailu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/konansuiri/" tabindex="-1" data-t="名探偵粉ん"><img src="/top/konan.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tsukimori/tsukiapp/zenibako" tabindex="-1" data-t="膳函（ぜにはこ）"><img src="/top/zenibako.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/halotei/" tabindex="-1" data-t="ハロテイ survivors"><img src="/top/halotei.webp" alt="" width="800" height="500" decoding="async"></a><a href="/room/maunyau/" tabindex="-1" data-t="まうとにゃうの部屋"><img src="/top/room.webp" alt="" width="800" height="500" decoding="async"></a><a href="/koetsukuru/" tabindex="-1" data-t="声つくる"><img src="/top/koe.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/yuiitsu/" tabindex="-1" data-t="油一（ゆいいつ）"><img src="/top/yuiitsu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/morisaki/" tabindex="-1" data-t="MM OS 杜崎まさかず"><img src="/top/morisaki.webp" alt="" width="800" height="500" decoding="async"></a><a href="/horror/" tabindex="-1" data-t="忌まわしき記録"><img src="/top/horror.webp" alt="" width="800" height="500" decoding="async"></a><a href="/maunyau/" tabindex="-1" data-t="MAU × NYAU"><img src="/top/maunyau.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/slot/pachinkasu/" tabindex="-1" data-t="スロットぱちんかす"><img src="/top/pachinkasu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tsukimao/official/" tabindex="-1" data-t="月真猫オフィシャル"><img src="/top/official.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tsukimori/tsukimoristudio/" tabindex="-1" data-t="TSUKIMORI STUDIO"><img src="/top/tsukimori.webp" alt="" width="800" height="500" decoding="async"></a><a href="/zankyo/" tabindex="-1" data-t="残響"><img src="/top/zankyo.webp" alt="" width="800" height="500" decoding="async"></a><a href="/kikai/" tabindex="-1" data-t="記界 KIKAI"><img src="/top/kikai.webp" alt="" width="800" height="500" decoding="async"></a><a href="/gamecenter/kakutouoji/" tabindex="-1" data-t="KOjiF2026"><img src="/top/koji.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/koukokukusogame/dame-isekai/" tabindex="-1" data-t="ダメ人間でも最強にやれる異世界スローライフ"><img src="/top/dame.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/SUMMERINFECTION/" tabindex="-1" data-t="SUMMER INFECTION"><img src="/top/summer.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/nananashi_nakama/" tabindex="-1" data-t="ナナナ"><img src="/top/nanana.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tool/kakusu/" tabindex="-1" data-t="KAKUSU"><img src="/top/kakusu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/asobiba/googol/" tabindex="-1" data-t="Googol!"><img src="/top/googol.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/bitosuv/" tabindex="-1" data-t="Bito survivors"><img src="/top/bitosuv.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/system44/demo/" tabindex="-1" data-t="SYSTEM 44"><img src="/top/system44.webp" alt="" width="800" height="500" decoding="async"></a><a href="/bugzukan/" tabindex="-1" data-t="この世界のバグ図鑑"><img src="/top/bugz.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tool/hikaku/" tabindex="-1" data-t="AI MODEL FINDER 2026"><img src="/top/hikaku.webp" alt="" width="800" height="500" decoding="async"></a><a href="/etc/hehehe/book/" tabindex="-1" data-t="なぜ俺は鳩を舐めるのか"><img src="/top/hato.webp" alt="" width="800" height="500" decoding="async"></a><a href="/semifinal/" tabindex="-1" data-t="セミファイナル"><img src="/top/semi.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/koukokukusogame/bankin-nyan/" tabindex="-1" data-t="都市伝説 鈑金にゃん"><img src="/top/bankin.webp" alt="" width="800" height="500" decoding="async"></a><a href="/music/touchgridmv/" tabindex="-1" data-t="TOUCH GRID"><img src="/top/touch.webp" alt="" width="800" height="500" decoding="async"></a><a href="/3d/test/" tabindex="-1" data-t="Pocket Window 3D"><img src="/top/pocket.webp" alt="" width="800" height="500" decoding="async"></a><a href="/yumeaifantasy/" tabindex="-1" data-t="Yumeai Fantasy"><img src="/top/yumeai.webp" alt="" width="800" height="500" decoding="async"></a><a href="/yumeaifantasy/yonetsu/" tabindex="-1" data-t="余熱 STILL WARM"><img src="/top/yonetsu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/asobiba/shiranhito/" tabindex="-1" data-t="知らん人のホームページ集"><img src="/top/shiranhito.webp" alt="" width="800" height="500" decoding="async"></a><a href="/mautuber/" tabindex="-1" data-t="MAUTUBER"><img src="/top/mautuber.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/aicatch/" tabindex="-1" data-t="ぬいキャッチ！"><img src="/top/aicatch.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/yamimajan/" tabindex="-1" data-t="闇麻雀"><img src="/top/yami.webp" alt="" width="800" height="500" decoding="async"></a><a href="/music/tsukiyomilab/lyricvisualizer/autolyricbomb/" tabindex="-1" data-t="月詠ラボ"><img src="/top/lyric.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/" tabindex="-1" data-t="蒼炎決戦"><img src="/top/souen.webp" alt="" width="800" height="500" decoding="async"></a><a href="/music/v/ailu_official/" tabindex="-1" data-t="哀瑠 AILU OFFICIAL"><img src="/top/ailu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tsukimori/tsukiapp/zenibako" tabindex="-1" data-t="膳函（ぜにはこ）"><img src="/top/zenibako.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/konansuiri/" tabindex="-1" data-t="名探偵粉ん"><img src="/top/konan.webp" alt="" width="800" height="500" decoding="async"></a><a href="/room/maunyau/" tabindex="-1" data-t="まうとにゃうの部屋"><img src="/top/room.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/halotei/" tabindex="-1" data-t="ハロテイ survivors"><img src="/top/halotei.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/yuiitsu/" tabindex="-1" data-t="油一（ゆいいつ）"><img src="/top/yuiitsu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/koetsukuru/" tabindex="-1" data-t="声つくる"><img src="/top/koe.webp" alt="" width="800" height="500" decoding="async"></a><a href="/morisaki/" tabindex="-1" data-t="MM OS 杜崎まさかず"><img src="/top/morisaki.webp" alt="" width="800" height="500" decoding="async"></a><a href="/horror/" tabindex="-1" data-t="忌まわしき記録"><img src="/top/horror.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/slot/pachinkasu/" tabindex="-1" data-t="スロットぱちんかす"><img src="/top/pachinkasu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/maunyau/" tabindex="-1" data-t="MAU × NYAU"><img src="/top/maunyau.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tsukimori/tsukimoristudio/" tabindex="-1" data-t="TSUKIMORI STUDIO"><img src="/top/tsukimori.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tsukimao/official/" tabindex="-1" data-t="月真猫オフィシャル"><img src="/top/official.webp" alt="" width="800" height="500" decoding="async"></a><a href="/kikai/" tabindex="-1" data-t="記界 KIKAI"><img src="/top/kikai.webp" alt="" width="800" height="500" decoding="async"></a><a href="/zankyo/" tabindex="-1" data-t="残響"><img src="/top/zankyo.webp" alt="" width="800" height="500" decoding="async"></a><a href="/gamecenter/kakutouoji/" tabindex="-1" data-t="KOjiF2026"><img src="/top/koji.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/koukokukusogame/dame-isekai/" tabindex="-1" data-t="ダメ人間でも最強にやれる異世界スローライフ"><img src="/top/dame.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/nananashi_nakama/" tabindex="-1" data-t="ナナナ"><img src="/top/nanana.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/SUMMERINFECTION/" tabindex="-1" data-t="SUMMER INFECTION"><img src="/top/summer.webp" alt="" width="800" height="500" decoding="async"></a><a href="/asobiba/googol/" tabindex="-1" data-t="Googol!"><img src="/top/googol.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tool/kakusu/" tabindex="-1" data-t="KAKUSU"><img src="/top/kakusu.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/system44/demo/" tabindex="-1" data-t="SYSTEM 44"><img src="/top/system44.webp" alt="" width="800" height="500" decoding="async"></a><a href="/game/bitosuv/" tabindex="-1" data-t="Bito survivors"><img src="/top/bitosuv.webp" alt="" width="800" height="500" decoding="async"></a><a href="/bugzukan/" tabindex="-1" data-t="この世界のバグ図鑑"><img src="/top/bugz.webp" alt="" width="800" height="500" decoding="async"></a><a href="/tool/hikaku/" tabindex="-1" data-t="AI MODEL FINDER 2026"><img src="/top/hikaku.webp" alt="" width="800" height="500" decoding="async"></a></div></div>
+</div>
+<nav class="bar" aria-label="分類"><div class="in2"><a href="#game">ゲーム<span>15</span></a><a href="#story">物語とホラー<span>6</span></a><a href="#music">音楽<span>3</span></a><a href="#chara">キャラクター<span>3</span></a><a href="#tool">つくる道具と実験<span>6</span></a><a href="#site">公式サイト<span>6</span></a><a href="#idea">企画とアイデア<span>9</span></a></div></nav>
+<main><section id="game" class="band game"><div class="in"><header><h2>ゲーム</h2><p>ブラウザですぐ遊べます。</p><span class="n">15</span></header><ul class="top t3"><li class="big" data-k="闇麻雀すり替え、燕返し、そして告発。イカサマ込みの二人打ち。4人それぞれの物語つき。 まーじゃん まじゃん 月真猫"><a href="/game/yamimajan/"><span class="pic"><img src="/top/yami.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>闇麻雀</b><span class="d">すり替え、燕返し、そして告発。イカサマ込みの二人打ち。4人それぞれの物語つき。</span></a></li><li class="big" data-k="ナナナ仲間を連ねて歩き、777人で「酸七」に挑むrpg。集めた人数で結末が変わる。 777 ホラー ロープレ"><a href="/game/nananashi_nakama/"><span class="pic"><img src="/top/nanana.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>ナナナ</b><span class="d">仲間を連ねて歩き、777人で「酸七」に挑むRPG。集めた人数で結末が変わる。</span></a></li><li class="big" data-k="ハロテイ survivors墓地、妖怪の夜市、時計城。3ステージを生き残るサバイバーアクション。 はろうぃん ハロウィン"><a href="/game/halotei/"><span class="pic"><img src="/top/halotei.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>ハロテイ survivors</b><span class="d">墓地、妖怪の夜市、時計城。3ステージを生き残るサバイバーアクション。</span></a></li></ul><ul class="rest"><li class="" data-k="油一（ゆいいつ）残ったスープの油を箸で運び、ひとつに繋げる。 ラーメン パズル"><a href="/game/yuiitsu/"><span class="pic"><img src="/top/yuiitsu.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>油一（ゆいいつ）</b><span class="d">残ったスープの油を箸で運び、ひとつに繋げる。</span></a></li><li class="" data-k="kojif2026おじさん二人の、本気の格闘ゲーム。 かくげー 格ゲー"><a href="/gamecenter/kakutouoji/"><span class="pic"><img src="/top/koji.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>KOjiF2026</b><span class="d">おじさん二人の、本気の格闘ゲーム。</span></a></li><li class="" data-k="名探偵粉ん映像の証言を見て、5人から犯人を指名する。 こなん 推理 ミステリー"><a href="/game/konansuiri/"><span class="pic"><img src="/top/konan.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>名探偵粉ん</b><span class="d">映像の証言を見て、5人から犯人を指名する。</span></a></li><li class="" data-k="ぬいキャッチ！つかんだぬいを部屋に飾るクレーンゲーム。 ぬいぐるみ かわいい"><a href="/game/aicatch/"><span class="pic"><img src="/top/aicatch.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>ぬいキャッチ！</b><span class="d">つかんだぬいを部屋に飾るクレーンゲーム。</span></a></li><li class="" data-k="セミファイナル動かないセミを回収するバイト。震えたら、終わり。 虫 蝉"><a href="/semifinal/"><span class="pic"><img src="/top/semi.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>セミファイナル</b><span class="d">動かないセミを回収するバイト。震えたら、終わり。</span></a></li><li class="" data-k="system 441台の携帯ゲーム機に、3本のゲーム。 "><a href="/game/system44/demo/"><span class="pic"><img src="/top/system44.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>SYSTEM 44</b><span class="d">1台の携帯ゲーム機に、3本のゲーム。</span></a></li><li class="" data-k="bito survivors黒スーツのbitoが夜を生き抜くドット絵サバイバル。 ハロウィン"><a href="/game/bitosuv/"><span class="pic"><img src="/top/bitosuv.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>Bito survivors</b><span class="d">黒スーツのBitoが夜を生き抜くドット絵サバイバル。</span></a></li><li class="" data-k="蒼炎決戦一瞬の攻防を読み合う、横画面の格闘ゲーム。 格ゲー"><a href="/game/"><span class="pic"><img src="/top/souen.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>蒼炎決戦</b><span class="d">一瞬の攻防を読み合う、横画面の格闘ゲーム。</span></a></li><li class="" data-k="都市伝説 鈑金にゃん都市伝説たちの車を猫が直す。広告クソゲーの2本目。 放置 経営"><a href="/game/koukokukusogame/bankin-nyan/"><span class="pic"><img src="/top/bankin.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>都市伝説 鈑金にゃん</b><span class="d">都市伝説たちの車を猫が直す。広告クソゲーの2本目。</span></a></li><li class="" data-k="ダメ人間でも最強にやれる異世界スローライフゴミ拾いから世界最強へ。広告クソゲーの1本目。 放置"><a href="/game/koukokukusogame/dame-isekai/"><span class="pic"><img src="/top/dame.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>ダメ人間でも最強にやれる異世界スローライフ</b><span class="d">ゴミ拾いから世界最強へ。広告クソゲーの1本目。</span></a></li><li class="" data-k="summer infection90年代の3dゲーム風サバイバルホラー。 ゾンビ 夏"><a href="/game/SUMMERINFECTION/"><span class="pic"><img src="/top/summer.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>SUMMER INFECTION</b><span class="d">90年代の3Dゲーム風サバイバルホラー。</span></a></li><li class="" data-k="スロットぱちんかす抽選表から組んだ、自作のa+atスロット。 パチスロ ぱちんこ"><a href="/game/slot/pachinkasu/"><span class="pic"><img src="/top/pachinkasu.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>スロットぱちんかす</b><span class="d">抽選表から組んだ、自作のA+ATスロット。</span></a></li></ul></div></section><section id="story" class="band story"><div class="in"><header><h2>物語とホラー</h2><p>読む、たどる、巻き込まれる。夜にどうぞ。</p><span class="n">6</span></header><ul class="top t2"><li class="big" data-k="残響三つの小説と、その資料室。読むほどに、記録と記憶が食い違いはじめる。 小説 ミステリー ほらー"><a href="/zankyo/"><span class="pic"><img src="/top/zankyo.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>残響</b><span class="d">三つの小説と、その資料室。読むほどに、記録と記憶が食い違いはじめる。</span></a></li><li class="big" data-k="記界 kikai四〇七号室の失踪記録を追う、インタラクティブ・ホラーアーカイブ。 ほらー"><a href="/kikai/"><span class="pic"><img src="/top/kikai.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>記界 KIKAI</b><span class="d">四〇七号室の失踪記録を追う、インタラクティブ・ホラーアーカイブ。</span></a></li></ul><ul class="rest"><li class="" data-k="膳函（ぜにはこ）開けられず、返せず、捨てられない荷物の話。小説とゲームで。 ほらー 小説"><a href="/tsukimori/tsukiapp/zenibako"><span class="pic"><img src="/top/zenibako.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>膳函（ぜにはこ）</b><span class="d">開けられず、返せず、捨てられない荷物の話。小説とゲームで。</span></a></li><li class="" data-k="知らん人のホームページ集20人の知らない人が残した、架空の個人サイトを巡る。 レトロ 90年代"><a href="/asobiba/shiranhito/"><span class="pic"><img src="/top/shiranhito.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>知らん人のホームページ集</b><span class="d">20人の知らない人が残した、架空の個人サイトを巡る。</span></a></li><li class="" data-k="忌まわしき記録ある研究施設の記録をたどる。閲覧注意。 ほらー"><a href="/horror/"><span class="pic"><img src="/top/horror.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>忌まわしき記録</b><span class="d">ある研究施設の記録をたどる。閲覧注意。</span></a></li><li class="" data-k="なぜ俺は鳩を舐めるのか架空の教養新書を、架空の電子書籍リーダーで読む。 本 へへへ"><a href="/etc/hehehe/book/"><span class="pic"><img src="/top/hato.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>なぜ俺は鳩を舐めるのか</b><span class="d">架空の教養新書を、架空の電子書籍リーダーで読む。</span></a></li></ul></div></section><section id="music" class="band music"><div class="in"><header><h2>音楽</h2><p>さわれる曲と、まだ鳴っていない音。</p><span class="n">3</span></header><ul class="top t3"><li class="big" data-k="touch gridさわると、曲がかわる。手持ちの曲も読み込めます。 音ゲー 猫 suno"><a href="/music/touchgridmv/"><span class="pic"><img src="/top/touch.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>TOUCH GRID</b><span class="d">さわると、曲がかわる。手持ちの曲も読み込めます。</span></a></li><li class="big" data-k="月詠ラボ曲と歌詞から、文字が動くリリック動画を作るスタジオ。 歌詞 リリックビデオ mv"><a href="/music/tsukiyomilab/lyricvisualizer/autolyricbomb/"><span class="pic"><img src="/top/lyric.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>月詠ラボ</b><span class="d">曲と歌詞から、文字が動くリリック動画を作るスタジオ。</span></a></li><li class="big" data-k="哀瑠 ailu officialまだ始まっていないバンドの、写真集とmv。 バンド v系"><a href="/music/v/ailu_official/"><span class="pic"><img src="/top/ailu.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>哀瑠 AILU OFFICIAL</b><span class="d">まだ始まっていないバンドの、写真集とMV。</span></a></li></ul></div></section><section id="chara" class="band chara"><div class="in"><header><h2>キャラクター</h2><p>まうとにゃう。同じ夜を生きているふたり。</p><span class="n">3</span></header><ul class="top t3"><li class="big" data-k="mau × nyau姉妹じゃない。でも、同じ夜を生きている。ふたりのプロフィール。 猫 ねこ"><a href="/maunyau/"><span class="pic"><img src="/top/maunyau.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>MAU × NYAU</b><span class="d">姉妹じゃない。でも、同じ夜を生きている。ふたりのプロフィール。</span></a></li><li class="big" data-k="まうとにゃうの部屋真夜中の2ldkを、虫の目線で飛び回る3d。 猫 ねこ 3d"><a href="/room/maunyau/"><span class="pic"><img src="/top/room.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>まうとにゃうの部屋</b><span class="d">真夜中の2LDKを、虫の目線で飛び回る3D。</span></a></li><li class="big" data-k="mautuberまうとにゃうを、あなたの声と表情で動かす。 猫 ねこ vtuber"><a href="/mautuber/"><span class="pic"><img src="/top/mautuber.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>MAUTUBER</b><span class="d">まうとにゃうを、あなたの声と表情で動かす。</span></a></li></ul></div></section><section id="tool" class="band tool"><div class="in"><header><h2>つくる道具と実験</h2><p>自分がほしくて作ったもの。</p><span class="n">6</span></header><ul class="top t2"><li class="big" data-k="signalaiのニュースを日本語と英語で短くまとめ、毎日更新するニュースサイト。 ニュース"><a href="https://signal.tsukilab.jp/"><span class="pic"><span class="sig" aria-hidden="true">SIGNAL<small>AI NEWS / 日本語・English</small></span></span><b>SIGNAL</b><span class="d">AIのニュースを日本語と英語で短くまとめ、毎日更新するニュースサイト。</span></a></li><li class="big" data-k="kakusu動画の見せたくない部分を3ステップで隠す。動画は端末の外に出ません。 モザイク 動画編集"><a href="/tool/kakusu/"><span class="pic"><img src="/top/kakusu.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>KAKUSU</b><span class="d">動画の見せたくない部分を3ステップで隠す。動画は端末の外に出ません。</span></a></li></ul><ul class="rest"><li class="" data-k="ai model finder 2026作りたいものを選ぶだけで、合う生成aiが分かる。 比較 診断"><a href="/tool/hikaku/"><span class="pic"><img src="/top/hikaku.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>AI MODEL FINDER 2026</b><span class="d">作りたいものを選ぶだけで、合う生成AIが分かる。</span></a></li><li class="" data-k="声つくる文章を、ブラウザの中で日本語の声にする。 音声合成 読み上げ"><a href="/koetsukuru/"><span class="pic"><img src="/top/koe.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>声つくる</b><span class="d">文章を、ブラウザの中で日本語の声にする。</span></a></li><li class="" data-k="pocket window 3d顔の動きに合わせて奥行きが変わる小部屋。 立体"><a href="/3d/test/"><span class="pic"><img src="/top/pocket.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>Pocket Window 3D</b><span class="d">顔の動きに合わせて奥行きが変わる小部屋。</span></a></li><li class="" data-k="googol!90年代の検索サイトの、あの手ざわり。 google レトロ"><a href="/asobiba/googol/"><span class="pic"><img src="/top/googol.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>Googol!</b><span class="d">90年代の検索サイトの、あの手ざわり。</span></a></li></ul></div></section><section id="site" class="band site"><div class="in"><header><h2>公式サイト</h2><p>月真猫と、一緒に作っている人たちの場所。</p><span class="n">6</span></header><ul class="top t2"><li class="big" data-k="月真猫オフィシャル映像作品のポートフォリオと、制作のご相談。 "><a href="/tsukimao/official/"><span class="pic"><img src="/top/official.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>月真猫オフィシャル</b><span class="d">映像作品のポートフォリオと、制作のご相談。</span></a></li><li class="big" data-k="tsukimori studio小説家・杜崎まさかずと月真猫の映像制作スタジオ。 "><a href="/tsukimori/tsukimoristudio/"><span class="pic"><img src="/top/tsukimori.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>TSUKIMORI STUDIO</b><span class="d">小説家・杜崎まさかずと月真猫の映像制作スタジオ。</span></a></li></ul><ul class="rest"><li class="" data-k="mm os 杜崎まさかず架空のosを操作して読む、小説家の公式サイト。 "><a href="/morisaki/"><span class="pic"><img src="/top/morisaki.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>MM OS 杜崎まさかず</b><span class="d">架空のOSを操作して読む、小説家の公式サイト。</span></a></li><li class="" data-k="yumeai fantasy短編映画とmvの監督、夢逢真月里の公式サイト。 "><a href="/yumeaifantasy/"><span class="pic"><img src="/top/yumeai.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>Yumeai Fantasy</b><span class="d">短編映画とMVの監督、夢逢真月里の公式サイト。</span></a></li><li class="" data-k="余熱 still warmyumeai fantasyの短編アニメ、その公式サイト。 "><a href="/yumeaifantasy/yonetsu/"><span class="pic"><img src="/top/yonetsu.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>余熱 STILL WARM</b><span class="d">Yumeai Fantasyの短編アニメ、その公式サイト。</span></a></li><li class="" data-k="この世界のバグ図鑑世界の仕様の不具合を報告するyoutubeチャンネルの案内。 "><a href="/bugzukan/"><span class="pic"><img src="/top/bugz.webp" alt="" width="800" height="500" loading=lazy decoding="async"></span><b>この世界のバグ図鑑</b><span class="d">世界の仕様の不具合を報告するYouTubeチャンネルの案内。</span></a></li></ul></div></section>
+<section id="idea" class="band idea"><div class="in"><header><h2>企画とアイデア</h2><p>まだ公開していない、次の入り口。</p><span class="n">9</span></header><ul><li data-k="バクハツ勇者話しかけた相手が爆発するrpg。七つの大罪をめぐる全七章。"><i>制作中</i><b>バクハツ勇者</b><span>話しかけた相手が爆発するRPG。七つの大罪をめぐる全七章。</span></li><li data-k="紅月城サバイバーゴシックな城で、群れを薙ぎ払うサバイバルアクション。"><i>試作あり</i><b>紅月城サバイバー</b><span>ゴシックな城で、群れを薙ぎ払うサバイバルアクション。</span></li><li data-k="三度目の朝目覚めるたびに記憶を失う、密室サスペンス。"><i>試作あり</i><b>三度目の朝</b><span>目覚めるたびに記憶を失う、密室サスペンス。</span></li><li data-k="月夜のカプセル夜にしかいない31種の生きものを集めるガチャ。"><i>試作あり</i><b>月夜のカプセル</b><span>夜にしかいない31種の生きものを集めるガチャ。</span></li><li data-k="捻り出し一本道いきみ加減で作品の出来が決まる、美術品系クソゲー。"><i>試作あり</i><b>捻り出し一本道</b><span>いきみ加減で作品の出来が決まる、美術品系クソゲー。</span></li><li data-k="ねむねむヤマネ天気天気と時間で表情が変わる、ホーム画面のヤマネ。"><i>試作あり</i><b>ねむねむヤマネ天気</b><span>天気と時間で表情が変わる、ホーム画面のヤマネ。</span></li><li data-k="バースデー特典db誕生日の特典を、登録が間に合うかどうかで探せるサイト。"><i>準備中</i><b>バースデー特典DB</b><span>誕生日の特典を、登録が間に合うかどうかで探せるサイト。</span></li><li data-k="少年ふたりの推理アドベンチャー黒パーカーと金髪の二人が事件を追う、ドット絵の推理もの。"><i>企画中</i><b>少年ふたりの推理アドベンチャー</b><span>黒パーカーと金髪の二人が事件を追う、ドット絵の推理もの。</span></li><li data-k="ツキマオの深夜のおたわむれ深夜にひとりで喋るポッドキャスト。"><i>企画中</i><b>ツキマオの深夜のおたわむれ</b><span>深夜にひとりで喋るポッドキャスト。</span></li></ul></div></section>
+<p class="none" id="none" role="status" hidden>見つかりませんでした。別の言葉でお試しください。</p>
+</main>
+<footer><div class="in"><p class="l">思いついたら、<br>まず作ってみる。</p><div><ul><li><a href="/tsukimao/official/">月真猫オフィシャル</a></li><li><a href="https://x.com/Atg_Tsukimao">X @Atg_Tsukimao</a></li><li><a href="https://www.youtube.com/@tsukimao">YouTube 月真猫-Tsukimao</a></li></ul><small>© TSUKI PRODUCT / tsuki.lab　音の出るページ、ホラー表現のあるページがあります。</small></div></div></footer></div>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const links=$$('main li>a').map(a=>a.href),any=$('#any');
+const roll=()=>{any.href=links[Math.random()*links.length|0]};roll();
+any.addEventListener('click',()=>setTimeout(roll,50));
+const hint=$('#hint'),base=hint.textContent;
+$$('.tiles a').forEach(a=>{a.addEventListener('pointerenter',()=>hint.textContent=a.dataset.t);a.addEventListener('pointerleave',()=>hint.textContent=base)});
+const q=$('#q'),none=$('#none');
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const items=$$('main li').map(li=>({li,k:norm(li.dataset.k+' '+li.closest('section').querySelector('h2').textContent)}));
+const run=()=>{const w=norm(q.value).split(/\s+/).filter(Boolean);let n=0;
+ for(const {li,k} of items){const ok=w.every(x=>k.includes(x));li.hidden=!ok;n+=ok}
+ $$('main section').forEach(s=>s.hidden=!s.querySelector('li:not([hidden])'));none.hidden=n>0};
+q.addEventListener('input',run);
+$('#find').addEventListener('submit',e=>{e.preventDefault();run();($$('main section').find(s=>!s.hidden)||none).scrollIntoView()});
+const tabs=$$('.bar a'),bar=$('.in2');
+tabs.forEach(t=>t.addEventListener('click',()=>{if(q.value){q.value='';run()}}));
+const secObs=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;tabs.forEach(t=>{const on=t.hash==='#'+x.target.id;t.classList.toggle('on',on);if(on)bar.scrollTo({left:t.offsetLeft-40,behavior:'smooth'})})}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section').forEach(s=>secObs.observe(s));
+}</script>
+
 </body>
 </html>
